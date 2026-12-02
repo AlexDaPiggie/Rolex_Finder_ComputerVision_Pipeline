@@ -4,7 +4,7 @@ from PIL import Image
 import torch 
 import torch.nn as nn
 from src.api import rolex_standard as main
-from src.inference import rolex_standard_runtime as runtime
+from src.engines.standard import runtime as runtime
 
 class FixedModel (nn.Module):
     def forward (self, images):

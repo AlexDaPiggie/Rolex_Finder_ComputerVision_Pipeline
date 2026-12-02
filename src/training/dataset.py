@@ -5,7 +5,7 @@ from pathlib import Path
 from PIL import Image
 from torchvision import datasets, transforms
 
-from src.inference.rolex_classifier import IMAGE_SIZE, IMAGENET_MEAN, IMAGENET_STD, build_eval_transform
+from src.engines.common.rolex_classifier import IMAGE_SIZE, IMAGENET_MEAN, IMAGENET_STD, build_eval_transform
 
 def load_class_mapping (data_root: Path): 
     '''

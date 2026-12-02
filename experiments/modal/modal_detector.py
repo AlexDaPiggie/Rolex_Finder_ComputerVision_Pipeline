@@ -202,7 +202,7 @@ def eval_real_both(folder: str = "real", yolo_conf: float = 0.25) -> dict:
 
     from src.detection import watch_cropper
     from src.detection.watch_cropper import detect_watch, stages_from_box
-    from src.inference.clip_embed import embed
+    from src.engines.common.clip_embed import embed
 
     volume.reload()
     names = _class_names()

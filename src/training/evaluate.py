@@ -4,7 +4,7 @@ import torch
 import torch.nn as nn
 from torch.utils.data import DataLoader
 from src.training.dataset import make_image_folder
-from src.inference.rolex_classifier import create_model
+from src.engines.common.rolex_classifier import create_model
 
 '''
 This file is for evaluating the performance of the model on test set 

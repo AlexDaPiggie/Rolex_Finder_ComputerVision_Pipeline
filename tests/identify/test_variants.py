@@ -1,6 +1,6 @@
 import json
 from pathlib import Path
-from src.identify.variants import load_catalog, variants_family
+from src.engines.standard.variants import load_catalog, variants_family
 
 def test_load_variant_catalog (tmp_path):
     catalog_path = tmp_path / 'rolex_variants.json'

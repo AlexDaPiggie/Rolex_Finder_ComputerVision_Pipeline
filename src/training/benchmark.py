@@ -23,7 +23,7 @@ import torch
 from torch.utils.data import DataLoader
 
 from src.training.dataset import load_class_names, make_image_folder
-from src.inference.rolex_classifier import create_model
+from src.engines.common.rolex_classifier import create_model
 
 IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp"}
 

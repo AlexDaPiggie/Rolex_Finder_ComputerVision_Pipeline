@@ -85,7 +85,7 @@ class RolexWatchAPI:
     @modal.enter()
     def load_models (self):
         from src.engines.common.timing import STARTUP, timed
-        from src.inference.warmup import warm_models
+        from src.engines.standard.warmup import warm_models
 
         # Seconds between Python starting in this container and this method running
         # (image pull and container allocation happen before that and are not visible here).

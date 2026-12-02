@@ -1,4 +1,4 @@
-from src.inference import rolex_standard_runtime as runtime
+from src.engines.standard import runtime as runtime
 
 
 class ExistingPath:

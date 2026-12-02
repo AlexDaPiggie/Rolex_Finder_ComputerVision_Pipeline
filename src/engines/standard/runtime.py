@@ -3,9 +3,9 @@
 from PIL import Image
 import torch
 
-from src.inference.rolex_classifier import build_eval_transform, create_model
-from src.identify.clip_matcher import rank_variants, rank_variants_head
-from src.identify.variants import load_catalog, variants_family
+from src.engines.common.rolex_classifier import build_eval_transform, create_model
+from src.engines.standard.clip_matcher import rank_variants, rank_variants_head
+from src.engines.standard.variants import load_catalog, variants_family
 from src.engines.common.summary import format_model_name
 from src.config import get_settings
 from src.engines.common.device import resolve_device
@@ -119,8 +119,8 @@ def predict_family (image: Image.Image):
     names = head['class_names'] if head is not None else class_names
     rolex_score = None
     if head is not None:
-        from src.identify.clip_matcher import get_detector as get_clip
-        from src.inference.clip_embed import embed
+        from src.engines.standard.clip_matcher import get_detector as get_clip
+        from src.engines.common.clip_embed import embed
         with torch.no_grad():
             embedding = torch.tensor (embed ([image], get_clip().model, device)[0]).to(device)
             probabilities = head_probabilities (embedding, head).cpu()

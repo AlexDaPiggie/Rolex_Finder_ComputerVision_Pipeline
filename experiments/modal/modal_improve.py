@@ -77,7 +77,7 @@ def extract_split(split: str, n_aug: int = 2) -> dict:
     from PIL import Image
     from torch.utils.data import DataLoader, Dataset
 
-    from src.inference.clip_embed import embed, preprocess
+    from src.engines.common.clip_embed import embed, preprocess
     from src.training.real_aug import real_look_pil
 
     names = _class_names()
@@ -136,7 +136,7 @@ def extract_variants(n_aug: int = 3) -> dict:
     from PIL import Image
     from torch.utils.data import DataLoader, Dataset
 
-    from src.inference.clip_embed import preprocess
+    from src.engines.common.clip_embed import preprocess
     from src.training.real_aug import real_look_pil
 
     labels = json.loads(Path(f"{DATA}/variant_labels.json").read_text())
@@ -193,9 +193,9 @@ def eval_real(folder: str = "real", out_name: str = "real", known_only: bool = T
     from PIL import Image, ImageOps
 
     from src.detection.watch_cropper import crop_watch_stages
-    from src.inference.clip_embed import embed
+    from src.engines.common.clip_embed import embed
     from src.training.dataset import build_transforms
-    from src.inference.rolex_classifier import create_model
+    from src.engines.common.rolex_classifier import create_model
 
     names = _class_names()
     index = {n: i for i, n in enumerate(names)}

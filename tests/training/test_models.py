@@ -1,5 +1,5 @@
 import torch 
-from src.inference.rolex_classifier import create_model
+from src.engines.common.rolex_classifier import create_model
 
 def test_create_model ():
     model = create_model (num_classes = 4, pretrained=False)

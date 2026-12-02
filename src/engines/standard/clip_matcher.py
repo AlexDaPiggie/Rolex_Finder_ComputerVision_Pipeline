@@ -101,7 +101,7 @@ def rank_variants_head (image: Image.Image, variants: list[dict[str, object]], h
     '''
     if not variants:
         return rank_variants (image, variants)
-    from src.inference.clip_embed import embed
+    from src.engines.common.clip_embed import embed
 
     model = get_detector().model
     emb = torch.tensor (embed ([image], model, next (model.parameters()).device)[0])

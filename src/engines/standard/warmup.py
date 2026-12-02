@@ -1,8 +1,8 @@
 from PIL import Image
 
-from src.inference.rolex_standard_runtime import ensure_family_model, predict_family
+from src.engines.standard.runtime import ensure_family_model, predict_family
 from src.detection.watch_cropper import detect_watch, get_detector as get_watch_detector
-from src.identify.clip_matcher import get_detector as get_clip_detector
+from src.engines.standard.clip_matcher import get_detector as get_clip_detector
 from src.engines.common.timing import STARTUP, timed
 
 

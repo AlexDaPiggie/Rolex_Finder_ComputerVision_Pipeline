@@ -1,7 +1,7 @@
 """
 Train a variant head on CLIP embeddings and compare it with the zero-shot text prompts.
 
-Labels come from reference numbers in retailer file names (see src/identify/benchmark_variants.py).
+Labels come from reference numbers in retailer file names (see src/evaluation/benchmark_variants.py).
 Final score for a variant = (1 - mix) * zero-shot probability + mix * head probability, taken within the
 photo's family. Variants with no training photos keep the zero-shot score only.
 

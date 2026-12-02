@@ -1,5 +1,5 @@
 from PIL import Image
-from src.identify.clip_matcher import rank_variants
+from src.engines.standard.clip_matcher import rank_variants
 class FakeDetector: 
     def __call__ (self, image, candidate_labels): 
         return [

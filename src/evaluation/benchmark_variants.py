@@ -7,8 +7,8 @@ belongs to exactly one catalog variant of the photo's family gives that photo a 
 The family is taken as known (oracle), so this measures the variant step alone. Images are the dial crops the
 site feeds to the variant step.
 
-    python -m src.identify.benchmark_variants
-    python -m src.identify.benchmark_variants --limit 300      # quick run
+    python -m src.evaluation.benchmark_variants
+    python -m src.evaluation.benchmark_variants --limit 300      # quick run
 
 Writes benchmarks/variants_metrics.json and docs/benchmark_variants.md.
 """
@@ -21,7 +21,7 @@ from pathlib import Path
 
 from PIL import Image
 
-from src.identify.clip_matcher import get_detector, rank_variants
+from src.engines.standard.clip_matcher import get_detector, rank_variants
 
 REFERENCE = re.compile(r"(?<![0-9a-z])(\d{4,6}[a-z]{0,5})(?![0-9])")
 

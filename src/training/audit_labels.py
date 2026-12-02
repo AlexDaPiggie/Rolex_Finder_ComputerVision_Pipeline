@@ -86,7 +86,7 @@ def scan(data_root: Path, checkpoint: Path, cache: Path):
     from PIL import Image
 
     from src.training.dataset import build_transforms
-    from src.inference.rolex_classifier import create_model
+    from src.engines.common.rolex_classifier import create_model
 
     ckpt = torch.load(checkpoint, map_location="cpu", weights_only=True)
     class_names = ckpt["class_names"]

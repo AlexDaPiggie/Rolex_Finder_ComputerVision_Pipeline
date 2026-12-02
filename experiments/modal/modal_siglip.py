@@ -56,7 +56,7 @@ def build() -> dict:
     from PIL import Image
     from transformers import AutoModel, AutoTokenizer, SiglipVisionModel
 
-    from src.identify.gate_prompts import NOT_WATCH_PROMPTS, WATCH_PROMPTS
+    from src.engines.standard.gate_prompts import NOT_WATCH_PROMPTS, WATCH_PROMPTS
     from src.engines.common.siglip_onnx import centre_crop, load_image, preprocess
 
     torch.set_num_threads(8)
@@ -196,7 +196,7 @@ def gallery():
                 (("variant", "variant"), ("path", "file"), ("page", "page"), ("credit", "credit"))})
     print(len(entries), "photos embedded")
 
-    from src.identify.gate_prompts import BRIGHT_DIAL_PROMPTS, PLAIN_DIAL_PROMPTS
+    from src.engines.standard.gate_prompts import BRIGHT_DIAL_PROMPTS, PLAIN_DIAL_PROMPTS
 
     np.savez(APP_ROOT / "models/colour_check.npz", bright=np.stack(embed_texts.remote(BRIGHT_DIAL_PROMPTS)),
              plain=np.stack(embed_texts.remote(PLAIN_DIAL_PROMPTS)))

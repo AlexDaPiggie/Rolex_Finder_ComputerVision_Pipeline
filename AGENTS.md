@@ -1,7 +1,7 @@
 # Workspace guide
 
 - Preserve existing user changes. Verify the request path affected by each change.
-- Standard Rolex: `src/api/rolex_standard.py` uses the detector and the CLIP or EfficientNet runtime in `src/inference/rolex_standard_runtime.py`; fast Rolex: `src/api/rolex_fast.py` uses the SigLIP runtime in `src/engines/fast/runtime.py`. Multi-brand search: `src/api/watch_search.py`, with policy in `src/identify/result_policy.py` and loading in `src/inference/watch_search_runtime.py`. Use the matching pipeline for the task.
+- Standard Rolex: `src/api/rolex_standard.py` uses the detector and the CLIP or EfficientNet runtime in `src/engines/standard/runtime.py`; fast Rolex: `src/api/rolex_fast.py` uses the SigLIP runtime in `src/engines/fast/runtime.py`. Multi-brand search: `src/api/watch_search.py`, with policy in `src/identify/result_policy.py` and loading in `src/inference/watch_search_runtime.py`. Use the matching pipeline for the task.
 - Wire contracts are in `src/api/contracts.py`; frontend API configuration, normalization and requests are in `front_end/src/api`. Keep external fields and the legacy API imports compatible.
 - Put reusable inference logic in `src/inference` or `src/identify`, training in `src/training`, evaluation and calibration in `src/evaluation`, SwissWatchExpo operations in `src/collection/swisswatchexpo`, and exploratory work in `benchmarks/exp`.
 - API deployment definitions are in `deploy`; Modal training jobs are in `experiments/modal`; the only Dockerfile is `deploy/Dockerfile`. Modal commands need external infrastructure, and the standard deployment also needs the configured Hugging Face secret.

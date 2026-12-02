@@ -17,7 +17,7 @@ import torch
 from PIL import Image
 
 from src.training.dataset import build_transforms, load_class_names
-from src.inference.rolex_classifier import create_model
+from src.engines.common.rolex_classifier import create_model
 
 IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp"}
 

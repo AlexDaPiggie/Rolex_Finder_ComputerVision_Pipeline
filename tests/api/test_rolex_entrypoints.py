@@ -4,7 +4,7 @@ from fastapi.testclient import TestClient
 from PIL import Image
 
 from src.api import rolex_fast, rolex_standard
-from src.inference.rolex_classifier import build_eval_transform
+from src.engines.common.rolex_classifier import build_eval_transform
 from src.training.dataset import build_transforms
 
 
