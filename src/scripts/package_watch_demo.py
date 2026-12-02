@@ -1,5 +1,6 @@
 """Stage and verify only the cleared static assets used by the watch demo."""
 import argparse
+import csv
 import json
 import re
 import shutil
@@ -122,7 +123,29 @@ def stage(output: Path):
     return assets
 
 
-def check_dist(dist: Path):
+TEXT_SUFFIXES = {".js", ".mjs", ".css", ".html", ".json", ".map", ".txt", ".svg"}
+
+
+def check_private(dist: Path, private_manifest: Path | None = None, blocked_hosts=()):
+    """Fail if the build carries the private retailer index or anything that points at its sources."""
+    problems = [path.relative_to(dist).as_posix() for path in dist.rglob("*")
+                if path.is_file() and (path.suffix == ".npz" or "watch_search_index" in path.name)]
+    needles = list(blocked_hosts)
+    if private_manifest:
+        with Path(private_manifest).open(newline="", encoding="utf-8") as handle:
+            for row in csv.DictReader(handle):
+                needles += [value for value in (row.get("local_path"), row.get("listing_url")) if value]
+    needles = sorted({n for n in needles if n} | {n.replace("\\", "/") for n in needles if n})
+    for path in dist.rglob("*"):
+        if path.is_file() and path.suffix.lower() in TEXT_SUFFIXES:
+            text = path.read_text(encoding="utf-8", errors="ignore")
+            problems += [f"{path.relative_to(dist).as_posix()} mentions {needle}" for needle in needles if needle in text]
+    if problems:
+        raise SystemExit(f"Dist leaks private retailer data (private index check failed): {problems[:10]}")
+
+
+def check_dist(dist: Path, private_manifest: Path | None = None, blocked_hosts=()):
+    check_private(dist, private_manifest, blocked_hosts)
     assets = approved_assets()
     expected = {asset["path"].lstrip("/") for asset in assets.values()} | {"demo-assets.json", "examples/credits.html", "favicon.svg", "index.html"}
     found = {path.relative_to(dist).as_posix() for path in dist.rglob("*") if path.is_file() and path.parent != dist / "assets"}
@@ -156,6 +179,8 @@ def main():
     parser.add_argument("--sync", action="store_true", help="Copy assets/ data and galleries into front_end")
     parser.add_argument("--stage", type=Path, help="Output directory used by the production Vite build")
     parser.add_argument("--check-dist", type=Path, help="Check a built frontend directory against the approved list")
+    parser.add_argument("--private-manifest", type=Path, help="Retailer manifest whose paths and URLs must not appear in dist")
+    parser.add_argument("--blocked-host", action="append", default=[], help="Retailer CDN host that must not appear in dist")
     args = parser.parse_args()
     if args.sync:
         sync_assets()
@@ -163,7 +188,7 @@ def main():
         assets = stage(args.stage)
         print(f"Staged {len(assets)} approved image URLs")
     if args.check_dist:
-        check_dist(args.check_dist)
+        check_dist(args.check_dist, args.private_manifest, args.blocked_host)
     if not (args.sync or args.stage or args.check_dist):
         parser.error("choose --sync, --stage or --check-dist")
 
