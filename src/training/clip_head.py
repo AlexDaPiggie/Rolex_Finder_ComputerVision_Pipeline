@@ -1,5 +1,5 @@
 """
-Train and compare family classifiers from saved CLIP features (made by modal_improve.py).
+Train and compare family classifiers from saved CLIP features (made by experiments/modal/modal_improve.py).
 
     python -m src.training.clip_head --features features_out
 

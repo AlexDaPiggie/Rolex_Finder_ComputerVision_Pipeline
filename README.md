@@ -167,14 +167,14 @@ Files: `src/training/open_set_gate.py`, `models/open_set.pt`, `benchmarks/exp/op
 
 ## Serverless Cloud Deployment (Modal)
 
-[`modal_app.py`](modal_app.py) configures serverless GPU execution:
+[`deploy/modal_standard.py`](deploy/modal_standard.py) configures serverless GPU execution:
 
 - **Build-Time Model Pre-baking**: Hugging Face models (`grounding-dino-base`, `clip-vit-base-patch16`) are downloaded during container build via `.run_function()`, eliminating cold-start download latency.
 - **Auto Scale-Down**: Shuts down GPU after 20 minutes idle (`scaledown_window = 1200s`). `min_containers` defaults to 0; set `ROLEX_MIN_CONTAINERS=1` when deploying to keep one GPU warm (about $0.80/hour on an L4) before showing the site to someone. Up to 3 containers run in parallel so visitors do not queue.
 
 ```bash
 modal secret create rolex-huggingface HF_TOKEN=your_token
-modal deploy modal_app.py
+modal deploy deploy/modal_standard.py
 ```
 
 ---
@@ -203,9 +203,9 @@ Rolex_Finder_DeepLearning_Model/
 │   └── training/
 │       ├── dataset.py          # PyTorch Dataset and augmentations
 │       ├── evaluate.py         # Evaluation and validation metrics
-│       ├── models.py           # EfficientNet-B0 architecture definition
 │       └── train.py            # Training loop
-├── modal_app.py                # Modal serverless GPU configuration
+├── deploy/                     # Modal apps and the Dockerfile
+├── experiments/modal/          # Modal training and feature jobs
 ├── requirements.txt            # Python dependencies
 └── README.md                   # Project documentation
 ```
@@ -289,7 +289,7 @@ What this means:
 
 **First real-world check.** 73 open-licence photos (Wikimedia Commons and Flickr via Openverse: wrists, shop windows, events), full pipeline through the live API: 24 of 73 correct (33%). The labels come from titles and categories, so some are wrong, and the set is small. Do not trust the exact number. It does show that the 99% above does not carry over to real photos. Collector: `src/collection/openverse.py` (rate-limited, so growth is slow). Images are private (not in the repo) because some licences forbid redistribution.
 
-Full tables are written by `modal_train.py` (see its docstring).
+Full tables are written by `experiments/modal/modal_train.py` (see its docstring).
 
 ---
 
@@ -324,10 +324,10 @@ Code: `src/training/`.
 - **Class balance:** loss weighted by inverse class frequency (`--balance loss`).
 - **Augmentation:** `--real-aug` makes studio photos look real (`src/training/real_aug.py`): white background swapped for wood, skin, cloth, leather or dark textures with a soft shadow; close-up crops; tilt; perspective; colour; glare; blur; JPEG compression. No horizontal flips (they break dials and the crown side).
 - **Two views:** train on both full studio photos and dial crops (`--data-root crops originals`), so the model copes with different crops.
-- **Family classifier, version 2 (CLIP head):** the site already loads CLIP B/16 for variant matching. Its image embeddings (512 numbers) go into a linear layer trained on about 113,000 augmented samples (`modal_improve.py` makes the embeddings, `src/training/clip_head.py` trains the head). CLIP was pretrained on varied web photos, so it copes with real photos better than a CNN trained on one retailer. Extra cost at inference: one small matrix multiply.
+- **Family classifier, version 2 (CLIP head):** the site already loads CLIP B/16 for variant matching. Its image embeddings (512 numbers) go into a linear layer trained on about 113,000 augmented samples (`experiments/modal/modal_improve.py` makes the embeddings, `src/training/clip_head.py` trains the head). CLIP was pretrained on varied web photos, so it copes with real photos better than a CNN trained on one retailer. Extra cost at inference: one small matrix multiply.
 - **Variants (version 1):** CLIP zero-shot text prompts per family (`src/identify/rolex_variants.json`). On retailer test photos with the family given: top-1 58%, top-3 86%. Weak: Submariner (top-3 48%), Cellini, GMT-Master.
-- **Variants (version 2, live):** a trained head on CLIP embeddings. Labels come for free: retailer file names contain reference numbers (for example `126303`), and each reference belongs to one catalog variant (`src/identify/benchmark_variants.py`). About 6,200 labelled train photos, 53 of 95 variants have 5+ photos. Final score = 30% text prompts + 70% head (variants with no photos keep the text score only). Retailer test: top-1 97.8%, top-3 99.6%. On 17 real photos with a reference in the title: top-1 59% (10 of 17) against 35% (6 of 17) for text prompts only. Re-measured on 31 real photos: top-1 48% (15 of 31), top-3 87% (27 of 31), most misses are near-twin variants. Train: `python -m src.training.variant_head` (features from `modal run modal_improve.py::variants`). Set `VARIANT_MODEL=zero_shot` to turn the head off.
-- **Where it runs:** training and feature extraction on Modal L4 GPUs (`modal_train.py`, `modal_improve.py`). Heads and comparisons run on a laptop CPU.
+- **Variants (version 2, live):** a trained head on CLIP embeddings. Labels come for free: retailer file names contain reference numbers (for example `126303`), and each reference belongs to one catalog variant (`src/identify/benchmark_variants.py`). About 6,200 labelled train photos, 53 of 95 variants have 5+ photos. Final score = 30% text prompts + 70% head (variants with no photos keep the text score only). Retailer test: top-1 97.8%, top-3 99.6%. On 17 real photos with a reference in the title: top-1 59% (10 of 17) against 35% (6 of 17) for text prompts only. Re-measured on 31 real photos: top-1 48% (15 of 31), top-3 87% (27 of 31), most misses are near-twin variants. Train: `python -m src.training.variant_head` (features from `modal run experiments/modal/modal_improve.py::variants`). Set `VARIANT_MODEL=zero_shot` to turn the head off.
+- **Where it runs:** training and feature extraction on Modal L4 GPUs (`experiments/modal/modal_train.py`, `experiments/modal/modal_improve.py`). Heads and comparisons run on a laptop CPU.
 
 ### 3. Data quality (details in the section above)
 Group split by listing, label audit (file name text plus model), leak removal, cropping like the site, class weights, real-photo augmentation, open-licence real photos for testing.
@@ -356,7 +356,7 @@ Datejust went from 48% to 67% held out. The retailer test stayed the same (97.0%
 
 **Third round (2026-11-17): 21 more photos, no redeploy.** A second Openverse run (with an API token) found 38 new photos, 21 usable (17 Submariner, 4 Sea-Dweller), so 357 real photos in total. Creator-grouped cross-validation: 65.6% without real photos in training, 72.1% with them (95% interval 67-77%), against 71.4% on 273 photos. Submariner 62%, Sea-Dweller 74% (different photo sets, so not directly comparable with the round before). The gain from 21 photos is under 1 point, below the 5-point rule, so the live head was not retrained. Rare families (Yacht-Master 6, Turn-O-Graph 5, Oysterquartz 0) still need more photos.
 
-**Deployed:** the CLIP head is the live family classifier since 2026-11-16 (rule: clearly better on real photos; the retailer drop of 2.4 points was accepted because the old 99.45% is inflated). Roll back with `FAMILY_MODEL=effnet` and `modal deploy modal_app.py`.
+**Deployed:** the CLIP head is the live family classifier since 2026-11-16 (rule: clearly better on real photos; the retailer drop of 2.4 points was accepted because the old 99.45% is inflated). Roll back with `FAMILY_MODEL=effnet` and `modal deploy deploy/modal_standard.py`.
 
 Lessons:
 - A 99% score on retailer photos says little about real photos. Real photos need a real test set.
@@ -368,8 +368,8 @@ Lessons:
 python -m src.training.group_split
 python -m src.training.audit_labels --apply
 python -m src.training.dedupe_splits
-modal run modal_improve.py::features      # CLIP features (needs data on the Modal volume, see modal_improve.py)
-modal run modal_improve.py::real          # real photos through detection
+modal run experiments/modal/modal_improve.py::features      # CLIP features (needs data on the Modal volume, see modal_improve.py)
+modal run experiments/modal/modal_improve.py::real          # real photos through detection
 python -m src.training.clip_head          # trains the head and writes a report to docs/
 python -m src.training.clip_head --cv-weights 0 10 --real-weight 10   # the live head: adds real photos, prints grouped CV
 ```

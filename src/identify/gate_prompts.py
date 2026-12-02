@@ -1,6 +1,6 @@
 """
 Text prompts for the "is there a watch at all?" check, which replaces the detector's "no watch" answer.
-Their SigLIP2 embeddings are computed once (modal_siglip.py), so the server needs no text model.
+Their SigLIP2 embeddings are computed once (experiments/modal/modal_siglip.py), so the server needs no text model.
 """
 WATCH_PROMPTS = [
     "a photo of a wristwatch",

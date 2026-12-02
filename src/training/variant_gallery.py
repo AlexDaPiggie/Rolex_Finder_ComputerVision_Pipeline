@@ -6,7 +6,7 @@ Several photos per variant, so the site can show the one that looks most like th
     python -m src.training.variant_gallery refs      # photos per reference number
     python -m src.training.variant_gallery ref-matches # refresh the production display index
     python -m src.training.variant_gallery ref-gaps    # list catalog pairs needing verified photos
-    modal run modal_siglip.py::gallery               # embed both -> models/{variant,reference}_gallery.npz
+    modal run experiments/modal/modal_siglip.py::gallery               # embed both -> models/{variant,reference}_gallery.npz
 
 Sources, in this order: the site's photo, retailer photos (swisswatchexpo, labelled by reference number), and for
 variants with few of those the web search candidates in data/variant_web. Photos rejected by eye go in

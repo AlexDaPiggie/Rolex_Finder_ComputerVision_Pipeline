@@ -3,14 +3,14 @@ Run the training-data pipeline on a Modal GPU: crop -> train -> benchmark (candi
 
 One-time setup:
     pip install modal && modal setup
-    modal run modal_train.py::upload           # copies data/grouped to a Modal volume (slow for 25k files)
+    modal run experiments/modal/modal_train.py::upload           # copies data/grouped to a Modal volume (slow for 25k files)
     # or, faster and more reliable (set MSYS_NO_PATHCONV=1 in Git Bash so /grouped is not rewritten):
     modal volume put rolex-training-data data/grouped/train /grouped/train   # same for val and test, plus class_mapping.json
 
-Run everything (needs the rolex-huggingface secret, same as modal_app.py):
-    modal run modal_train.py::main                   # crop all images, train 10 epochs, benchmark, download results
-    modal run modal_train.py::main --epochs 15
-    modal run modal_train.py::main --skip-crop       # reuse crops already on the volume
+Run everything (needs the rolex-huggingface secret, same as deploy/modal_standard.py):
+    modal run experiments/modal/modal_train.py::main                   # crop all images, train 10 epochs, benchmark, download results
+    modal run experiments/modal/modal_train.py::main --epochs 15
+    modal run experiments/modal/modal_train.py::main --skip-crop       # reuse crops already on the volume
     modal volume get rolex-training-data /results .   # fetch results if the client disconnected
 
 Results are written next to the project files:
@@ -31,7 +31,7 @@ from pathlib import Path
 
 import modal
 
-APP_ROOT = Path(__file__).parent
+APP_ROOT = Path(__file__).resolve().parents[2]
 app = modal.App("rolex-training")
 volume = modal.Volume.from_name("rolex-training-data", create_if_missing=True)
 hf_secret = modal.Secret.from_name("rolex-huggingface", required_keys=["HF_TOKEN"])

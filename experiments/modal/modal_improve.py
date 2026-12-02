@@ -11,8 +11,8 @@ Heads and comparisons are trained locally from the saved arrays (src/training/cl
 Setup (Git Bash: set MSYS_NO_PATHCONV=1 so /real is not rewritten):
     modal volume put -f rolex-training-data data/realworld_all /real
 Run:
-    modal run modal_improve.py::features        # about 10-15 min on an L4
-    modal run modal_improve.py::real            # a few minutes
+    modal run experiments/modal/modal_improve.py::features        # about 10-15 min on an L4
+    modal run experiments/modal/modal_improve.py::real            # a few minutes
     modal volume get rolex-training-data /features features_out   # then train locally
 """
 import io
@@ -21,7 +21,7 @@ from pathlib import Path
 
 import modal
 
-APP_ROOT = Path(__file__).parent
+APP_ROOT = Path(__file__).resolve().parents[2]
 app = modal.App("rolex-improve")
 volume = modal.Volume.from_name("rolex-training-data", create_if_missing=True)
 hf_secret = modal.Secret.from_name("rolex-huggingface", required_keys=["HF_TOKEN"])

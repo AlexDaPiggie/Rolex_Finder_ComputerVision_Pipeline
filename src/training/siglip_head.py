@@ -1,7 +1,7 @@
 """
 Train and test the fast pipeline's family head, variant references and watch check.
 
-Needs (from modal_encoders.py and modal_siglip.py), in features_out/enc/:
+Needs (from experiments/modal/modal_encoders.py and modal_siglip.py), in features_out/enc/:
     siglip2-b16-256_{train,val,real}.npz and extra.npz
 
     python -m src.training.siglip_head

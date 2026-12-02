@@ -1,10 +1,10 @@
 """
-TEST deployment of the fast pipeline (src/api/fast.py) on a Modal CPU container. Separate app: the live
+TEST deployment of the fast pipeline (src/api/rolex_fast.py) on a Modal CPU container. Separate app: the live
 `rolex-watch-recognizer` is not touched.
 
-    modal run modal_siglip.py          # once: puts vision.onnx on the volume
+    modal run experiments/modal/modal_siglip.py          # once: puts vision.onnx on the volume
     python -m src.training.siglip_head # writes models/siglip_head.npz
-    modal deploy modal_fast.py
+    modal deploy deploy/modal_fast.py
     modal app stop rolex-fast-test     # remove it again
 
 No GPU, no torch. Memory snapshots are off: in tests they did not shorten the typical cold start and gave the slowest run
