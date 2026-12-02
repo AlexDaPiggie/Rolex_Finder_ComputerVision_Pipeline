@@ -49,6 +49,11 @@ def test_watch_contracts_cover_local_provider_and_degraded_health():
                              "result_policy_ready": False, "encoder": "siglip"})
 
 
+def test_contract_accepts_candidates():
+    assert_wire(LocalWatchResult, {"provider": "local", "status": "candidates", "candidate": None,
+                                   "candidates": [{"brand": "Omega", "model": "Seamaster", "reference": "1"}]})
+
+
 def test_fast_route_no_watch_and_invalid_image_without_model_download(monkeypatch):
     class Encoder:
         def embed(self, images):

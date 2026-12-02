@@ -64,5 +64,8 @@ def search(image: Image.Image, index: SearchIndex, encoder: Encoder, *,
     candidates = [{**row.result(), "rank": rank, "similarity": score}
                   for rank, (row, score) in enumerate(ranked, 1)]
     decision = decide_result(candidates, policy, watch_detected=True)
-    return {"status": decision["status"], "provider": "local",
-            "candidate": public_candidate(decision.get("candidate"))}
+    result = {"status": decision["status"], "provider": "local",
+              "candidate": public_candidate(decision.get("candidate"))}
+    if decision["status"] == "candidates":
+        result["candidates"] = [item for item in map(public_candidate, decision["candidates"]) if item]
+    return result

@@ -12,7 +12,7 @@ POOLING_OPTIONS = {
 
 
 def decide_result(candidates: Sequence[Mapping], policy: Mapping, *, watch_detected: bool = True) -> dict:
-    """Apply a frozen policy and return no more than one candidate.
+    """Apply a frozen policy: one match, up to three possible matches, or nothing.
 
     Fields are emitted hierarchically from the same top-ranked catalog row.
     ``watch_detected=False`` yields ``no_watch``; weak, missing, or unevidenced
@@ -49,8 +49,27 @@ def decide_result(candidates: Sequence[Mapping], policy: Mapping, *, watch_detec
             out.pop(level, None)
         parent_enabled = parent_enabled and passed
     if not any_field:
-        return {"status": "no_match", "candidate": None}
+        return _candidates(candidates, score, policy)
     return {"status": "match", "candidate": out}
+
+
+def _candidates(candidates, top_score, policy):
+    floor = policy.get("candidate_floor") if isinstance(policy, Mapping) else None
+    if floor is None or top_score < floor:
+        return {"status": "no_match", "candidate": None}
+    chosen, seen = [], set()
+    for candidate in candidates:
+        brand, reference = candidate.get("brand"), candidate.get("reference")
+        key = (str(brand).casefold(), str(reference).casefold())
+        if not brand or not reference or key in seen:
+            continue
+        seen.add(key)
+        chosen.append({field: candidate[field] for field in LEVELS if candidate.get(field)})
+        if len(chosen) == 3:
+            break
+    if not chosen:
+        return {"status": "no_match", "candidate": None}
+    return {"status": "candidates", "candidate": None, "candidates": chosen}
 
 
 def validate_result_policy(policy, index_sha256):
@@ -58,7 +77,7 @@ def validate_result_policy(policy, index_sha256):
     if not isinstance(policy, dict):
         raise ValueError("result policy must be an object")
     allowed = {"version", "target_precision", "levels", "development_queries", "note",
-               "index_sha256", "pooling_options", "release_gates", "release_evidence"}
+               "index_sha256", "pooling_options", "release_gates", "release_evidence", "candidate_floor"}
     if set(policy) - allowed:
         raise ValueError("result policy has unknown fields")
     if type(policy.get("version")) is not int or policy["version"] != 1:
@@ -81,8 +100,13 @@ def validate_result_policy(policy, index_sha256):
         if not isinstance(value, str) or len(value) != 64 or any(ch not in "0123456789abcdef" for ch in value):
             raise ValueError(f"result policy is missing valid {field} evidence")
     target = policy.get("target_precision")
-    if isinstance(target, bool) or not isinstance(target, (int, float)) or target != 0.95:
-        raise ValueError("result policy target precision must be 0.95")
+    if (isinstance(target, bool) or not isinstance(target, (int, float)) or not math.isfinite(target)
+            or not 0.5 <= target <= 1.0):
+        raise ValueError("result policy target precision must be between 0.5 and 1.0")
+    floor = policy.get("candidate_floor")
+    if "candidate_floor" in policy and (isinstance(floor, bool) or not isinstance(floor, (int, float))
+                                        or not math.isfinite(floor) or not -1 <= floor <= 1):
+        raise ValueError("result policy candidate_floor must be a finite number from -1 to 1")
     queries = policy.get("development_queries")
     if type(queries) is not int or queries < 1:
         raise ValueError("result policy needs development evidence")
@@ -96,7 +120,7 @@ def validate_result_policy(policy, index_sha256):
         gate = levels[name]
         if not isinstance(gate, dict) or type(gate.get("enabled")) is not bool:
             raise ValueError(f"invalid {name} policy gate")
-        if gate.get("target_precision") != 0.95:
+        if gate.get("target_precision") != target:
             raise ValueError(f"invalid {name} target precision")
         if not isinstance(gate.get("gate"), str) or gate["gate"] not in {
             "point precision", "Wilson 95% lower bound"
@@ -117,14 +141,14 @@ def validate_result_policy(policy, index_sha256):
             if (isinstance(precision, bool) or not isinstance(precision, (int, float)) or
                     not math.isfinite(precision) or not math.isclose(precision, correct / accepted, abs_tol=1e-12)):
                 raise ValueError(f"invalid {name} precision evidence")
-            if gate["gate"] == "point precision" and precision < 0.95:
+            if gate["gate"] == "point precision" and precision < target:
                 raise ValueError(f"{name} point precision is below target")
             if gate["gate"] == "Wilson 95% lower bound":
                 interval = gate.get("precision_95pct_interval")
                 if (not isinstance(interval, list) or len(interval) != 2 or
                         any(isinstance(value, bool) or not isinstance(value, (int, float)) or
                             not math.isfinite(value) for value in interval) or
-                        not 0 <= interval[0] <= interval[1] <= 1 or interval[0] < 0.95):
+                        not 0 <= interval[0] <= interval[1] <= 1 or interval[0] < target):
                     raise ValueError(f"{name} Wilson evidence is below target")
         elif threshold is not None or accepted != 0:
             raise ValueError(f"disabled {name} gate must have no accepted evidence")

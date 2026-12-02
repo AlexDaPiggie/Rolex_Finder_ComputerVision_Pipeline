@@ -84,9 +84,10 @@ class WatchCandidate(WireModel):
 
 
 class LocalWatchResult(WireModel):
-    status: Literal["match", "no_match", "no_watch"]
+    status: Literal["match", "candidates", "no_match", "no_watch"]
     provider: Literal["local"]
     candidate: WatchCandidate | None
+    candidates: list[WatchCandidate] = []
 
 
 class ProviderWatchResult(WireModel):

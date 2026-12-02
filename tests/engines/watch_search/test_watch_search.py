@@ -218,3 +218,121 @@ def test_old_index_without_dtype_key_loads_as_float32(tmp_path):
     full, _ = _random_index(n=5)
     full.save(tmp_path / "i.npz")
     assert WatchIndex.load(tmp_path / "i.npz").storage_dtype == "float32"
+
+
+from src.engines.watch_search.local_search import search as local_search_fn
+from src.engines.watch_search.policy import decide_result
+
+
+def _ranked(score, n=4):
+    return [{"brand": f"B{i % 2}", "model": f"M{i}", "reference": f"R{i}", "similarity": score, "rank": i + 1,
+             "photo": {"source_url": "u"}} for i in range(n)]
+
+
+GATES_OFF = {"levels": {level: {"enabled": False, "threshold": None} for level in ("brand", "model", "reference")},
+             "candidate_floor": 0.5}
+
+
+def test_candidates_state_between_floor_and_gates():
+    result = decide_result(_ranked(0.55), GATES_OFF)
+    assert result["status"] == "candidates"
+    assert result["candidate"] is None
+    assert len(result["candidates"]) == 3
+    assert len({(c["brand"], c["reference"]) for c in result["candidates"]}) == 3
+    assert all(set(c) <= {"brand", "model", "reference"} for c in result["candidates"])
+
+
+def test_below_floor_is_no_match():
+    assert decide_result(_ranked(0.45), GATES_OFF) == {"status": "no_match", "candidate": None}
+
+
+def test_missing_floor_never_gives_candidates():
+    policy = {"levels": GATES_OFF["levels"]}
+    assert decide_result(_ranked(0.9), policy) == {"status": "no_match", "candidate": None}
+
+
+def test_absent_reference_never_returns_reference_field_when_gate_fails():
+    policy = {"candidate_floor": 0.5, "levels": {
+        "brand": {"enabled": True, "threshold": 0.6},
+        "model": {"enabled": False, "threshold": None},
+        "reference": {"enabled": False, "threshold": None}}}
+    result = decide_result(_ranked(0.7), policy)
+    assert result["status"] == "match"
+    assert "reference" not in result["candidate"] and "model" not in result["candidate"]
+
+
+def _valid_policy(target):
+    index_hash = "a" * 64
+    policy = {
+        "version": 1, "target_precision": target, "development_queries": 20,
+        "note": "Frozen scorecard", "index_sha256": index_hash,
+        "pooling_options": watch_search.POOLING_OPTIONS,
+        "levels": {level: {"enabled": False, "threshold": None, "accepted": 0, "correct": 0,
+                            "false_accepts": 0, "target_precision": target, "gate": "point precision"}
+                   for level in ("brand", "model", "reference")},
+        "release_gates": {"release_ready": True, "measured_gates_met": True, "source_access_verified": True},
+        "release_evidence": {key: "b" * 64 for key in (
+            "development_output_sha256", "heldout_output_sha256", "manifest_sha256", "source_access_report_sha256")},
+    }
+    policy["release_evidence"]["index_sha256"] = index_hash
+    return policy, index_hash
+
+
+def test_policy_accepts_090_target_and_candidate_floor():
+    policy, index_hash = _valid_policy(0.90)
+    policy["candidate_floor"] = 0.4
+    assert watch_search.validate_result_policy(policy, index_hash) is policy
+
+
+@pytest.mark.parametrize("target", [0.4, 1.01])
+def test_policy_rejects_target_outside_range(target):
+    policy, index_hash = _valid_policy(target)
+    with pytest.raises(ValueError, match="target precision"):
+        watch_search.validate_result_policy(policy, index_hash)
+
+
+@pytest.mark.parametrize("floor", [1.5, float("nan"), True])
+def test_policy_rejects_bad_candidate_floor(floor):
+    policy, index_hash = _valid_policy(0.90)
+    policy["candidate_floor"] = floor
+    with pytest.raises(ValueError, match="candidate_floor"):
+        watch_search.validate_result_policy(policy, index_hash)
+
+
+def test_enabled_level_is_held_to_the_policy_target():
+    policy, index_hash = _valid_policy(0.90)
+    policy["levels"]["brand"].update(enabled=True, threshold=0.5, accepted=10, correct=9, false_accepts=1,
+                                      precision=0.9)
+    assert watch_search.validate_result_policy(policy, index_hash) is policy
+    policy["levels"]["brand"].update(correct=8, false_accepts=2, precision=0.8)
+    with pytest.raises(ValueError, match="below target"):
+        watch_search.validate_result_policy(policy, index_hash)
+
+
+def test_search_handles_one_by_four_thousand_image():
+    class Encoder:
+        def embed(self, images):
+            return np.array([[1.0, 0.0]] * len(images))
+
+    index = WatchIndex([GalleryPhoto("Omega", "Sea", "1", None, {"source_url": "u"})], [[1, 0]], "stub")
+    result = local_search_fn(Image.new("RGB", (4000, 1)), index, Encoder(), has_watch=lambda _: True,
+                             load_policy=lambda _: GATES_OFF)
+    assert result["status"] == "candidates"
+    assert result["candidates"] == [{"brand": "Omega", "model": "Sea", "reference": "1"}]
+    assert "candidate" in result and result["candidate"] is None
+
+
+def test_search_result_never_exposes_private_fields():
+    class Encoder:
+        def embed(self, images):
+            return np.array([[1.0, 0.0]] * len(images))
+
+    row = GalleryPhoto("Omega", "Sea", "1", None,
+                       {"source_url": "https://shop/1", "retailer": "shop", "local_path": "C:/secret/a.jpg"})
+    policy = {"candidate_floor": 0.5, "levels": {level: {"enabled": True, "threshold": 0.5}
+                                                  for level in ("brand", "model", "reference")}}
+    result = local_search_fn(Image.new("RGB", (40, 40)), WatchIndex([row], [[1, 0]], "stub"), Encoder(),
+                             has_watch=lambda _: True, load_policy=lambda _: policy)
+    assert result["status"] == "match"
+    assert result["candidate"]["photo"] == {"source_url": "https://shop/1"}
+    assert "secret" not in str(result) and "retailer" not in str(result)
