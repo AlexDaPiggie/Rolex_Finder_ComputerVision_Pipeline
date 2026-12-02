@@ -1,6 +1,4 @@
 """Lazy standard Rolex models and classification pipeline."""
-import os
-from pathlib import Path
 
 from PIL import Image
 import torch
@@ -9,10 +7,11 @@ from src.inference.rolex_classifier import build_eval_transform, create_model
 from src.identify.clip_matcher import rank_variants, rank_variants_head
 from src.identify.variants import load_catalog, variants_family
 from src.identify.summary import format_model_name
+from src.config import get_settings
 from src.inference.device import resolve_device
 from src.inference.timing import timed
 
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
+PROJECT_ROOT = get_settings().root
 VARIANT_CATALOG_PATH = PROJECT_ROOT / 'src/identify/rolex_variants.json'
 MODEL_PATH = PROJECT_ROOT / 'models/rolex_classifier_model.pt'
 HEAD_PATH = PROJECT_ROOT / 'models/clip_head.pt'
@@ -50,7 +49,7 @@ def get_head():
     global _head
     if _head is None:
         _head = False
-        if HEAD_PATH.exists() and os.getenv('FAMILY_MODEL', 'clip_head') != 'effnet':
+        if HEAD_PATH.exists() and get_settings().family_model != 'effnet':
             head = torch.load (HEAD_PATH, map_location = device, weights_only = True)
             _head = head
     return _head or None
@@ -62,7 +61,7 @@ def get_variant_head():
     global _variant_head
     if _variant_head is None:
         _variant_head = False
-        if VARIANT_HEAD_PATH.exists() and os.getenv('VARIANT_MODEL', 'head') != 'zero_shot':
+        if VARIANT_HEAD_PATH.exists() and get_settings().variant_model != 'zero_shot':
             _variant_head = torch.load (VARIANT_HEAD_PATH, map_location = 'cpu', weights_only = True)
     return _variant_head or None
 
@@ -74,7 +73,7 @@ def get_open_set():
     '''
     global _open_set
     if _open_set is None:
-        if os.getenv('OPEN_SET', 'off') == 'on' and OPEN_SET_PATH.exists():
+        if get_settings().open_set and OPEN_SET_PATH.exists():
             _open_set = torch.load (OPEN_SET_PATH, map_location = 'cpu', weights_only = True)
         else:
             _open_set = {}

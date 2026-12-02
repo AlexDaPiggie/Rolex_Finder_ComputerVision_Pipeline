@@ -1,4 +1,4 @@
-import os
+from src.config import get_settings
 import torch
 from PIL import Image
 from transformers import pipeline
@@ -23,7 +23,7 @@ def get_detector():
         _detector = pipeline (
             task = 'zero-shot-image-classification',
             model = MODEL_NAME,
-            token = os.getenv("HF_TOKEN"),
+            token = get_settings().hf_token,
             device = 0 if is_cuda else -1,
             torch_dtype = torch.float16 if is_cuda else torch.float32,
         )

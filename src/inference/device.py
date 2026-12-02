@@ -1,14 +1,9 @@
-import os 
 import torch
 
-VALID_DEVICE_VALUES = {"auto", "cpu", "cuda"}
+from src.config import get_settings
 
 def resolve_device():
-    requested = os.getenv ("MODEL_DEVICE", "auto").strip().lower()
-    if requested not in VALID_DEVICE_VALUES: 
-        raise ValueError(
-            "MODEL_DEVICE must be one of: auto, cpu, cuda"
-        )
+    requested = get_settings().model_device
     if requested == "auto": 
         requested = "cuda" if torch.cuda.is_available() else "cpu"
 

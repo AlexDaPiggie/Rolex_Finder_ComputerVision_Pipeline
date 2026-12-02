@@ -1,6 +1,5 @@
 """Multi-brand watch search API. Run with uvicorn src.api.watch_search:app."""
 import logging
-import os
 import json
 from io import BytesIO
 from secrets import token_urlsafe
@@ -14,7 +13,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import Response
 from PIL import Image
 
-from src.identify.watchid import DEFAULT_SCAN_URL, SCAN_URLS, WatchIDError, public_https, scan
+from src.config import get_settings
+from src.identify.watchid import SCAN_URLS, WatchIDError, public_https, scan
 from src.identify.result_policy import LEVELS, POOLING_OPTIONS, decide_result, validate_result_policy
 from src.identify.local_search import (DetectionUnavailable, PolicyUnavailable, SearchUnavailable,
                                        public_candidate as _public_candidate, search as search_catalog)
@@ -26,7 +26,7 @@ from src.api.image_upload import MAX_BYTES, decode_watch_upload
 __all__ = ["LEVELS", "POOLING_OPTIONS", "decide_result", "validate_result_policy", "_public_candidate"]
 
 app = FastAPI(title="Watch Finder")
-app.add_middleware(CORSMiddleware, allow_origins=os.getenv("WATCH_ORIGINS", "").split(),
+app.add_middleware(CORSMiddleware, allow_origins=get_settings().watch_origins,
                    allow_origin_regex=r"http://(localhost|127\.0\.0\.1):\d+",
                    allow_methods=["GET", "POST"], allow_headers=["Content-Type"])
 logger = logging.getLogger(__name__)
@@ -95,9 +95,10 @@ def health():
 
 
 def watchid_settings():
-    key = os.getenv("WATCHID_API_KEY", "").strip()
-    origin = public_https(os.getenv("WATCHID_PUBLIC_ORIGIN", ""))
-    endpoint = os.getenv("WATCHID_SCAN_URL", DEFAULT_SCAN_URL)
+    settings = get_settings()
+    key = settings.watchid_api_key
+    origin = public_https(settings.watchid_public_origin)
+    endpoint = settings.watchid_scan_url
     if not key or origin is None or endpoint not in SCAN_URLS:
         return None
     url = urlsplit(origin)

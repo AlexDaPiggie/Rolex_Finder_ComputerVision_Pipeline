@@ -1,5 +1,5 @@
 """Encoders for the multi-brand gallery. Each index records its encoder."""
-import os
+from src.config import get_settings
 
 from src.inference.siglip_onnx import ImageEncoder
 
@@ -27,9 +27,10 @@ class ClipEncoder:
 
 
 def make_encoder(encoder_id):
-    threads = int(os.getenv("ORT_THREADS", "4"))
+    settings = get_settings()
+    threads = settings.ort_threads
     if encoder_id == SIGLIP:
-        return ImageEncoder(os.environ["SIGLIP_ONNX"], threads)
+        return ImageEncoder(str(settings.siglip_onnx), threads)
     if encoder_id == CLIP:
         return ClipEncoder(threads)
     raise ValueError(f"Unknown watch search encoder: {encoder_id}")

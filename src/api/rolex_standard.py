@@ -1,4 +1,3 @@
-import os
 import sys
 import time
 from pathlib import Path
@@ -8,6 +7,7 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
+from src.config import get_settings
 from src.detection.watch_cropper import crop_watch_stages
 from src.api.preprocessing_preview import build_steps, encode_data_url
 from src.api.contracts import ErrorResponse, StandardHealth, StandardRolexPrediction
@@ -89,5 +89,5 @@ if FRONTEND_DIST_DIR.exists():
 
 if __name__ == "__main__":
     import uvicorn
-    port = int(os.environ.get("PORT", 8000))
+    port = int(get_settings().port)
     uvicorn.run("src.api.rolex_standard:app", host="localhost", port=port, reload=True)

@@ -10,7 +10,7 @@ def test_index_and_encoder_are_loaded_once_and_bound_to_index_bytes(monkeypatch)
 
     index = type("Index", (), {"encoder_id": "encoder"})()
     calls = []
-    monkeypatch.setattr(runtime, "Path", lambda value: PathStub())
+    monkeypatch.setattr(runtime, "get_settings", lambda: type("S", (), {"watch_index": PathStub()})())
     monkeypatch.setattr(runtime.WatchIndex, "load", lambda path: calls.append("index") or index)
     monkeypatch.setattr(runtime, "make_encoder", lambda name: calls.append(name) or object())
     runtime.load_runtime.cache_clear()

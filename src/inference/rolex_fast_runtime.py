@@ -1,21 +1,22 @@
 """Lazy SigLIP Rolex model loading and warmup for the fast service."""
-import os
 import uuid
-from pathlib import Path
+
+from src.config import get_settings
 
 from src.identify.fast_identify import Identifier
 from src.identify.summary import format_model_name
 from src.inference.siglip_onnx import ImageEncoder, centre_crop
 from src.inference.timing import STARTUP, timed
 
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
-ONNX_PATH = os.getenv("SIGLIP_ONNX", str(PROJECT_ROOT / "models/siglip_vision.onnx"))
+_settings = get_settings()
+PROJECT_ROOT = _settings.root
+ONNX_PATH = str(_settings.siglip_onnx)
 HEAD_PATH = PROJECT_ROOT / "models/siglip_head.npz"
 CATALOG_PATH = PROJECT_ROOT / "src/identify/rolex_variants.json"
 GALLERY_PATH = PROJECT_ROOT / "models/variant_gallery.npz"
 REFERENCE_PATH = PROJECT_ROOT / "models/reference_gallery.npz"
 COLOUR_PATH = PROJECT_ROOT / "models/colour_check.npz"
-THREADS = int(os.getenv("ORT_THREADS", "4"))
+THREADS = _settings.ort_threads
 
 
 _models = None
