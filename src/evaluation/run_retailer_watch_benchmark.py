@@ -347,8 +347,7 @@ def main() -> None:
         from src.evaluation.calibrate_watch_search import rolex_vs_fast
         comparison = rolex_vs_fast(json.loads(args.output.read_text(encoding="utf-8")),
                                    json.loads(args.compare_fast.read_text(encoding="utf-8")))
-        args.output.with_suffix(".compare.json").write_text(json.dumps(comparison, indent=2) + "
-", encoding="utf-8")
+        args.output.with_suffix(".compare.json").write_text(json.dumps(comparison, indent=2) + "\n", encoding="utf-8")
         print(json.dumps({"rolex_vs_fast": comparison}, indent=2))
 
 
