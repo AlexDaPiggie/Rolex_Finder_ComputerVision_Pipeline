@@ -52,6 +52,17 @@ Options to get 3 retailers with 1,000 or more photos each:
 3. Use official manufacturer or authorized-dealer imagery with an explicit grant (Seiko, Casio, Citizen product pages).
 4. Run the product as private research only and treat the 3-retailer count as a research gate, not a public deploy. Rights risk stays with you.
 
+Decision (user): route 4, private research scrape. Any source is fine as long as the data is good. Scrape politely (delay, no logins, no public display).
+
+Supply probe (a few single requests, nothing saved):
+- seikowatches.com (official, robots.txt has no disallow): HTTP 200. Lineup pages list product pages by reference (e.g. `/us-en/products/5sports/srpl83`, `SRPL83K1`). About 2 clean photos per reference (`..._01_1x1.jpg`, `..._02_1x1.jpg`). Good labels, low photos per reference.
+- citizenwatch.com: HTTP 200, large page. Not probed further.
+- casio.com and ashford.com: HTTP 403 to plain requests. Need rendering (Firecrawl CLI is installed) or skip.
+- Jomashop and Macy's: Jomashop needs rendering, Macy's 403 (see above).
+- Reality check: official sites give about 2-5 photos per reference. The 40,000 photo goal needs marketplace-style sources with many photos per listing (Jomashop, eBay, Amazon, dealers).
+
+Policy gate warning: `calibrate_watch_search` only writes `models/watch_search_policy.json` when `source_access_verified` is true, and `validate_result_policy` requires it too. Route 4 has no grants, so the policy will NOT be written and the engine will stay degraded. Needs a code change (explicit research-only override) or grants.
+
 ## Runbook
 
 1. (Done, see above.) Brand quotas: put listing counts per brand in a CSV (`brand,listings`), then
