@@ -58,3 +58,13 @@ def test_predict_is_sync_handler():
     import inspect
 
     assert not inspect.iscoroutinefunction(rolex_standard.predict)
+
+
+def test_no_watch_lists_model_families(monkeypatch):
+    monkeypatch.setattr(rolex_standard, "crop_watch_stages", lambda image: (image, {"reason": "no_watch_detected"}, {}))
+    monkeypatch.setattr(rolex_standard, "family_names", lambda: ["a", "b"])
+    image = BytesIO()
+    Image.new("RGB", (20, 20)).save(image, "JPEG")
+    response = TestClient(rolex_standard.app).post("/predict", files={"file": ("w.jpg", image.getvalue(), "image/jpeg")})
+    assert response.status_code == 200
+    assert response.json()["probabilities"] == {"a": 0.0, "b": 0.0}

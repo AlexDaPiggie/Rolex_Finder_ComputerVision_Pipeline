@@ -16,7 +16,7 @@ from src.api.image_upload import MAX_BYTES, decode_rolex_upload as decode_image
 from src.inference.timing import STARTUP, timed
 from src.inference.rolex_standard_runtime import (
     get_model, load_model, get_head, get_variant_head, get_open_set,
-    head_probabilities, predict_family, predict_image,
+    head_probabilities, predict_family, predict_image, family_names,
 )
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
@@ -58,7 +58,7 @@ def predict (file: UploadFile = File(...), include_steps: bool = False):
     with timed ('preprocess', timings):
         cropped_image, crop_info, stages = crop_watch_stages (image)
     if crop_info.get("reason") == "no_watch_detected":
-        return no_watch_response()
+        return no_watch_response(family_names())
     
     result = predict_image (cropped_image, timings)
     result["crop_info"] = crop_info

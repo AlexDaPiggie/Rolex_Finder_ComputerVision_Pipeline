@@ -105,6 +105,12 @@ def ensure_family_model():
     except FileNotFoundError as error:
         raise RuntimeError(f'No family model available: {error}') from error
 
+def family_names() -> list[str]:
+    '''Family names of the model in use: the CLIP head if loaded, otherwise the EfficientNet.'''
+    ensure_family_model()
+    head = get_head()
+    return list(head['class_names'] if head is not None else class_names)
+
 def predict_family (image: Image.Image):
     '''
     Run only the family classifier. Returns predicted_class, confidence and sorted probabilities.
