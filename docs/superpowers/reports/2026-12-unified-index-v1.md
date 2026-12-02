@@ -1,6 +1,6 @@
 # Unified index v1 - status
 
-Status: step 1 done. Steps 2-7 NOT RUN. No new data was collected, no index built, no evaluation done. No precision or coverage numbers exist yet.
+Status: step 1 done. Step 2 assessed, blocked on source rights. Steps 3-7 NOT RUN. No new data was collected, no index built, no evaluation done. No precision or coverage numbers exist yet.
 
 Code for the pipeline is done (plan tasks 1-5, 7, 8). This file is the runbook for task 6.
 
@@ -29,6 +29,28 @@ Notes:
 - Quotas follow listing count only, so Rolex gets the largest share. Quotas are about 8 photos per listing, so check each source can supply that many photos per listing.
 - These counts come from one retailer. Casio, Seiko, Citizen and other brands from the earlier pilot are not in P6, so they have no quota yet. Add their counts before step 2 if they should be in scope.
 - Photos now (10,051) are private research assets, not cleared for the public demo. Step 2 needs 3 retailers with 1,000 or more kept photos each; only SwissWatchExpo exists so far.
+
+## Step 2: collection check (no downloads made)
+
+Scope change (user): entry-level brands (Casio, Seiko, Citizen, Orient, Bulova and similar) are in scope. They have no listing counts yet, so step 1 quotas must be redone once counts exist.
+
+What exists locally (`data/retailer-intake/`):
+- SwissWatchExpo: 10,051 photos (P6-v1) plus 451 pilot photos. Luxury brands only. No Casio, Seiko, Citizen, Orient or Bulova.
+- Jomashop: 359 discovered listing URLs, 3 gallery images downloaded (Seiko only). Macy's: 320 discovered URLs, 1 image downloaded (Fossil).
+- 24 reviewed multi-retailer development rows (Seiko, Bulova, Citizen, Fossil, Michael Kors, Gevril).
+- Entry-level supply is therefore effectively zero today. Jomashop and Macy's are the only planned sources for it.
+
+Blocker (from `WF1_PROTOCOL.md`):
+- Jomashop terms restrict automated access and copying. No feed credentials or storage/indexing/evaluation grant verified.
+- Macy's terms exclude collection of listings, images and automated extraction. Direct requests returned HTTP 403. No grant verified.
+- The protocol requires a recorded grant for storage, indexing and evaluation before admission. Bulk downloads from either site would break their stated terms.
+- SwissWatchExpo terms allow personal, noncommercial use only. A public deployed index may not qualify. Needs a decision.
+
+Options to get 3 retailers with 1,000 or more photos each:
+1. Apply for the Jomashop affiliate feed (Commission Junction) and a Macy's partner export. Slow, but gives rights.
+2. Ask for written permission or an export from a smaller dealer (for example European Watch Company, Chrono24 draft already written).
+3. Use official manufacturer or authorized-dealer imagery with an explicit grant (Seiko, Casio, Citizen product pages).
+4. Run the product as private research only and treat the 3-retailer count as a research gate, not a public deploy. Rights risk stays with you.
 
 ## Runbook
 
