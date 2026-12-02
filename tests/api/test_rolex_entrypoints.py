@@ -3,7 +3,7 @@ from io import BytesIO
 from fastapi.testclient import TestClient
 from PIL import Image
 
-from src.api import rolex_fast, rolex_standard
+from src.api import fast_app as rolex_fast, standard_app as rolex_standard
 from src.engines.common.rolex_classifier import build_eval_transform
 from src.training.dataset import build_transforms
 
@@ -43,7 +43,7 @@ def test_predict_rejects_empty_upload():
 
 
 def test_predict_rejects_oversize():
-    from src.api.image_upload import MAX_BYTES
+    from src.api.shared import MAX_BYTES
 
     body = b"0" * (MAX_BYTES + 1)
     response = TestClient(rolex_standard.app).post("/predict", files={"file": ("big.jpg", body, "image/jpeg")})

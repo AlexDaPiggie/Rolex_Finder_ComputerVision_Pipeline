@@ -95,5 +95,5 @@ class RolexWatchAPI:
 
     @modal.asgi_app()
     def web(self): 
-        from src.api.rolex_standard import app as fastapi_app
+        from src.api.standard_app import app as fastapi_app
         return fastapi_app

@@ -1,5 +1,5 @@
 """
-TEST deployment of the fast pipeline (src/api/rolex_fast.py) on a Modal CPU container. Separate app: the live
+TEST deployment of the fast pipeline (src/api/fast_app.py) on a Modal CPU container. Separate app: the live
 `rolex-watch-recognizer` is not touched.
 
     modal run experiments/modal/modal_siglip.py          # once: puts vision.onnx on the volume
@@ -68,6 +68,6 @@ class FastAPIApp:
 
     @modal.asgi_app()
     def web(self):
-        from src.api.rolex_fast import app as fastapi_app
+        from src.api.fast_app import app as fastapi_app
 
         return fastapi_app

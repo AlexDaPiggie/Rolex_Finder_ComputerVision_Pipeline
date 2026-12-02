@@ -3,7 +3,7 @@ from fastapi.testclient import TestClient
 from PIL import Image
 import torch 
 import torch.nn as nn
-from src.api import rolex_standard as main
+from src.api import standard_app as main
 from src.engines.standard import runtime as runtime
 
 class FixedModel (nn.Module):

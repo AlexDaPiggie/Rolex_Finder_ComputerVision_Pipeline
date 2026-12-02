@@ -1,4 +1,4 @@
-"""Multi-brand watch search API. Run with uvicorn src.api.watch_search:app."""
+"""Multi-brand watch search API. Run with uvicorn src.api.watch_app:app."""
 import logging
 import json
 from io import BytesIO
@@ -9,7 +9,6 @@ from typing import Annotated, Literal
 from urllib.parse import urlsplit
 
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
-from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import Response
 from PIL import Image
 
@@ -20,15 +19,14 @@ from src.engines.watch_search.local_search import (DetectionUnavailable, PolicyU
                                        public_candidate as _public_candidate, search as search_catalog)
 from src.api.contracts import ErrorResponse, LocalWatchResult, ProviderWatchResult, WatchCapabilities, WatchHealth
 from src.engines.watch_search.runtime import load_runtime, load_result_policy
-from src.api.image_upload import MAX_BYTES, decode_watch_upload
+from src.api.image_upload import decode_watch_upload
+from src.api.shared import add_cors, read_upload
 
 # Legacy names re-exported for older imports and tests.
 __all__ = ["LEVELS", "POOLING_OPTIONS", "decide_result", "validate_result_policy", "_public_candidate"]
 
 app = FastAPI(title="Watch Finder")
-app.add_middleware(CORSMiddleware, allow_origins=get_settings().watch_origins,
-                   allow_origin_regex=r"http://(localhost|127\.0\.0\.1):\d+",
-                   allow_methods=["GET", "POST"], allow_headers=["Content-Type"])
+add_cors(app)
 logger = logging.getLogger(__name__)
 MAX_PIXELS = 50_000_000
 relay_lock = Lock()
@@ -154,9 +152,7 @@ def search_watchid(image, settings):
                                   400: {"model": ErrorResponse}, 413: {"model": ErrorResponse},
                                   502: {"model": ErrorResponse}, 503: {"model": ErrorResponse}})
 def identify(file: UploadFile = File(...), mode: Annotated[Literal["local", "watchid"], Form()] = "local"):
-    contents = file.file.read(MAX_BYTES + 1)
-    if len(contents) > MAX_BYTES:
-        raise HTTPException(413, "Image exceeds 15 MB")
+    contents = read_upload(file)
     image = decode_watch_upload(contents, MAX_PIXELS)
     if mode == "watchid":
         settings = watchid_settings()

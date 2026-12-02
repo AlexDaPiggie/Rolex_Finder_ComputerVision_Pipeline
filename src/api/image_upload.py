@@ -7,8 +7,6 @@ from PIL import Image, ImageOps, UnidentifiedImageError
 from src.engines.common.siglip_onnx import load_image
 
 
-MAX_BYTES = 15 * 1024 * 1024
-
 
 def decode_upload(contents: bytes, max_pixels: int | None = None) -> Image.Image:
     """Decode an upload. Without max_pixels: EXIF-rotated RGB (Rolex apps). With it: pixel-capped (watch search)."""

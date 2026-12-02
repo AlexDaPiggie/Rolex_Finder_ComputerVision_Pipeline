@@ -4,7 +4,7 @@ from io import BytesIO
 from fastapi.testclient import TestClient
 from PIL import Image
 
-from src.api import rolex_fast as fast, rolex_standard as main, watch_search
+from src.api import fast_app as fast, standard_app as main, watch_app as watch_search
 from src.api.contracts import (
     ErrorResponse, FastHealth, FastRolexPrediction, LocalWatchResult,
     ProviderWatchResult, StandardHealth, StandardRolexPrediction, WatchHealth,

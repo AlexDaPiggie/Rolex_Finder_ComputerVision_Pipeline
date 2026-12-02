@@ -1,7 +1,7 @@
 import sys
 import time
 from pathlib import Path
-from fastapi import FastAPI, File, HTTPException, UploadFile
+from fastapi import FastAPI, File, UploadFile
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
 if str(PROJECT_ROOT) not in sys.path:
@@ -12,13 +12,13 @@ from src.detection.watch_cropper import crop_watch_stages
 from src.api.preprocessing_preview import build_steps, encode_data_url
 from src.api.contracts import ErrorResponse, StandardHealth, StandardRolexPrediction
 from src.api.rolex_response import no_watch_response
-from src.api.image_upload import MAX_BYTES, decode_rolex_upload as decode_image
+from src.api.image_upload import decode_rolex_upload as decode_image
+from src.api.shared import add_cors, read_upload
 from src.engines.common.timing import STARTUP, timed
 from src.engines.standard.runtime import (
     get_model, load_model, get_head, get_variant_head, get_open_set,
     head_probabilities, predict_family, predict_image, family_names,
 )
-from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
 # Names re-exported for importers of this module.
@@ -32,17 +32,7 @@ VARIANT_HEAD_PATH = PROJECT_ROOT / 'models/variant_head.pt'
 OPEN_SET_PATH = PROJECT_ROOT / 'models/open_set.pt'
 
 app = FastAPI(title = 'Rolex Classifier')
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=[
-        "https://rolex-finder.vercel.app",
-        "https://rolexfinder.onrender.com",
-    ],
-    allow_origin_regex=r"https://.*\.onrender\.com",
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
+add_cors(app)
 
 '''
 FastAPI format to operate the project pipeline
@@ -54,9 +44,7 @@ def predict (file: UploadFile = File(...), include_steps: bool = False):
     '''
     timings: dict = {}
     request_start = time.perf_counter()
-    contents = file.file.read(MAX_BYTES + 1)
-    if len(contents) > MAX_BYTES:
-        raise HTTPException(413, "Image exceeds 15 MB")
+    contents = read_upload(file)
     with timed ('decode', timings):
         image = decode_image (contents)
     with timed ('preprocess', timings):
@@ -90,4 +78,4 @@ if FRONTEND_DIST_DIR.exists():
 if __name__ == "__main__":
     import uvicorn
     port = int(get_settings().port)
-    uvicorn.run("src.api.rolex_standard:app", host="localhost", port=port, reload=True)
+    uvicorn.run("src.api.standard_app:app", host="localhost", port=port, reload=True)

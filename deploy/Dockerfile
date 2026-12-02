@@ -13,4 +13,4 @@ COPY src ./src
 COPY models ./models
 COPY assets ./assets
 
-CMD ["sh", "-c", "uvicorn src.api.rolex_standard:app --host 0.0.0.0 --port ${PORT:-10000}"]
+CMD ["sh", "-c", "uvicorn src.api.standard_app:app --host 0.0.0.0 --port ${PORT:-10000}"]

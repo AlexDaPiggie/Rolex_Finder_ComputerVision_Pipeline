@@ -5,7 +5,7 @@ import pytest
 from fastapi import HTTPException, UploadFile
 from PIL import Image
 
-from src.api import watch_search
+from src.api import watch_app as watch_search
 from src.engines.watch_search.index import GALLERY, GalleryPhoto, WatchIndex, catalog_photos
 
 
@@ -60,7 +60,7 @@ def test_identify_returns_an_unknown_and_rejects_invalid_upload(monkeypatch):
     with pytest.raises(HTTPException) as invalid:
         watch_search.identify(UploadFile(BytesIO(b"bad"), filename="bad.txt"))
     assert invalid.value.status_code == 400
-    monkeypatch.setattr(watch_search, "MAX_BYTES", 2)
+    monkeypatch.setattr("src.api.shared.MAX_BYTES", 2)
     with pytest.raises(HTTPException) as oversized:
         watch_search.identify(UploadFile(BytesIO(image.getvalue()), filename="big.jpg"))
     assert oversized.value.status_code == 413
