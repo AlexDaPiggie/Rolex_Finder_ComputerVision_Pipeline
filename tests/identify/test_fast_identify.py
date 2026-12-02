@@ -4,7 +4,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from src.identify.fast_identify import REFERENCE_MATCHES, Identifier
+from src.engines.fast.identify import REFERENCE_MATCHES, Identifier
 from src.training.variant_gallery import file_references, has_variant_detail, matches
 
 ROOT = Path(__file__).resolve().parents[2]

@@ -5,7 +5,7 @@ from pathlib import Path
 
 import numpy as np
 
-from src.identify.fast_identify import Identifier
+from src.engines.fast.identify import Identifier
 from src.training import siglip_head as sh
 
 d = sh.load(Path("features_out/enc"))
@@ -31,7 +31,7 @@ row = {Path(f).name: i for i, f in enumerate(d["files"])}
 views = np.stack([d["extra"]["real_full"], d["extra"]["real_centre"]], axis=1)
 t1 = t3 = 0
 queries = json.loads(Path("benchmarks/real_variant_labels.json").read_text(encoding="utf-8"))
-from src.identify.fast_identify import family_probabilities
+from src.engines.fast.identify import family_probabilities
 for q in queries:
     name = Path(q["file"]).name
     v = views[al[name]]

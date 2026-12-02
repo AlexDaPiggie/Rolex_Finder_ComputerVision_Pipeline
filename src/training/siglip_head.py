@@ -19,7 +19,7 @@ from pathlib import Path
 
 import numpy as np
 
-from src.identify.fast_identify import variant_scores, watch_margin
+from src.engines.fast.identify import variant_scores, watch_margin
 from src.training.clip_head import predict, train_head
 
 TAG = "siglip2-b16-256"

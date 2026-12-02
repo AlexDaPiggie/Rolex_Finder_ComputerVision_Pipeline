@@ -11,7 +11,7 @@ from pathlib import Path
 import numpy as np
 
 from benchmarks.exp.stella import CACHE, STELLA, add_stella
-from src.identify.fast_identify import Identifier, family_probabilities
+from src.engines.fast.identify import Identifier, family_probabilities
 from src.training import siglip_head as sh
 
 HEAD, CATALOG, GALLERY = "models/siglip_head.npz", "assets/rolex_variants.json", "models/variant_gallery.npz"

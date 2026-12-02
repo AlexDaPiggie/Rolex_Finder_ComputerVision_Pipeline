@@ -13,7 +13,7 @@ from src.api.preprocessing_preview import build_steps, encode_data_url
 from src.api.contracts import ErrorResponse, StandardHealth, StandardRolexPrediction
 from src.api.rolex_response import no_watch_response
 from src.api.image_upload import MAX_BYTES, decode_rolex_upload as decode_image
-from src.inference.timing import STARTUP, timed
+from src.engines.common.timing import STARTUP, timed
 from src.inference.rolex_standard_runtime import (
     get_model, load_model, get_head, get_variant_head, get_open_set,
     head_probabilities, predict_family, predict_image, family_names,

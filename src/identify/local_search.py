@@ -5,7 +5,7 @@ from typing import Any, Protocol
 from PIL import Image
 
 from src.identify.result_policy import decide_result
-from src.inference.siglip_onnx import centre_crop
+from src.engines.common.siglip_onnx import centre_crop
 
 
 class Encoder(Protocol):

@@ -6,10 +6,10 @@ import torch
 from src.inference.rolex_classifier import build_eval_transform, create_model
 from src.identify.clip_matcher import rank_variants, rank_variants_head
 from src.identify.variants import load_catalog, variants_family
-from src.identify.summary import format_model_name
+from src.engines.common.summary import format_model_name
 from src.config import get_settings
-from src.inference.device import resolve_device
-from src.inference.timing import timed
+from src.engines.common.device import resolve_device
+from src.engines.common.timing import timed
 
 PROJECT_ROOT = get_settings().root
 VARIANT_CATALOG_PATH = PROJECT_ROOT / 'assets/rolex_variants.json'

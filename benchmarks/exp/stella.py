@@ -16,8 +16,8 @@ from urllib.parse import urlparse
 
 import numpy as np
 
-from src.identify.fast_identify import Identifier, family_probabilities
-from src.inference.siglip_onnx import centre_crop, load_image
+from src.engines.fast.identify import Identifier, family_probabilities
+from src.engines.common.siglip_onnx import centre_crop, load_image
 from src.training import siglip_head as sh
 
 CACHE = Path("features_out/enc/stella.npz")

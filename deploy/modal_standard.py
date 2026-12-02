@@ -84,7 +84,7 @@ MIN_CONTAINERS = int(os.getenv("ROLEX_MIN_CONTAINERS", "0"))
 class RolexWatchAPI:
     @modal.enter()
     def load_models (self):
-        from src.inference.timing import STARTUP, timed
+        from src.engines.common.timing import STARTUP, timed
         from src.inference.warmup import warm_models
 
         # Seconds between Python starting in this container and this method running

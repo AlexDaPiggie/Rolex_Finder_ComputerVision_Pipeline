@@ -11,7 +11,7 @@ from pathlib import Path
 
 import numpy as np
 
-from src.identify.fast_identify import Identifier
+from src.engines.fast.identify import Identifier
 from src.training.variant_gallery import file_references, matches, normalise
 
 m = Identifier("models/siglip_head.npz", "assets/rolex_variants.json",

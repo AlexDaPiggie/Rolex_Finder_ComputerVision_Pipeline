@@ -9,10 +9,10 @@ import time
 from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 
-from src.inference.siglip_onnx import load_image
-from src.inference.timing import STARTUP, timed
+from src.engines.common.siglip_onnx import load_image
+from src.engines.common.timing import STARTUP, timed
 from src.api.contracts import ErrorResponse, FastHealth, FastRolexPrediction
-from src.inference.rolex_fast_runtime import (
+from src.engines.fast.runtime import (
     PROJECT_ROOT, ONNX_PATH, HEAD_PATH, CATALOG_PATH, GALLERY_PATH, REFERENCE_PATH,
     COLOUR_PATH, THREADS, load_models, container_id, predict_image,
 )

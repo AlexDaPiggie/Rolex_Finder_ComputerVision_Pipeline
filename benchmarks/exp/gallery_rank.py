@@ -15,7 +15,7 @@ from pathlib import Path
 
 import numpy as np
 
-from src.identify.fast_identify import Identifier, family_probabilities, softmax
+from src.engines.fast.identify import Identifier, family_probabilities, softmax
 from src.training import siglip_head as sh
 from src.training.clip_head import predict
 

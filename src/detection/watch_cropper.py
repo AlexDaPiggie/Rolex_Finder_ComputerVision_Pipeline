@@ -3,7 +3,7 @@ from functools import lru_cache
 import torch
 from PIL import Image
 from transformers import AutoModelForZeroShotObjectDetection, AutoProcessor
-from src.inference.device import resolve_device
+from src.engines.common.device import resolve_device
 import cv2
 import numpy as np
 

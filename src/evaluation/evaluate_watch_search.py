@@ -5,7 +5,7 @@ from pathlib import Path
 from time import perf_counter
 
 from src.identify.watch_search import ROOT, WatchIndex
-from src.inference.siglip_onnx import centre_crop, load_image
+from src.engines.common.siglip_onnx import centre_crop, load_image
 from src.inference.watch_encoder import make_encoder
 from src.training.watch_index import DEFAULT_INDEX
 

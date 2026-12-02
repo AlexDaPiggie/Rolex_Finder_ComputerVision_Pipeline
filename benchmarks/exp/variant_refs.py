@@ -9,7 +9,7 @@ from pathlib import Path
 import numpy as np
 
 from src.training import siglip_head as sh
-from src.identify.fast_identify import variant_scores
+from src.engines.fast.identify import variant_scores
 from src.training.clip_head import predict
 
 d = sh.load(Path("features_out/enc"))

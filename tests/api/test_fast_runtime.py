@@ -1,4 +1,4 @@
-from src.inference import rolex_fast_runtime as runtime
+from src.engines.fast import runtime as runtime
 from PIL import Image
 
 

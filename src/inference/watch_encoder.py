@@ -1,7 +1,7 @@
 """Encoders for the multi-brand gallery. Each index records its encoder."""
 from src.config import get_settings
 
-from src.inference.siglip_onnx import ImageEncoder
+from src.engines.common.siglip_onnx import ImageEncoder
 
 SIGLIP = "siglip2-base-patch16-256"
 CLIP = "clip-vit-base-patch16"

@@ -4,7 +4,7 @@ from io import BytesIO
 from fastapi import HTTPException
 from PIL import Image, ImageOps, UnidentifiedImageError
 
-from src.inference.siglip_onnx import load_image
+from src.engines.common.siglip_onnx import load_image
 
 
 MAX_BYTES = 15 * 1024 * 1024

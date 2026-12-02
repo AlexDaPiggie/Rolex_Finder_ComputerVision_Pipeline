@@ -2,8 +2,8 @@ from src.config import get_settings
 import torch
 from PIL import Image
 from transformers import pipeline
-from src.inference.device import resolve_device
-from src.identify.summary import variant_status
+from src.engines.common.device import resolve_device
+from src.engines.common.summary import variant_status
 
 '''
 This file implement the logic of the zero-shot clip model. This comes in action after the deeplearning model has predicted the Rolex model. It checks the model variants in the file rolex_variants.json to tell which specific variant that model is.

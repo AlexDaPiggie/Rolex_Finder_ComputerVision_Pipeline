@@ -57,7 +57,7 @@ def build() -> dict:
     from transformers import AutoModel, AutoTokenizer, SiglipVisionModel
 
     from src.identify.gate_prompts import NOT_WATCH_PROMPTS, WATCH_PROMPTS
-    from src.inference.siglip_onnx import centre_crop, load_image, preprocess
+    from src.engines.common.siglip_onnx import centre_crop, load_image, preprocess
 
     torch.set_num_threads(8)
     out_dir = Path(OUT)
@@ -161,7 +161,7 @@ def build() -> dict:
 @app.function(image=image, cpu=8, memory=8192, timeout=1800, volumes={DATA: volume})
 def embed_files(blobs: list[bytes]):
     """Embeddings of arbitrary photos, same code path as serving."""
-    from src.inference.siglip_onnx import ImageEncoder, load_image
+    from src.engines.common.siglip_onnx import ImageEncoder, load_image
 
     encoder = ImageEncoder(f"{OUT}/vision.onnx", threads=8)
     return [vector for start in range(0, len(blobs), 16)

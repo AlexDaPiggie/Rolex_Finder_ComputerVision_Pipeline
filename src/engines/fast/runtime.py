@@ -3,10 +3,10 @@ import uuid
 
 from src.config import get_settings
 
-from src.identify.fast_identify import Identifier
-from src.identify.summary import format_model_name
-from src.inference.siglip_onnx import ImageEncoder, centre_crop
-from src.inference.timing import STARTUP, timed
+from src.engines.fast.identify import Identifier
+from src.engines.common.summary import format_model_name
+from src.engines.common.siglip_onnx import ImageEncoder, centre_crop
+from src.engines.common.timing import STARTUP, timed
 
 _settings = get_settings()
 PROJECT_ROOT = _settings.root

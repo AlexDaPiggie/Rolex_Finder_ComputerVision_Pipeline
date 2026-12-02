@@ -17,7 +17,7 @@ from pathlib import Path
 import numpy as np
 
 from src.config import get_settings
-from src.identify.summary import CLOSEST_NOTE, variant_status
+from src.engines.common.summary import CLOSEST_NOTE, variant_status
 
 TOP_VARIANTS = 3
 LISTED_VARIANTS = 10

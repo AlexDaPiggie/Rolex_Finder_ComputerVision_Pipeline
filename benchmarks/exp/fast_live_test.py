@@ -19,7 +19,7 @@ import requests
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
-from src.identify.fast_identify import Identifier  # noqa: E402
+from src.engines.fast.identify import Identifier  # noqa: E402
 
 SAMPLE = ROOT / "front_end/public/examples/submariner.jpg"
 

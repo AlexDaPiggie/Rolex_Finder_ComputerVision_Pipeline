@@ -9,7 +9,7 @@ from pathlib import Path
 
 import numpy as np
 
-from src.identify.fast_identify import Identifier, family_probabilities
+from src.engines.fast.identify import Identifier, family_probabilities
 from src.training import siglip_head as sh
 
 STELLA = "president_stella"

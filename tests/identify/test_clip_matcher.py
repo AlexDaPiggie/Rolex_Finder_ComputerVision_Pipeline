@@ -118,7 +118,7 @@ def test_rank_variants_returns_a_score_for_every_variant():
 
 
 def test_variant_status_thresholds():
-    from src.identify.summary import MIN_GAP, MIN_TOP, variant_status
+    from src.engines.common.summary import MIN_GAP, MIN_TOP, variant_status
 
     assert (MIN_TOP, MIN_GAP) == (0.35, 0.08)
     assert variant_status(0.34, 0.0)[0] == "closest_known_matches"

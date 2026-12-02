@@ -62,7 +62,7 @@ SNAPSHOT = os.getenv("ROLEX_SNAPSHOT", "off") == "on"
 class FastAPIApp:
     @modal.enter(snap=SNAPSHOT)
     def load(self):
-        from src.inference.rolex_fast_runtime import load_models
+        from src.engines.fast.runtime import load_models
 
         load_models()
 
