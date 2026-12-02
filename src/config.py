@@ -55,7 +55,7 @@ def get_settings() -> Settings:
         siglip_onnx=Path(env("SIGLIP_ONNX", str(models / "siglip_vision.onnx"))),
         ort_threads=int(env("ORT_THREADS", "4")),
         watch_index=Path(env("WATCH_INDEX", str(models / "watch_search_index.npz"))),
-        watch_result_policy=Path(policy) if policy else None,
+        watch_result_policy=Path(policy) if policy else models / "watch_search_policy.json",
         watch_origins=env("WATCH_ORIGINS", "").split(),
         watchid_api_key=env("WATCHID_API_KEY", "").strip(),
         watchid_public_origin=env("WATCHID_PUBLIC_ORIGIN", ""),

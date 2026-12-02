@@ -32,8 +32,9 @@ ENGINES: dict[str, EngineInfo] = {
                    MODELS / "colour_check.npz", ASSETS / "rolex_variants.json", ASSETS / "referencePhotoMatches.json"),
     ),
     "watch_search": EngineInfo(
-        name="watch_search", status="experimental", app="src/api/watch_app.py", deploy="",
-        artifacts=(MODELS / "watch_search_index.npz", ASSETS / "watch_catalog.json"),
+        name="watch_search", status="production", app="src/api/watch_app.py", deploy="deploy/Dockerfile.watch",
+        artifacts=(MODELS / "watch_search_index.npz", MODELS / "watch_search_policy.json",
+                   MODELS / "siglip_vision.onnx"),
     ),
 }
 
@@ -44,5 +45,9 @@ ARTIFACT_SOURCES: dict[Path, str] = {
     MODELS / "reference_gallery.npz": "modal run experiments/modal/modal_siglip.py::gallery",
     MODELS / "colour_check.npz": "modal run experiments/modal/modal_siglip.py::gallery",
     ASSETS / "referencePhotoMatches.json": "python -m src.training.variant_gallery ref-matches",
-    MODELS / "watch_search_index.npz": "python -m src.training.watch_index",
+    MODELS / "watch_search_index.npz": "python -m src.training.watch_index --private-manifest <manifest.csv> "
+                                       "--root . --encoder siglip2-base-patch16-256",
+    MODELS / "watch_search_policy.json": "python -m src.evaluation.calibrate_watch_search --policy-output "
+                                         "models/watch_search_policy.json (see its --help)",
+    MODELS / "siglip_vision.onnx": "external: SigLIP2 base vision encoder ONNX export, saved as models/siglip_vision.onnx",
 }

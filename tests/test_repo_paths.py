@@ -8,11 +8,14 @@ PATH_RE = re.compile(r"(?:src|models|experiments|docs|deploy|tests|front_end)/[\
 
 
 def test_documented_paths_exist():
+    from src.engines.registry import ARTIFACT_SOURCES
+
+    generated = {path.relative_to(ROOT).as_posix() for path in ARTIFACT_SOURCES}  # made by a documented command
     missing = []
     for doc in ("README.md", "AGENTS.md"):
         text = (ROOT / doc).read_text(encoding="utf-8")
         for path in sorted(set(PATH_RE.findall(text))):
-            if "*" in path:
+            if "*" in path or path in generated:
                 continue
             if not (ROOT / path).exists():
                 missing.append(f"{doc}: {path}")
