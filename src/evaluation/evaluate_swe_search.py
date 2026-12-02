@@ -15,9 +15,9 @@ import numpy as np
 from src.collection.label_pilot import read_rows
 from src.collection.swisswatchexpo.recovery import photo_key
 from src.collection.validate_images import compute_sha256
-from src.identify.watch_search import ROOT, GalleryPhoto, WatchIndex, unit_vectors
+from src.engines.watch_search.index import ROOT, GalleryPhoto, WatchIndex, unit_vectors
 from src.engines.common.siglip_onnx import centre_crop, load_image
-from src.inference.watch_encoder import CLIP, make_encoder
+from src.engines.watch_search.encoder import CLIP, make_encoder
 from src.evaluation.evaluate_watch_search import evaluate
 
 

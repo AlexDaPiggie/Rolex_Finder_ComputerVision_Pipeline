@@ -4,7 +4,7 @@ import json
 import math
 from pathlib import Path
 
-from src.identify.watchid import normalize_scan
+from src.engines.watch_search.watchid import normalize_scan
 
 
 def matches(candidate, case):

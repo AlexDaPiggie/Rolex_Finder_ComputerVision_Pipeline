@@ -3,7 +3,7 @@ import hashlib
 import json
 import pytest
 
-from src.identify.watch_search import GalleryPhoto, WatchIndex
+from src.engines.watch_search.index import GalleryPhoto, WatchIndex
 from src.evaluation.calibrate_watch_search import (
     _catalog_coverage,
     _ranking_scorecard,

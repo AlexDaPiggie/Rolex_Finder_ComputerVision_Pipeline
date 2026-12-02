@@ -9,9 +9,9 @@ from time import perf_counter
 
 import numpy as np
 
-from src.identify.watch_search import GALLERY, ROOT, WatchIndex, catalog_photos
+from src.engines.watch_search.index import GALLERY, ROOT, WatchIndex, catalog_photos
 from src.engines.common.siglip_onnx import centre_crop, load_image
-from src.inference.watch_encoder import CLIP, SIGLIP, make_encoder
+from src.engines.watch_search.encoder import CLIP, SIGLIP, make_encoder
 
 DEFAULT_INDEX = ROOT / "models/watch_search_index.npz"
 

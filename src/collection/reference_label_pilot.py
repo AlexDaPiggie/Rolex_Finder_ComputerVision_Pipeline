@@ -13,7 +13,7 @@ from urllib.parse import urlsplit
 from PIL import Image, ImageOps
 
 from src.collection.label_pilot import read_rows, write_rows
-from src.identify.watchid import scan
+from src.engines.watch_search.watchid import scan
 
 VISION_URL = "https://vision.googleapis.com/v1/images:annotate"
 SCOPE = "https://www.googleapis.com/auth/cloud-platform"

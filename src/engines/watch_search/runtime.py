@@ -7,9 +7,9 @@ from src.config import get_settings
 from threading import Lock
 from time import monotonic
 
-from src.identify.result_policy import validate_result_policy
-from src.identify.watch_search import WatchIndex
-from src.inference.watch_encoder import make_encoder
+from src.engines.watch_search.policy import validate_result_policy
+from src.engines.watch_search.index import WatchIndex
+from src.engines.watch_search.encoder import make_encoder
 
 
 FAILURE_SECONDS = 30

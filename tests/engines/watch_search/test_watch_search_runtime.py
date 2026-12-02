@@ -1,6 +1,6 @@
 import hashlib
 
-from src.inference import watch_search_runtime as runtime
+from src.engines.watch_search import runtime as runtime
 
 
 def test_index_and_encoder_are_loaded_once_and_bound_to_index_bytes(monkeypatch):

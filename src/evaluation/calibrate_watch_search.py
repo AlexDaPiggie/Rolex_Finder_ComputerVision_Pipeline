@@ -36,7 +36,7 @@ import math
 from collections.abc import Mapping, Sequence
 from pathlib import Path
 
-from src.identify.result_policy import LEVELS, POOLING_OPTIONS, decide_result
+from src.engines.watch_search.policy import LEVELS, POOLING_OPTIONS, decide_result
 
 SPLITS = {"development", "heldout"}
 COHORTS = {"known", "absent_model", "absent_brand", "no_watch"}
@@ -365,7 +365,7 @@ def _load_runner_cases(path: Path, split: str) -> tuple[list[dict], dict]:
 
 def _check_absent_labels_against_index(cases: Sequence[Mapping], index_path: Path) -> dict:
     """Verify absent cohorts are absent from the exact index being calibrated."""
-    from src.identify.watch_search import WatchIndex
+    from src.engines.watch_search.index import WatchIndex
 
     index = WatchIndex.load(index_path)
     brands = {row.brand.casefold() for row in index.rows}
@@ -392,7 +392,7 @@ def _check_absent_labels_against_index(cases: Sequence[Mapping], index_path: Pat
 
 def _ranking_scorecard(cases: Sequence[Mapping], index_path: Path) -> dict:
     """Report top-1/top-5 ranking metrics on the benchmark's intended cohorts."""
-    from src.identify.watch_search import WatchIndex
+    from src.engines.watch_search.index import WatchIndex
 
     index = WatchIndex.load(index_path)
     gallery_references = {row.reference_key for row in index.rows}
@@ -447,7 +447,7 @@ def _ranking_scorecard(cases: Sequence[Mapping], index_path: Path) -> dict:
 
 def _catalog_coverage(frame_path: Path, index_path: Path) -> dict:
     """Measure represented brand/model pairs over every sampled active listing."""
-    from src.identify.watch_search import WatchIndex
+    from src.engines.watch_search.index import WatchIndex
 
     index = WatchIndex.load(index_path)
     gallery_models = {(row.brand.casefold(), row.model.casefold()) for row in index.rows}

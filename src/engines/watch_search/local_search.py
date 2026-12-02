@@ -4,7 +4,7 @@ from typing import Any, Protocol
 
 from PIL import Image
 
-from src.identify.result_policy import decide_result
+from src.engines.watch_search.policy import decide_result
 from src.engines.common.siglip_onnx import centre_crop
 
 

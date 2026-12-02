@@ -1,7 +1,7 @@
 from PIL import Image
 import pytest
 
-from src.identify.local_search import DetectionUnavailable, PolicyUnavailable, SearchUnavailable, search
+from src.engines.watch_search.local_search import DetectionUnavailable, PolicyUnavailable, SearchUnavailable, search
 
 
 def test_no_watch_does_not_load_policy_or_rank():

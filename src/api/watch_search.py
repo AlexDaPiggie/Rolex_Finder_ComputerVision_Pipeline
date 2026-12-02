@@ -14,12 +14,12 @@ from fastapi.responses import Response
 from PIL import Image
 
 from src.config import get_settings
-from src.identify.watchid import SCAN_URLS, WatchIDError, public_https, scan
-from src.identify.result_policy import LEVELS, POOLING_OPTIONS, decide_result, validate_result_policy
-from src.identify.local_search import (DetectionUnavailable, PolicyUnavailable, SearchUnavailable,
+from src.engines.watch_search.watchid import SCAN_URLS, WatchIDError, public_https, scan
+from src.engines.watch_search.policy import LEVELS, POOLING_OPTIONS, decide_result, validate_result_policy
+from src.engines.watch_search.local_search import (DetectionUnavailable, PolicyUnavailable, SearchUnavailable,
                                        public_candidate as _public_candidate, search as search_catalog)
 from src.api.contracts import ErrorResponse, LocalWatchResult, ProviderWatchResult, WatchCapabilities, WatchHealth
-from src.inference.watch_search_runtime import load_runtime, load_result_policy
+from src.engines.watch_search.runtime import load_runtime, load_result_policy
 from src.api.image_upload import MAX_BYTES, decode_watch_upload
 
 # Legacy names re-exported for older imports and tests.

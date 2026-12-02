@@ -9,7 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
-from src.identify.watch_search import ASSETS, GALLERY, ROOT, catalog_photos
+from src.engines.watch_search.index import ASSETS, GALLERY, ROOT, catalog_photos
 
 PUBLIC = ROOT / "front_end/public"
 DATA = ROOT / "front_end/src/data"

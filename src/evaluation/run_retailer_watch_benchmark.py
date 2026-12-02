@@ -17,9 +17,9 @@ from time import perf_counter
 
 import numpy as np
 
-from src.identify.watch_search import ROOT, WatchIndex
+from src.engines.watch_search.index import ROOT, WatchIndex
 from src.engines.common.siglip_onnx import centre_crop, load_image
-from src.inference.watch_encoder import make_encoder
+from src.engines.watch_search.encoder import make_encoder
 from src.evaluation.benchmark_frame import SPLIT_FIELD, sha256_file, validate_frame
 
 TOP_K = 5

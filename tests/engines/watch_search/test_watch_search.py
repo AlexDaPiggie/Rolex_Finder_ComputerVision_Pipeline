@@ -6,7 +6,7 @@ from fastapi import HTTPException, UploadFile
 from PIL import Image
 
 from src.api import watch_search
-from src.identify.watch_search import GALLERY, GalleryPhoto, WatchIndex, catalog_photos
+from src.engines.watch_search.index import GALLERY, GalleryPhoto, WatchIndex, catalog_photos
 
 
 def test_global_search_is_unique_by_brand_and_reference_and_preserves_photo_identity(tmp_path):
@@ -166,7 +166,7 @@ def test_health_reports_degraded_until_a_bound_policy_is_ready(monkeypatch):
 
 def test_catalog_photos_skips_unknown_variant(monkeypatch, tmp_path):
     import json
-    from src.identify import watch_search as ws
+    from src.engines.watch_search import index as ws
     from pathlib import Path
 
     names = json.loads((ws.ASSETS / "rolex_variants.json").read_text(encoding="utf-8"))

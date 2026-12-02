@@ -7,7 +7,7 @@ import pytest
 from src.engines.fast.identify import REFERENCE_MATCHES, Identifier
 from src.training.variant_gallery import file_references, has_variant_detail, matches
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 
 
 @pytest.fixture(scope="module")
