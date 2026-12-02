@@ -26,7 +26,7 @@ Source: listing counts per brand from `P6_COVERAGE.md` (catalog `p6-v1`, SwissWa
 | | Total | 4,851 | 10,051 | 39,995 | 29,944 |
 
 Notes:
-- Quotas follow listing count only, so Rolex gets the largest share. Hublot has 4 listings and gets about 1.2k photos by quota, far more than it has listings. Cap quotas at what the sources can supply when collecting.
+- Quotas follow listing count only, so Rolex gets the largest share. Quotas are about 8 photos per listing, so check each source can supply that many photos per listing.
 - These counts come from one retailer. Casio, Seiko, Citizen and other brands from the earlier pilot are not in P6, so they have no quota yet. Add their counts before step 2 if they should be in scope.
 - Photos now (10,051) are private research assets, not cleared for the public demo. Step 2 needs 3 retailers with 1,000 or more kept photos each; only SwissWatchExpo exists so far.
 
