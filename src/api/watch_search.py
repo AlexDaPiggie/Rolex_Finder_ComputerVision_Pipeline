@@ -28,7 +28,6 @@ app.add_middleware(CORSMiddleware, allow_origins=os.getenv("WATCH_ORIGINS", "").
                    allow_methods=["GET", "POST"], allow_headers=["Content-Type"])
 logger = logging.getLogger(__name__)
 MAX_PIXELS = 50_000_000
-load_lock = Lock()
 relay_lock = Lock()
 relay = {}
 RELAY_SECONDS = 90
@@ -36,12 +35,11 @@ RELAY_CAPACITY = 8
 
 
 def runtime():
-    with load_lock:
-        try:
-            return load_runtime()
-        except (OSError, ValueError, RuntimeError, KeyError, ImportError):
-            logger.exception("Watch search index or encoder unavailable")
-            raise HTTPException(503, "Watch search is unavailable")
+    try:
+        return load_runtime()
+    except (OSError, ValueError, RuntimeError, KeyError, ImportError):
+        logger.exception("Watch search index or encoder unavailable")
+        raise HTTPException(503, "Watch search is unavailable") from None
 
 
 
