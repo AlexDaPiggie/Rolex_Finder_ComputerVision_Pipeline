@@ -31,6 +31,10 @@ class Settings:
         return self.root / "models"
 
     @property
+    def frontend_dist(self) -> Path:
+        return self.root / "front_end" / "dist"
+
+    @property
     def assets_dir(self) -> Path:
         return self.root / "assets"
 

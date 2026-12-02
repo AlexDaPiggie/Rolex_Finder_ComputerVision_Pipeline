@@ -35,8 +35,9 @@ image = (
     .env({"PYTHONPATH": "/app", "SIGLIP_ONNX": "/opt/model/vision.onnx", "ORT_THREADS": "4"})
     .add_local_dir(APP_ROOT / "src", remote_path="/app/src", copy=True)
     .add_local_dir(APP_ROOT / "deploy", remote_path="/app/deploy", copy=True)
-    .add_local_file(APP_ROOT / "front_end/src/data/referencePhotoMatches.json",
-                    remote_path="/app/front_end/src/data/referencePhotoMatches.json", copy=True)
+    .add_local_file(APP_ROOT / "assets/referencePhotoMatches.json",
+                    remote_path="/app/assets/referencePhotoMatches.json", copy=True)
+    .add_local_file(APP_ROOT / "assets/rolex_variants.json", remote_path="/app/assets/rolex_variants.json", copy=True)
     .add_local_file(APP_ROOT / "models/siglip_head.npz", remote_path="/app/models/siglip_head.npz", copy=True)
     .add_local_file(APP_ROOT / "models/variant_gallery.npz", remote_path="/app/models/variant_gallery.npz", copy=True)
     .add_local_file(APP_ROOT / "models/reference_gallery.npz", remote_path="/app/models/reference_gallery.npz", copy=True)

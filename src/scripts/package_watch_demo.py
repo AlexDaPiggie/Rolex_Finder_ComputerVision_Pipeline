@@ -9,7 +9,27 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
-from src.identify.watch_search import PUBLIC, ROOT, catalog_photos
+from src.identify.watch_search import ASSETS, GALLERY, ROOT, catalog_photos
+
+PUBLIC = ROOT / "front_end/public"
+DATA = ROOT / "front_end/src/data"
+FRONT_END_JSON = ("variantPhotos.json", "referencePhotoMatches.json")
+
+
+def source_path(path: str) -> Path:
+    """Gallery photos live in assets/gallery; the front end owns everything else under public."""
+    relative = path.lstrip("/")
+    gallery = GALLERY / relative
+    return gallery if gallery.is_file() else PUBLIC / relative
+
+
+def sync_assets():
+    """Copy shared data and gallery folders into the front end (generated, gitignored)."""
+    DATA.mkdir(parents=True, exist_ok=True)
+    for name in FRONT_END_JSON:
+        shutil.copy2(ASSETS / name, DATA / name)
+    for folder in sorted(path for path in GALLERY.iterdir() if path.is_dir()):
+        shutil.copytree(folder, PUBLIC / folder.name, dirs_exist_ok=True)
 
 SAMPLES = {
     "daytona": {
@@ -49,7 +69,7 @@ def approved_assets():
             raise ValueError(f"Catalog photo is not a safe local asset: {path}")
         if not photo.get("source_url") or not photo.get("credit") or not photo.get("license") or not photo.get("license_url"):
             raise ValueError(f"Catalog photo lacks public attribution or license evidence: {path}")
-        source = PUBLIC / path.lstrip("/")
+        source = source_path(path)
         if not source.is_file():
             raise FileNotFoundError(source)
         assets[path] = {
@@ -63,7 +83,7 @@ def approved_assets():
     for sample in examples:
         meta = SAMPLES[sample["id"]]
         path = sample["image"]
-        source = PUBLIC / path.lstrip("/")
+        source = source_path(path)
         if not source.is_file():
             raise FileNotFoundError(source)
         assets.setdefault(path, {"path": path, **meta, "modifications": "Resized for the demo"})
@@ -83,7 +103,7 @@ def stage(output: Path):
         relative = asset["path"].lstrip("/")
         target = output / relative
         target.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(PUBLIC / relative, target)
+        shutil.copy2(source_path(relative), target)
     shutil.copy2(PUBLIC / "favicon.svg", output / "favicon.svg")
     (output / "demo-assets.json").write_text(json.dumps(list(assets.values()), indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     review_manifest = ROOT / "docs/research/research_notes/watch-search/P5_DEMO_ASSETS.json"
@@ -133,16 +153,19 @@ def check_dist(dist: Path):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--sync", action="store_true", help="Copy assets/ data and galleries into front_end")
     parser.add_argument("--stage", type=Path, help="Output directory used by the production Vite build")
     parser.add_argument("--check-dist", type=Path, help="Check a built frontend directory against the approved list")
     args = parser.parse_args()
+    if args.sync:
+        sync_assets()
     if args.stage:
         assets = stage(args.stage)
         print(f"Staged {len(assets)} approved image URLs")
     if args.check_dist:
         check_dist(args.check_dist)
-    if not args.stage and not args.check_dist:
-        parser.error("choose --stage or --check-dist")
+    if not (args.sync or args.stage or args.check_dist):
+        parser.error("choose --sync, --stage or --check-dist")
 
 
 if __name__ == "__main__":

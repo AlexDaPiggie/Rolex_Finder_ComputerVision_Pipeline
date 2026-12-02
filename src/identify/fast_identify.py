@@ -16,6 +16,7 @@ from pathlib import Path
 
 import numpy as np
 
+from src.config import get_settings
 from src.identify.summary import CLOSEST_NOTE, variant_status
 
 TOP_VARIANTS = 3
@@ -29,7 +30,7 @@ CHECKED_PREFIX = "x_"
 # Very rare variants that look like a common one except for small dial print, which the image model cannot read.
 # They stay in the list but are never put first.
 NEVER_FIRST = ("submariner_comex",)
-REFERENCE_MATCHES = Path(__file__).resolve().parents[2] / "front_end/src/data/referencePhotoMatches.json"
+REFERENCE_MATCHES = get_settings().assets_dir / "referencePhotoMatches.json"
 
 
 def softmax(x: np.ndarray) -> np.ndarray:

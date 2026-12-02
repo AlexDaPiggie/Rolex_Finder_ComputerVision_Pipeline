@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[2]
 
 @pytest.fixture(scope="module")
 def identifier():
-    return Identifier(ROOT / "models/siglip_head.npz", ROOT / "src/identify/rolex_variants.json",
+    return Identifier(ROOT / "models/siglip_head.npz", ROOT / "assets/rolex_variants.json",
                       ROOT / "models/variant_gallery.npz", ROOT / "models/reference_gallery.npz",
                       ROOT / "models/colour_check.npz")
 
@@ -36,7 +36,7 @@ def test_shown_photo_is_the_closest_one_in_the_gallery(identifier):
     target = len(photos) // 2
     entry = identifier._entry(variant, 0.5, vectors[target] / np.linalg.norm(vectors[target]))
     assert entry["photo"] == photos[target]
-    assert (ROOT / "front_end/public/variant_gallery" / entry["photo"]["file"]).exists()
+    assert (ROOT / "assets/gallery/variant_gallery" / entry["photo"]["file"]).exists()
 
 
 def test_references_are_ordered_by_closeness_and_those_without_photos_come_last(identifier):
@@ -93,7 +93,7 @@ def test_every_catalog_reference_resolves_to_an_approved_asset_or_an_explicit_ga
                 assert photo["src"].startswith("https://")
             else:
                 folder = folders.get(photo.get("gallery"), "reference_gallery")
-                assert (ROOT / "front_end/public" / folder / photo["file"]).is_file()
+                assert (ROOT / "assets/gallery" / folder / photo["file"]).is_file()
 
 
 def test_reference_evidence_excludes_retailer_stock_ids_and_nearby_dial_names():

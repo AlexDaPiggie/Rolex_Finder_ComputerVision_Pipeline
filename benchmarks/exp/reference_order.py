@@ -14,7 +14,7 @@ import numpy as np
 from src.identify.fast_identify import Identifier
 from src.training.variant_gallery import file_references, matches, normalise
 
-m = Identifier("models/siglip_head.npz", "src/identify/rolex_variants.json",
+m = Identifier("models/siglip_head.npz", "assets/rolex_variants.json",
                "models/variant_gallery.npz", "models/reference_gallery.npz")
 labels = json.loads(Path("benchmarks/variant_labels.json").read_text())
 rows = {r["image_id"]: r for r in csv.DictReader(Path("data/manifests/images.csv").open(encoding="utf-8"))}

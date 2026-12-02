@@ -55,7 +55,7 @@ def build(d: dict, extra: np.ndarray, weight: int, head_cache: dict):
         x = np.concatenate([x] + [extra.reshape(-1, extra.shape[-1])] * weight)
         y = np.concatenate([y] + [np.full(extra.shape[0] * 3, president)] * weight)
     head, scale = sh.fit_head(x, y)
-    m = Identifier("models/siglip_head.npz", "src/identify/rolex_variants.json", "models/variant_gallery.npz")
+    m = Identifier("models/siglip_head.npz", "assets/rolex_variants.json", "models/variant_gallery.npz")
     m.weight, m.bias, m.scale = head.weight.detach().numpy(), head.bias.detach().numpy(), scale
     return m
 

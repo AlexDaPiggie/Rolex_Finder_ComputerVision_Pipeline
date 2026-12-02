@@ -13,7 +13,7 @@ from src.identify.fast_identify import variant_scores
 from src.training.clip_head import predict
 
 d = sh.load(Path("features_out/enc"))
-catalog = json.loads(Path("src/identify/rolex_variants.json").read_text(encoding="utf-8"))
+catalog = json.loads(Path("assets/rolex_variants.json").read_text(encoding="utf-8"))
 sky_weight = 2
 
 groups = sh.creators(d["files"])

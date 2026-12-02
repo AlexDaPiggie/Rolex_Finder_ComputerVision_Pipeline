@@ -10,7 +10,7 @@ from src.training import siglip_head as sh
 
 d = sh.load(Path("features_out/enc"))
 probs = np.load("features_out/enc/fast_cv_probs.npy")
-m = Identifier("models/siglip_head.npz", "src/identify/rolex_variants.json", "models/variant_gallery.npz")
+m = Identifier("models/siglip_head.npz", "assets/rolex_variants.json", "models/variant_gallery.npz")
 names, labels = d["names"], d["labels"]
 sky, ld = names.index("sky_dweller"), names.index("land_dweller")
 right = np.zeros(len(labels), bool)

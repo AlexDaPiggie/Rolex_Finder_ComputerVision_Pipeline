@@ -12,7 +12,7 @@ from src.inference.device import resolve_device
 from src.inference.timing import timed
 
 PROJECT_ROOT = get_settings().root
-VARIANT_CATALOG_PATH = PROJECT_ROOT / 'src/identify/rolex_variants.json'
+VARIANT_CATALOG_PATH = PROJECT_ROOT / 'assets/rolex_variants.json'
 MODEL_PATH = PROJECT_ROOT / 'models/rolex_classifier_model.pt'
 HEAD_PATH = PROJECT_ROOT / 'models/clip_head.pt'
 VARIANT_HEAD_PATH = PROJECT_ROOT / 'models/variant_head.pt'

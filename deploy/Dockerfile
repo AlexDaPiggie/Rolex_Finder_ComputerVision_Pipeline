@@ -11,5 +11,6 @@ RUN python -c "from transformers import AutoProcessor, AutoModelForZeroShotObjec
 
 COPY src ./src
 COPY models ./models
+COPY assets ./assets
 
 CMD ["sh", "-c", "uvicorn src.api.rolex_standard:app --host 0.0.0.0 --port ${PORT:-10000}"]

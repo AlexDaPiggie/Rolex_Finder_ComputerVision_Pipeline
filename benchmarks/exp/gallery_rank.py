@@ -23,9 +23,9 @@ NEAR = 0.95
 RULES = [(0.0, 1)] + [(a, k) for k in (1, 3) for a in (0.25, 0.5, 0.75, 1.0)]
 
 d = sh.load(Path("features_out/enc"))
-m = Identifier("models/siglip_head.npz", "src/identify/rolex_variants.json", "models/variant_gallery.npz")
+m = Identifier("models/siglip_head.npz", "assets/rolex_variants.json", "models/variant_gallery.npz")
 cv = np.load("features_out/enc/fast_cv_probs.npy")[:, : len(m.names)]
-catalog = json.loads(Path("src/identify/rolex_variants.json").read_text(encoding="utf-8"))
+catalog = json.loads(Path("assets/rolex_variants.json").read_text(encoding="utf-8"))
 _, _, source = sh.prototypes(d, {f: v for f, v in catalog.items() if f in m.names}, site_only=sh.SITE_PHOTO_ONLY)
 site_only = {i for i, s in zip(m.prototype_ids, source) if s == "site photo"}
 gallery = np.load("models/variant_gallery.npz")

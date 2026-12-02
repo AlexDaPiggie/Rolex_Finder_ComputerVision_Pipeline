@@ -6,9 +6,12 @@ from tempfile import NamedTemporaryFile
 
 import numpy as np
 
-ROOT = Path(__file__).resolve().parents[2]
-PUBLIC = ROOT / "front_end/public"
-SEED_CATALOG = Path(__file__).with_name("watch_catalog.json")
+from src.config import get_settings
+
+ROOT = get_settings().root
+ASSETS = get_settings().assets_dir
+GALLERY = ASSETS / "gallery"
+SEED_CATALOG = ASSETS / "watch_catalog.json"
 GALLERY_FOLDERS = {"variant": "variant_gallery", "variants": "variants", "preview": "reference_previews"}
 
 
@@ -43,8 +46,8 @@ def catalog_photos(include_legacy_rolex: bool = True):
             yield GalleryPhoto(record["brand"], record["model"], record["reference"], record["configuration"], photo)
     if not include_legacy_rolex:
         return
-    source = ROOT / "front_end/src/data/referencePhotoMatches.json"
-    names = json.loads(Path(__file__).with_name("rolex_variants.json").read_text(encoding="utf-8"))
+    source = ASSETS / "referencePhotoMatches.json"
+    names = json.loads((ASSETS / "rolex_variants.json").read_text(encoding="utf-8"))
     variants = {v["id"]: (family, v["display_name"]) for family, items in names.items() for v in items}
     for variant, refs in json.loads(source.read_text(encoding="utf-8")).items():
         if variant not in variants:

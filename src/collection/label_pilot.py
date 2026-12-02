@@ -190,7 +190,7 @@ def main():
     subparsers = parser.add_subparsers(dest="action", required=True)
     audit = subparsers.add_parser("audit")
     audit.add_argument("--manifest", type=Path, default=Path("data/manifests/images.csv"))
-    audit.add_argument("--catalog", type=Path, default=Path("src/identify/rolex_variants.json"))
+    audit.add_argument("--catalog", type=Path, default=Path("assets/rolex_variants.json"))
     audit.add_argument("--sample-size", type=int, default=300)
     feed = subparsers.add_parser("import-feed")
     feed.add_argument("input", type=Path)
@@ -210,7 +210,7 @@ def main():
     else:
         rows = read_rows(args.input, () if args.commons else FEED_FIELDS)
         if args.commons:
-            catalog = json.loads(Path("src/identify/watch_catalog.json").read_text(encoding="utf-8"))
+            catalog = json.loads(Path("assets/watch_catalog.json").read_text(encoding="utf-8"))
             rows = commons_feed(rows, catalog)
         counts, records = import_feed(rows)
         summary = "commons_import" if args.commons else "dealer_import"

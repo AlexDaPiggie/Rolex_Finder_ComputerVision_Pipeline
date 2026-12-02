@@ -13,7 +13,7 @@ from src.identify.fast_identify import Identifier, family_probabilities
 from src.training import siglip_head as sh
 
 STELLA = "president_stella"
-m = Identifier("models/siglip_head.npz", "src/identify/rolex_variants.json", "models/variant_gallery.npz",
+m = Identifier("models/siglip_head.npz", "assets/rolex_variants.json", "models/variant_gallery.npz",
                "models/reference_gallery.npz", "models/colour_check.npz")
 d = sh.load(Path("features_out/enc"))
 probs = np.load("features_out/enc/fast_cv_probs.npy")

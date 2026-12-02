@@ -6,7 +6,7 @@ from fastapi import HTTPException, UploadFile
 from PIL import Image
 
 from src.api import watch_search
-from src.identify.watch_search import PUBLIC, GalleryPhoto, WatchIndex, catalog_photos
+from src.identify.watch_search import GALLERY, GalleryPhoto, WatchIndex, catalog_photos
 
 
 def test_global_search_is_unique_by_brand_and_reference_and_preserves_photo_identity(tmp_path):
@@ -35,7 +35,7 @@ def test_pilot_catalog_uses_existing_photos_with_attribution():
     assert {row.brand for row in rows} >= {"Rolex", "Omega", "Casio", "Citizen", "Seiko"}
     for row in rows:
         assert row.photo["license_url"].startswith("https://creativecommons.org/")
-        assert (PUBLIC / row.photo["src"].lstrip("/")).is_file()
+        assert (GALLERY / row.photo["src"].lstrip("/")).is_file()
 
 
 def test_identify_returns_an_unknown_and_rejects_invalid_upload(monkeypatch):
@@ -169,15 +169,17 @@ def test_catalog_photos_skips_unknown_variant(monkeypatch, tmp_path):
     from src.identify import watch_search as ws
     from pathlib import Path
 
-    names = json.loads((Path(ws.__file__).with_name("rolex_variants.json")).read_text(encoding="utf-8"))
+    names = json.loads((ws.ASSETS / "rolex_variants.json").read_text(encoding="utf-8"))
     known = next(v["id"] for items in names.values() for v in items)
     photo = {"file": "a.jpg", "gallery": None, "page": "p", "credit": "c"}
-    matches = tmp_path / "front_end/src/data/referencePhotoMatches.json"
+    matches = tmp_path / "assets/referencePhotoMatches.json"
     matches.parent.mkdir(parents=True)
     matches.write_text(json.dumps({"no_such_variant": {"1": [photo]}, known: {"2": [photo]}}), encoding="utf-8")
     seed = tmp_path / "seed.json"
+    real_assets = ws.ASSETS
     seed.write_text("[]", encoding="utf-8")
-    monkeypatch.setattr(ws, "ROOT", tmp_path)
+    monkeypatch.setattr(ws, "ASSETS", tmp_path / "assets")
+    (tmp_path / "assets/rolex_variants.json").write_text((real_assets / "rolex_variants.json").read_text(encoding="utf-8"), encoding="utf-8")
     monkeypatch.setattr(ws, "SEED_CATALOG", seed)
     rows = list(ws.catalog_photos())
     assert [row.reference for row in rows] == ["2"]

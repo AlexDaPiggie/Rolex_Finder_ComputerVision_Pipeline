@@ -1,7 +1,7 @@
 """
 Several photos per variant, so the site can show the one that looks most like the visitor's watch.
 
-    python -m src.training.variant_gallery collect   # copy photos to front_end/public/variant_gallery + list them
+    python -m src.training.variant_gallery collect   # copy photos to assets/gallery/variant_gallery + list them
     python -m src.training.variant_gallery sheets DIR # contact sheets, to check the photos by eye
     python -m src.training.variant_gallery refs      # photos per reference number
     python -m src.training.variant_gallery ref-matches # refresh the production display index
@@ -24,7 +24,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageOps
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / "front_end/public/variant_gallery"
+OUT = ROOT / "assets/gallery/variant_gallery"
 LIST = ROOT / "benchmarks/variant_gallery.json"
 EXCLUDE = ROOT / "benchmarks/gallery_exclude.json"
 MAX_RETAILER, FEW, SIDE = 16, 6, 360
@@ -68,13 +68,13 @@ def save(source: Path, variant: str, name: str) -> str:
 
 
 def collect():
-    catalog = json.loads((ROOT / "src/identify/rolex_variants.json").read_text(encoding="utf-8"))
+    catalog = json.loads((ROOT / "assets/rolex_variants.json").read_text(encoding="utf-8"))
     labels = json.loads((ROOT / "benchmarks/variant_labels.json").read_text())
     rows = {r["image_id"]: r for r in csv.DictReader((ROOT / "data/manifests/images.csv").open(encoding="utf-8"))}
     train = np.load(ROOT / "features_out/enc/siglip2-b16-256_train.npz")
     clean = np.flatnonzero((train["augs"] == 0) & (train["views"] == 0))
     keys, feats = train["keys"][clean], train["feats"][clean].astype("float32")
-    site = json.loads((ROOT / "front_end/src/data/variantPhotos.json").read_text(encoding="utf-8"))
+    site = json.loads((ROOT / "assets/variantPhotos.json").read_text(encoding="utf-8"))
     web = json.loads((ROOT / "data/variant_web/manifest.json").read_text(encoding="utf-8"))
     excluded = set(json.loads(EXCLUDE.read_text())) if EXCLUDE.exists() else set()
 
@@ -86,7 +86,7 @@ def collect():
         if variant in site:
             p = site[variant]
             credit = f"Photo: {p['author']}" if p.get("web") else f"{p['author']}, {p['licence']}"
-            found.append((ROOT / "front_end/public/variants" / p["file"], "site.jpg", p["page"], credit))
+            found.append((ROOT / "assets/gallery/variants" / p["file"], "site.jpg", p["page"], credit))
         pool = []
         if variant not in NO_RETAILER:
             for i, key in enumerate(keys):
@@ -127,9 +127,9 @@ def collect():
     print(len(entries), "photos,", len({e["variant"] for e in entries}), "variants,", round(size / 1e6, 1), "MB")
 
 
-REF_OUT = ROOT / "front_end/public/reference_gallery"
+REF_OUT = ROOT / "assets/gallery/reference_gallery"
 REF_LIST = ROOT / "benchmarks/reference_gallery.json"
-REF_MATCHES = ROOT / "front_end/src/data/referencePhotoMatches.json"
+REF_MATCHES = ROOT / "assets/referencePhotoMatches.json"
 PER_COLOUR = 2  # photos kept per (variant, reference, dial colour), so no dial colour is left out
 COLOURS = ("black", "white", "silver", "blue", "champagne", "slate", "grey", "rhodium", "green", "salmon", "pink",
            "mother-of-pearl", "mop", "brown", "chocolate", "ivory", "meteorite", "red", "purple", "turquoise")
@@ -187,9 +187,9 @@ REFERENCE_DETAILS = {
     "yacht_master_rhodium": r"rhodium-dial|slate-dial",
 }
 
-VERIFIED_REFERENCES = ROOT / "front_end/src/data/verifiedReferencePhotos.json"
-DISPLAY_OUT = ROOT / "front_end/public/reference_previews"
-CATALOG_PATH = ROOT / "src/identify/rolex_variants.json"
+VERIFIED_REFERENCES = ROOT / "assets/verifiedReferencePhotos.json"
+DISPLAY_OUT = ROOT / "assets/gallery/reference_previews"
+CATALOG_PATH = ROOT / "assets/rolex_variants.json"
 
 
 def has_variant_detail(variant: str, description: str) -> bool:
@@ -214,7 +214,7 @@ def write_reference_matches():
             if tokens:
                 by_family.setdefault(row["label"], []).append((row, tokens))
 
-    site = json.loads((ROOT / "front_end/src/data/variantPhotos.json").read_text(encoding="utf-8"))
+    site = json.loads((ROOT / "assets/variantPhotos.json").read_text(encoding="utf-8"))
     web_path = ROOT / "data/variant_web/manifest.json"
     web = json.loads(web_path.read_text(encoding="utf-8")) if web_path.is_file() else {}
     gallery = json.loads(LIST.read_text(encoding="utf-8"))
@@ -308,7 +308,7 @@ def is_modified(description):
 
 def sourced_photo(variant, ref, family_refs, site, web, gallery):
     sources = []
-    if site and (ROOT / "front_end/public/variants" / site["file"]).is_file():
+    if site and (ROOT / "assets/gallery/variants" / site["file"]).is_file():
         credit = f'Photo: {site["author"]}' if site.get("web") else f'{site["author"]}, {site["licence"]}'
         sources.append((site["page"], {"file": site["file"], "page": site["page"], "credit": credit, "gallery": "variants"}))
     for index, entry in enumerate(web):
@@ -366,7 +366,7 @@ def print_reference_gaps():
 def refs():
     """Different-looking retailer photos of every dial colour, per (variant, reference). Training split only, so the
     validation and test photos can measure how well references are ordered (benchmarks/exp/reference_order.py)."""
-    catalog = json.loads((ROOT / "src/identify/rolex_variants.json").read_text(encoding="utf-8"))
+    catalog = json.loads((ROOT / "assets/rolex_variants.json").read_text(encoding="utf-8"))
     rows = {r["image_id"]: r for r in csv.DictReader((ROOT / "data/manifests/images.csv").open(encoding="utf-8"))}
     train = np.load(ROOT / "features_out/enc/siglip2-b16-256_train.npz")
     clean = np.flatnonzero((train["augs"] == 0) & (train["views"] == 0))

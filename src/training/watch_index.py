@@ -9,7 +9,7 @@ from time import perf_counter
 
 import numpy as np
 
-from src.identify.watch_search import PUBLIC, ROOT, WatchIndex, catalog_photos
+from src.identify.watch_search import GALLERY, ROOT, WatchIndex, catalog_photos
 from src.inference.siglip_onnx import centre_crop, load_image
 from src.inference.watch_encoder import CLIP, SIGLIP, make_encoder
 
@@ -23,7 +23,7 @@ def build_index(encoder_id, include_legacy_rolex, min_similarity):
     paths = list(dict.fromkeys(row.photo["src"] for row in rows))
     for start in range(0, len(paths), 12):
         batch = paths[start : start + 12]
-        images = [load_image((PUBLIC / path.lstrip("/")).read_bytes()) for path in batch]
+        images = [load_image((GALLERY / path.lstrip("/")).read_bytes()) for path in batch]
         views = [view for image in images for view in (image, centre_crop(image))]
         vectors = encoder.embed(views)
         for offset, path in enumerate(batch):
@@ -61,11 +61,11 @@ def main():
         "command": "python -m src.training.watch_index " + " ".join(sys.argv[1:]),
         "encoder": index.encoder_id,
         "licensed_only": args.licensed_only,
-        "catalog": "src/identify/watch_catalog.json",
-        "catalog_sha256": hashlib.sha256((ROOT / "src/identify/watch_catalog.json").read_bytes()).hexdigest(),
+        "catalog": "assets/watch_catalog.json",
+        "catalog_sha256": hashlib.sha256((ROOT / "assets/watch_catalog.json").read_bytes()).hexdigest(),
         "brands": sorted({row.brand for row in index.rows}),
         "references": sorted({f"{row.brand} {row.reference}" for row in index.rows}),
-        "photos": [{"src": src, "sha256": hashlib.sha256((PUBLIC / src.lstrip("/")).read_bytes()).hexdigest()} for src in photos],
+        "photos": [{"src": src, "sha256": hashlib.sha256((GALLERY / src.lstrip("/")).read_bytes()).hexdigest()} for src in photos],
         "photo_count": len(photos),
         "reference_count": len({row.reference_key for row in index.rows}),
         "brand_count": len({row.brand for row in index.rows}),

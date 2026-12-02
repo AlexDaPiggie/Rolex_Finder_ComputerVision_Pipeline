@@ -215,7 +215,7 @@ def main():
     parser.add_argument("--out", type=Path, default=Path("models/siglip_head.npz"))
     args = parser.parse_args()
     d = load(args.features)
-    catalog = json.loads(Path("src/identify/rolex_variants.json").read_text(encoding="utf-8"))
+    catalog = json.loads(Path("assets/rolex_variants.json").read_text(encoding="utf-8"))
     names, labels = d["names"], d["labels"]
     sky, ld = names.index("sky_dweller"), names.index("land_dweller")
 

@@ -34,7 +34,7 @@ def post(url: str, path: Path) -> tuple[dict, float]:
 
 def e2e(url: str, limit: int):
     extra = np.load(ROOT / "features_out/enc/extra.npz")
-    identifier = Identifier(ROOT / "models/siglip_head.npz", ROOT / "src/identify/rolex_variants.json")
+    identifier = Identifier(ROOT / "models/siglip_head.npz", ROOT / "assets/rolex_variants.json")
     local = {p.name: p for folder in ("data/realworld", "data/realworld_all", "data/commons", "data/landdweller_final")
              for p in (ROOT / folder).rglob("*") if p.is_file()}
     rows = [i for i, f in enumerate(extra["real_files"]) if Path(f).name in local]

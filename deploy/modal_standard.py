@@ -50,6 +50,7 @@ image = (
         copy = True,
     )
     .add_local_dir(APP_ROOT / "deploy", remote_path="/app/deploy", copy=True)
+    .add_local_file(APP_ROOT / "assets/rolex_variants.json", remote_path="/app/assets/rolex_variants.json", copy=True)
     .add_local_dir (
         APP_ROOT / "models",
         remote_path= "/app/models",

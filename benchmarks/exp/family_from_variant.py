@@ -10,7 +10,7 @@ import numpy as np
 from src.training import siglip_head as sh
 
 d = sh.load(Path("features_out/enc"))
-catalog = json.loads(Path("src/identify/rolex_variants.json").read_text(encoding="utf-8"))
+catalog = json.loads(Path("assets/rolex_variants.json").read_text(encoding="utf-8"))
 probs = np.load("features_out/enc/fast_cv_probs.npy")
 names, labels = d["names"], d["labels"]
 sky, ld = names.index("sky_dweller"), names.index("land_dweller")

@@ -25,7 +25,7 @@ from fastapi.staticfiles import StaticFiles
 __all__ = ["encode_data_url", "get_model", "load_model", "get_head", "get_variant_head", "get_open_set",
            "head_probabilities", "predict_family"]
 
-VARIANT_CATALOG_PATH = PROJECT_ROOT / 'src/identify/rolex_variants.json'
+VARIANT_CATALOG_PATH = PROJECT_ROOT / 'assets/rolex_variants.json'
 MODEL_PATH = PROJECT_ROOT / 'models/rolex_classifier_model.pt'
 HEAD_PATH = PROJECT_ROOT / 'models/clip_head.pt'
 VARIANT_HEAD_PATH = PROJECT_ROOT / 'models/variant_head.pt'
@@ -82,7 +82,7 @@ async def health():
     return {"status": "ok", "startup_timings_ms": STARTUP}
 
 
-FRONTEND_DIST_DIR = PROJECT_ROOT / "front_end" / "dist"
+FRONTEND_DIST_DIR = get_settings().frontend_dist
 if FRONTEND_DIST_DIR.exists():
     app.mount("/", StaticFiles(directory=str(FRONTEND_DIST_DIR), html=True), name="frontend")
 

@@ -67,7 +67,7 @@ def scores(emb, family_idx, head, scale, text, mix, has_data, zs_scale=100.0):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--features", type=Path, default=Path("features_out/variants.npz"))
-    parser.add_argument("--catalog", type=Path, default=Path("src/identify/rolex_variants.json"))
+    parser.add_argument("--catalog", type=Path, default=Path("assets/rolex_variants.json"))
     parser.add_argument("--out", type=Path, default=Path("models/variant_head.pt"))
     parser.add_argument("--md", type=Path, default=Path("docs/benchmark_variants_head.md"))
     args = parser.parse_args()

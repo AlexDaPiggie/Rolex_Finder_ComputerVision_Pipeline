@@ -14,7 +14,7 @@ from benchmarks.exp.stella import CACHE, STELLA, add_stella
 from src.identify.fast_identify import Identifier, family_probabilities
 from src.training import siglip_head as sh
 
-HEAD, CATALOG, GALLERY = "models/siglip_head.npz", "src/identify/rolex_variants.json", "models/variant_gallery.npz"
+HEAD, CATALOG, GALLERY = "models/siglip_head.npz", "assets/rolex_variants.json", "models/variant_gallery.npz"
 extra = np.load(CACHE)["emb"]
 before = Identifier(HEAD, CATALOG, GALLERY)
 after = Identifier(HEAD, CATALOG, GALLERY)

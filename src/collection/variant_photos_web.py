@@ -3,7 +3,7 @@ Find one photo per Rolex variant by web image search (personal project, not redi
 
     python -m src.collection.variant_photos_web --limit 6
 
-For every variant in src/identify/rolex_variants.json that has no photo in front_end/src/data/variantPhotos.json,
+For every variant in assets/rolex_variants.json that has no photo in assets/variantPhotos.json,
 search "<display name> watch", download up to --limit candidates into data/variant_web/<id>/, and write
 data/variant_web/manifest.json (source page, title) so the credit link can point to the page it came from.
 """
@@ -21,8 +21,8 @@ HEADERS = {"User-Agent": "Mozilla/5.0 (RolexFinder hobby project)"}
 
 
 def missing_variants():
-    catalog = json.loads((ROOT / "src/identify/rolex_variants.json").read_text(encoding="utf-8"))
-    have = json.loads((ROOT / "front_end/src/data/variantPhotos.json").read_text(encoding="utf-8"))
+    catalog = json.loads((ROOT / "assets/rolex_variants.json").read_text(encoding="utf-8"))
+    have = json.loads((ROOT / "assets/variantPhotos.json").read_text(encoding="utf-8"))
     return [(fam, v) for fam, vs in catalog.items() for v in vs if v["id"] not in have]
 
 

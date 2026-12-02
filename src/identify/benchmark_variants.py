@@ -55,7 +55,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--images", type=Path, default=Path("data/grouped_crops_local/test"))
     parser.add_argument("--manifest", type=Path, default=Path("data/manifests/images.csv"))
-    parser.add_argument("--catalog", type=Path, default=Path("src/identify/rolex_variants.json"))
+    parser.add_argument("--catalog", type=Path, default=Path("assets/rolex_variants.json"))
     parser.add_argument("--limit", type=int, default=0)
     parser.add_argument("--json-out", type=Path, default=Path("benchmarks/variants_metrics.json"))
     parser.add_argument("--md-out", type=Path, default=Path("docs/benchmark_variants.md"))
