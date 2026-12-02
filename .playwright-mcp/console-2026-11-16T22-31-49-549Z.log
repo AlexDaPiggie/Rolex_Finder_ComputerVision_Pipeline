@@ -1,3 +1,0 @@
-[     334ms] Cannot use 'import.meta' outside a module
-[     337ms] ReferenceError: Redoc is not defined
-    at https://api.openverse.org/v1/:36:7

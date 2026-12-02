@@ -16,7 +16,7 @@ BG, INK, GREEN, GOLD, GREY, LINE = "#F6F2E8", "#1E1E1E", "#0B2F23", "#C9A348", "
 FONT = "Georgia"  # Tienne (the site font) renders broken glyphs in Manim; Georgia is the closest serif
 config.background_color = BG
 
-_examples = json.loads((ROOT.parent / "front_end/src/data/examples.json").read_text(encoding="utf-8"))
+_examples = json.loads((ROOT.parents[2] / "front_end/src/data/examples.json").read_text(encoding="utf-8"))
 EXAMPLE = next(e for e in _examples if e["id"] == "datejust")["result"]
 NAMES = {
     "datejust": "Datejust", "turn_o_graph": "Turn-O-Graph", "explorer": "Explorer",

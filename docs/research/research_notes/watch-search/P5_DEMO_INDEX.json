@@ -1,0 +1,83 @@
+{
+  "command": "python -m src.training.watch_index --encoder clip-vit-base-patch16 --licensed-only --output models/watch_search_demo.npz --report research_notes/watch-search/P5_DEMO_INDEX.json",
+  "encoder": "clip-vit-base-patch16",
+  "licensed_only": true,
+  "catalog": "src/identify/watch_catalog.json",
+  "catalog_sha256": "200a6428997936bde2e4153f5f8d8400b70c729eed370171264fa54172f053fc",
+  "brands": [
+    "Casio",
+    "Citizen",
+    "Omega",
+    "Rolex",
+    "Seiko"
+  ],
+  "references": [
+    "Casio EFR-529",
+    "Casio F-91W",
+    "Casio LIN-163",
+    "Casio LIW-T100T",
+    "Casio LTP-B165L-2BVEF",
+    "Citizen NY0040-09EE",
+    "Omega 121.1740",
+    "Rolex 126234",
+    "Seiko 6138-0040",
+    "Seiko SBTM323"
+  ],
+  "photos": [
+    {
+      "src": "/variants/datejust_fluted.jpg",
+      "sha256": "880a3f9f5668cccd163fbb2c33d26dce88292e25745bab071920f65e5aae6486"
+    },
+    {
+      "src": "/watch-catalog/casio-efr-529-1.jpg",
+      "sha256": "1cfb3c75371e91415185c282c2178d0e5f93a6e95246c83978da51e3e7a9a7e8"
+    },
+    {
+      "src": "/watch-catalog/casio-f-91w-1.jpg",
+      "sha256": "24a401f80d85944586db1488d3d9c4cef7301ace647b2c7b6f0fff2166630d16"
+    },
+    {
+      "src": "/watch-catalog/casio-lin-163-1.jpg",
+      "sha256": "cbec180ce9962085074a28dbfbde195d29337c6646c7dd69a49a1c76ba501f2e"
+    },
+    {
+      "src": "/watch-catalog/casio-liw-t100t-1.jpg",
+      "sha256": "55c0c5d1c4f80302b2f06e894311320fc4e244d90308f8fe7a32ea3c21be79df"
+    },
+    {
+      "src": "/watch-catalog/casio-ltp-b165l-2bvef-1.jpg",
+      "sha256": "31177a1926935cd22786f466fdd9a46f33d43097ea696d587525dae14b13e61f"
+    },
+    {
+      "src": "/watch-catalog/citizen-ny0040-09ee-1.jpg",
+      "sha256": "e290b77e861f24119c2dc47175990d92ed73fdf91a409d7fb3f5282cf1fd8c26"
+    },
+    {
+      "src": "/watch-catalog/omega-121-1740-1.jpg",
+      "sha256": "2c561dadf8818f0c54a933fac43c56592afdc07a2d5647a393348ed565f6fcb6"
+    },
+    {
+      "src": "/watch-catalog/omega-121-1740-2.jpg",
+      "sha256": "b4e876ca6692607c31678be9f440ca37de0cc214820f8c0b83141b38214f6853"
+    },
+    {
+      "src": "/watch-catalog/omega-121-1740-3.jpg",
+      "sha256": "704457edb173ef5b7e4b6d3bb5bb94b0af0776495081e4f32522673d79707a03"
+    },
+    {
+      "src": "/watch-catalog/seiko-6138-0040-1.jpg",
+      "sha256": "bd0560a56572da153ca26c4678dac6140251050aa00391067e73cd778bb9a130"
+    },
+    {
+      "src": "/watch-catalog/seiko-sbtm323-1.jpg",
+      "sha256": "a06a782df5905075588a11ae03bab65e1a3123100ac2dbbfdb6d92d5b7d75220"
+    }
+  ],
+  "photo_count": 12,
+  "reference_count": 10,
+  "brand_count": 5,
+  "vector_count": 24,
+  "min_similarity": null,
+  "index_path": "models\\watch_search_demo.npz",
+  "index_sha256": "d5761c83db188286be03cff72880481b1b5d599902af359ebf13998f1a497c68"
+}

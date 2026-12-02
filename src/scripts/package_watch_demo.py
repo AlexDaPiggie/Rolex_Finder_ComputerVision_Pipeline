@@ -86,7 +86,7 @@ def stage(output: Path):
         shutil.copy2(PUBLIC / relative, target)
     shutil.copy2(PUBLIC / "favicon.svg", output / "favicon.svg")
     (output / "demo-assets.json").write_text(json.dumps(list(assets.values()), indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    review_manifest = ROOT / "research_notes/watch-search/P5_DEMO_ASSETS.json"
+    review_manifest = ROOT / "docs/research/research_notes/watch-search/P5_DEMO_ASSETS.json"
     review_manifest.parent.mkdir(parents=True, exist_ok=True)
     review_manifest.write_text(json.dumps(list(assets.values()), indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     credits = ["<!doctype html><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Demo photo credits</title><main><h1>Demo photo credits</h1><ul>"]

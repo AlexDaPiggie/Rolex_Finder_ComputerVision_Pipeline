@@ -3,8 +3,6 @@
 import ast
 from pathlib import Path
 
-import pytest
-
 ROOT = Path(__file__).resolve().parents[1]
 SKIP_DIRS = {"__pycache__", "node_modules", ".venv", "venv", ".superpowers"}
 
@@ -36,6 +34,5 @@ def find_shims(root: Path) -> list[Path]:
     )
 
 
-@pytest.mark.xfail(strict=True, reason="shims removed in Tasks 2-3")
 def test_no_shims():
     assert [p.relative_to(ROOT).as_posix() for p in find_shims(ROOT)] == []
