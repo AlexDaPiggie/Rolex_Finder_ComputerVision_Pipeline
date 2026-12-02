@@ -605,7 +605,8 @@ def _source_access_evidence(path: Path | None, retailers: Sequence[str]) -> dict
 
 
 def _release_gates(scorecard: Mapping, ranking: Mapping, detection: Mapping,
-                   coverage: Mapping, source_access: Mapping, target_precision: float = TARGET_PRECISION) -> dict:
+                   coverage: Mapping, source_access: Mapping, target_precision: float = TARGET_PRECISION,
+                   research_only: bool = False) -> dict:
     """Compare held-out measurements with the approved first-release targets."""
     by_retailer = scorecard["by_retailer"]
     retailers = {}
@@ -694,7 +695,8 @@ def _release_gates(scorecard: Mapping, ranking: Mapping, detection: Mapping,
     return {"by_retailer": retailers, "core": core, "catalog_coverage": coverage,
             "source_access": source_access, "measured_gates_met": measured,
             "source_access_verified": source_verified,
-            "release_ready": measured and source_verified,
+            "research_only": research_only,
+            "release_ready": measured and (source_verified or research_only),
             "note": "Release requires every measured quality gate and source-specific storage, indexing, and evaluation rights."}
 
 
@@ -702,7 +704,8 @@ def calibrate_frozen_runs(development_path: Path, heldout_path: Path, index_path
                           require_wilson_lower_bound: bool = False,
                           source_access_path: Path | None = None,
                           target_precision: float = TARGET_PRECISION,
-                          compare_fast_path: Path | None = None) -> tuple[dict, dict]:
+                          compare_fast_path: Path | None = None,
+                          research_only: bool = False) -> tuple[dict, dict]:
     """Calibrate on a clean development run and score one frozen final-test run.
 
     Runner sidecars bind the image outputs to their split, index, scorer, and
@@ -764,17 +767,20 @@ def calibrate_frozen_runs(development_path: Path, heldout_path: Path, index_path
         "no_watch_target_met": bool(no_watch_cases) and no_watch_rejections / len(no_watch_cases) >= 0.95,
     }
     ranking = _ranking_scorecard(all_cases, index_path)
-    gates = _release_gates(scorecard, ranking, detection, coverage, source_access, target_precision)
+    gates = _release_gates(scorecard, ranking, detection, coverage, source_access, target_precision, research_only)
     if gates["release_ready"]:
         policy["note"] = "Thresholds were selected on development data; the passing frozen held-out scorecard is bound below."
         policy["release_gates"] = gates
+        if research_only:
+            policy["research_only"] = True
         policy["release_evidence"] = {
             "development_output_sha256": _sha256(development_path),
             "heldout_output_sha256": _sha256(heldout_path),
             "manifest_sha256": heldout_meta["manifest_sha256"],
-            "source_access_report_sha256": source_access["report_sha256"],
             "index_sha256": index_hash,
         }
+        if "report_sha256" in source_access:
+            policy["release_evidence"]["source_access_report_sha256"] = source_access["report_sha256"]
     report = {
         "policy": policy,
         "scorecard": scorecard,
@@ -812,6 +818,8 @@ def main() -> None:
                         help="Require the 95%% Wilson precision lower bound to meet 95%%")
     parser.add_argument("--target-precision", type=float, default=TARGET_PRECISION,
                         help="Precision target for answered queries; default 0.90")
+    parser.add_argument("--research-only", action="store_true",
+                        help="Release without source grants. Marks the policy research-only: photos stay private")
     parser.add_argument("--compare-fast", type=Path,
                         help="Saved fast-engine candidate JSON on the same held-out queries")
     args = parser.parse_args()
@@ -821,6 +829,7 @@ def main() -> None:
         source_access_path=args.source_access_report,
         target_precision=args.target_precision,
         compare_fast_path=args.compare_fast,
+        research_only=args.research_only,
     )
     args.report_output.parent.mkdir(parents=True, exist_ok=True)
     args.report_output.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

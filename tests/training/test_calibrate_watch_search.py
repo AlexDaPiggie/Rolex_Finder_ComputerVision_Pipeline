@@ -422,3 +422,20 @@ def test_rolex_vs_fast_compares_top1_and_top3_on_common_queries():
     assert out["queries"] == 2
     assert out["unified"] == {"top1": 0.5, "top3": 1.0}
     assert out["fast"] == {"top1": 0.5, "top3": 0.5}
+
+
+def _gate_inputs(sources_verified):
+    absent = {"queries": 50, "absent_model_rate": 0.0}
+    scorecard = {"by_retailer": {}, "overall": {"absent_model": absent, "no_watch": {"queries": 50}}}
+    detection = {"watch_detection_target": 0.95, "watch_detection_rate": 1.0, "watch_detection_target_met": True,
+                 "no_watch_target": 0.95, "no_watch_rejection_rate": 1.0, "no_watch_target_met": True}
+    return scorecard, {}, detection, {"by_retailer": {}}, {"verified": sources_verified}
+
+
+def test_research_only_releases_without_grants_but_is_marked():
+    from src.evaluation.calibrate_watch_search import _release_gates
+    blocked = _release_gates(*_gate_inputs(False))
+    assert blocked["measured_gates_met"] and not blocked["release_ready"]
+    research = _release_gates(*_gate_inputs(False), research_only=True)
+    assert research["release_ready"] and research["research_only"] is True
+    assert research["source_access_verified"] is False

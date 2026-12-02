@@ -77,7 +77,7 @@ def validate_result_policy(policy, index_sha256):
     if not isinstance(policy, dict):
         raise ValueError("result policy must be an object")
     allowed = {"version", "target_precision", "levels", "development_queries", "note",
-               "index_sha256", "pooling_options", "release_gates", "release_evidence", "candidate_floor"}
+               "index_sha256", "pooling_options", "release_gates", "release_evidence", "candidate_floor", "research_only"}
     if set(policy) - allowed:
         raise ValueError("result policy has unknown fields")
     if type(policy.get("version")) is not int or policy["version"] != 1:
@@ -87,9 +87,12 @@ def validate_result_policy(policy, index_sha256):
     if policy.get("pooling_options") != POOLING_OPTIONS:
         raise ValueError("result policy pooling binding does not match")
     release_gates = policy.get("release_gates")
+    research_only = policy.get("research_only", False)
+    if not isinstance(research_only, bool):
+        raise ValueError("result policy research_only must be true or false")
     if (not isinstance(release_gates, dict) or release_gates.get("release_ready") is not True or
             release_gates.get("measured_gates_met") is not True or
-            release_gates.get("source_access_verified") is not True):
+            (release_gates.get("source_access_verified") is not True and not research_only)):
         raise ValueError("result policy does not have a passing release scorecard")
     evidence = policy.get("release_evidence")
     if not isinstance(evidence, dict) or evidence.get("index_sha256") != index_sha256:
@@ -97,6 +100,8 @@ def validate_result_policy(policy, index_sha256):
     for field in ("development_output_sha256", "heldout_output_sha256", "manifest_sha256",
                   "source_access_report_sha256"):
         value = evidence.get(field)
+        if research_only and field == "source_access_report_sha256" and value is None:
+            continue
         if not isinstance(value, str) or len(value) != 64 or any(ch not in "0123456789abcdef" for ch in value):
             raise ValueError(f"result policy is missing valid {field} evidence")
     target = policy.get("target_precision")

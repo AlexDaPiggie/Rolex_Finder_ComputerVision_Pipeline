@@ -336,3 +336,26 @@ def test_search_result_never_exposes_private_fields():
     assert result["status"] == "match"
     assert result["candidate"]["photo"] == {"source_url": "https://shop/1"}
     assert "secret" not in str(result) and "retailer" not in str(result)
+
+
+def test_policy_without_source_grants_needs_explicit_research_only_flag():
+    policy, index_hash = _valid_policy(0.90)
+    policy["release_gates"]["source_access_verified"] = False
+    with pytest.raises(ValueError, match="passing release scorecard"):
+        watch_search.validate_result_policy(policy, index_hash)
+    policy["research_only"] = True
+    assert watch_search.validate_result_policy(policy, index_hash) is policy
+    policy["research_only"] = "yes"
+    with pytest.raises(ValueError, match="research_only"):
+        watch_search.validate_result_policy(policy, index_hash)
+
+
+def test_research_only_policy_needs_no_source_report_hash():
+    policy, index_hash = _valid_policy(0.90)
+    policy["release_gates"]["source_access_verified"] = False
+    policy["research_only"] = True
+    del policy["release_evidence"]["source_access_report_sha256"]
+    assert watch_search.validate_result_policy(policy, index_hash) is policy
+    policy["research_only"] = False
+    with pytest.raises(ValueError):
+        watch_search.validate_result_policy(policy, index_hash)
