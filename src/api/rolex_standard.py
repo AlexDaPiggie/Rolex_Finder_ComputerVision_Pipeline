@@ -21,6 +21,10 @@ from src.inference.rolex_standard_runtime import (
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
+# Legacy names re-exported for src.api.main and older imports.
+__all__ = ["encode_data_url", "get_model", "load_model", "get_head", "get_variant_head", "get_open_set",
+           "head_probabilities", "predict_family"]
+
 VARIANT_CATALOG_PATH = PROJECT_ROOT / 'src/identify/rolex_variants.json'
 MODEL_PATH = PROJECT_ROOT / 'models/rolex_classifier_model.pt'
 HEAD_PATH = PROJECT_ROOT / 'models/clip_head.pt'

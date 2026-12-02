@@ -22,6 +22,9 @@ from src.api.contracts import ErrorResponse, LocalWatchResult, ProviderWatchResu
 from src.inference.watch_search_runtime import load_runtime, load_result_policy
 from src.api.image_upload import MAX_BYTES, decode_watch_upload
 
+# Legacy names re-exported for older imports and tests.
+__all__ = ["LEVELS", "POOLING_OPTIONS", "decide_result", "validate_result_policy", "_public_candidate"]
+
 app = FastAPI(title="Watch Finder")
 app.add_middleware(CORSMiddleware, allow_origins=os.getenv("WATCH_ORIGINS", "").split(),
                    allow_origin_regex=r"http://(localhost|127\.0\.0\.1):\d+",

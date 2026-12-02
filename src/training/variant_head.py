@@ -114,7 +114,7 @@ def main():
                 "text": torch.tensor(text), "mix": mix, "has_data": torch.tensor(has_data)}, args.out)
     lines = ["# Variant head benchmark", "",
              "Same test photos as the variant benchmark (dial crops, family known). Labels from reference numbers in file names.", "",
-             f"| Method | Top-1 | Top-3 |", "|---|---|---|",
+             "| Method | Top-1 | Top-3 |", "|---|---|---|",
              f"| Zero-shot text prompts (old) | {z1:.1%} | {z3:.1%} |", f"| Head + zero-shot mix {mix} (new) | {t1:.1%} | {t3:.1%} |", "",
              "| Family | Photos | Top-1 | Top-3 |", "|---|---|---|---|"]
     lines += [f"| {f} | {r[0]} | {r[1] / r[0]:.0%} | {r[2] / r[0]:.0%} |" for f, r in sorted(per.items())]

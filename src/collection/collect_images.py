@@ -1,10 +1,9 @@
 import argparse
 import uuid
-from datetime import datetime, timezone, UTC
+from datetime import datetime, UTC
 from pathlib import Path 
 import requests 
 from src.collection.manifest import ManifestRecord, append_record
-from src.collection.sources import get_source 
 from src.collection.validate_images import validate_image 
 from src.collection.sources import get_source, VALID_LABELS
 

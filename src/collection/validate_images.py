@@ -2,7 +2,7 @@ from pathlib import Path
 import hashlib
 from dataclasses import dataclass
 import imagehash
-from PIL import Image, UnidentifiedImageError
+from PIL import Image
 
 @dataclass (frozen= True)
 class ImageValidationResult: 

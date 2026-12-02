@@ -65,7 +65,6 @@ def background_mask(rgb: np.ndarray) -> np.ndarray:
     height, width = rgb.shape[:2]
     near_white = ((rgb.min(axis=2) > 222) & ((rgb.max(axis=2).astype(int) - rgb.min(axis=2)) < 24)).astype("uint8")
     flood = near_white.copy()
-    mask = np.zeros((height + 2, width + 2), np.uint8)
     background = np.zeros((height, width), dtype=bool)
     for seed in [(0, 0), (width - 1, 0), (0, height - 1), (width - 1, height - 1), (width // 2, 0), (width // 2, height - 1)]:
         if flood[seed[1], seed[0]] == 1:
