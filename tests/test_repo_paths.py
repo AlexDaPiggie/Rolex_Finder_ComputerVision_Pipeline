@@ -17,3 +17,21 @@ def test_documented_paths_exist():
             if not (ROOT / path).exists():
                 missing.append(f"{doc}: {path}")
     assert missing == []
+
+
+def test_agents_table_matches_registry():
+    from src.engines.registry import ENGINES
+
+    lines = (ROOT / "AGENTS.md").read_text(encoding="utf-8").splitlines()
+    rows = [line for line in lines if line.startswith("|")]
+    wrong = []
+    for engine in ENGINES.values():
+        expected = [f"`{engine.name}`", engine.status, engine.app, engine.deploy, *engine.also_deploys,
+                    *(path.relative_to(ROOT).as_posix() for path in engine.artifacts)]
+        row = next((r for r in rows if f"`{engine.name}`" in r), "")
+        wrong += [f"{engine.name}: {part}" for part in expected if part and part not in row]
+    assert wrong == []
+
+
+def test_agents_is_short():
+    assert len((ROOT / "AGENTS.md").read_text(encoding="utf-8").splitlines()) < 60

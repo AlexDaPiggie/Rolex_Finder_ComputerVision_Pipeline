@@ -1,10 +1,32 @@
 # Workspace guide
 
-- Preserve existing user changes. Verify the request path affected by each change.
-- Standard Rolex: `src/api/standard_app.py` uses the detector and the CLIP or EfficientNet runtime in `src/engines/standard/runtime.py`; fast Rolex: `src/api/fast_app.py` uses the SigLIP runtime in `src/engines/fast/runtime.py`. Multi-brand search: `src/api/watch_app.py`, with policy in `src/engines/watch_search/policy.py` and loading in `src/engines/watch_search/runtime.py`. Use the matching pipeline for the task.
-- Wire contracts are in `src/api/contracts.py`; frontend API configuration, normalization and requests are in `front_end/src/api`. Keep external fields and the legacy API imports compatible.
-- Put reusable inference logic in `src/inference` or `src/identify`, training in `src/training`, evaluation and calibration in `src/evaluation`, SwissWatchExpo operations in `src/collection/swisswatchexpo`, and exploratory work in `experiments/results/exp`.
-- API deployment definitions are in `deploy`; Modal training jobs are in `experiments/modal`; the only Dockerfile is `deploy/Dockerfile`. Modal commands need external infrastructure, and the standard deployment also needs the configured Hugging Face secret.
-- Models, indexes, image galleries and staged frontend assets are generated or externally sourced; do not assume all artifacts are present or regenerate them casually. Model loading and some tests can download large weights. WatchID needs credentials and a public HTTPS origin.
-- Focused backend checks: `python -m pytest tests/api tests/identify -q`; add the relevant `tests/collection` or `tests/training` files for workflow changes. Some tests need model artifacts or writable pytest temporary directories.
-- In `front_end`, run `node front_end/src/api/client.test.js`, `npm run lint`, and `npm run build`. Build runs the asset-staging prebuild hook and needs the approved source images; verify the output with `python ../src/scripts/package_watch_demo.py --check-dist dist`. If Vite encounters Windows `spawn EPERM`, `npm run build -- --configLoader native` has worked here.
+Preserve existing user changes. Verify the request path each change affects. One real path per module: no shims, no re-export files (`tests/test_no_shims.py`).
+
+## Engines
+
+Source of truth: `src/engines/registry.py`. `tests/test_repo_paths.py` fails if this table drifts from it.
+
+| Engine | Status | App | Deploy | Artifacts |
+|---|---|---|---|---|
+| `standard` | production | src/api/standard_app.py | deploy/modal_standard.py, deploy/Dockerfile | models/rolex_classifier_model.pt, models/clip_head.pt, models/variant_head.pt, models/open_set.pt, assets/rolex_variants.json |
+| `fast` | production | src/api/fast_app.py | deploy/modal_fast.py | models/siglip_head.npz, models/variant_gallery.npz, models/reference_gallery.npz, models/colour_check.npz, assets/rolex_variants.json, assets/referencePhotoMatches.json |
+| `watch_search` | experimental | src/api/watch_app.py | none | models/watch_search_index.npz, assets/watch_catalog.json |
+
+Each engine lives in `src/engines/<name>/`; shared code is in `src/engines/common/`. Engines must not import each other (`tests/test_module_layout.py`); `fast` imports no torch.
+
+## Layout
+
+- Settings and paths: `src/config.py` (`get_settings()`). No `os.getenv` elsewhere in `src`, except `src/collection` and `src/training`.
+- Wire contracts: `src/api/contracts.py`. CORS and upload limits: `src/api/shared.py`. Frontend API code: `front_end/src/api`. Keep external fields compatible.
+- Shared data and photos: `assets/` (catalog JSON, `assets/gallery/`). The backend never reads `front_end/`; `python src/scripts/package_watch_demo.py --sync` copies assets into it.
+- Training: `src/training`. Evaluation: `src/evaluation`. SwissWatchExpo: `src/collection/swisswatchexpo`.
+- Exploratory scripts: `experiments/scripts`; their output: `experiments/results`; Modal jobs: `experiments/modal`. Unfinished models: `models/experimental` (git-ignored).
+
+## Artifacts
+
+Models, indexes and galleries are generated or externally sourced. Do not assume they exist or regenerate them casually. Commands that make them are in `ARTIFACT_SOURCES` in the registry. Model loading and some tests download large weights. Modal needs external infrastructure; the standard deploy needs the Hugging Face secret. WatchID needs credentials and a public HTTPS origin.
+
+## Checks
+
+- Backend: `python -m pytest tests -q` (focused: `tests/api`, `tests/engines`). `python -m pyflakes src deploy` must be clean.
+- Front end: `node front_end/src/api/client.test.js`, then in `front_end` `npm run lint`, `npm run build`, then `python ../src/scripts/package_watch_demo.py --check-dist dist`. On Windows `spawn EPERM`, use `npm run build -- --configLoader native`.
