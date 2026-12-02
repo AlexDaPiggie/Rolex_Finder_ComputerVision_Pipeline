@@ -1,6 +1,6 @@
 from PIL import Image
 
-from src.api.main import get_model as get_classifier
+from src.inference.rolex_standard_runtime import ensure_family_model, predict_family
 from src.detection.watch_cropper import detect_watch, get_detector as get_watch_detector
 from src.identify.clip_matcher import get_detector as get_clip_detector
 from src.inference.timing import STARTUP, timed
@@ -13,7 +13,7 @@ def warm_models():
     start instead of on the first real request. Each phase is timed into STARTUP (see /health).
     """
     with timed("load_classifier", STARTUP):
-        get_classifier()
+        ensure_family_model()
     with timed("load_watch_detector", STARTUP):
         get_watch_detector()
     with timed("load_clip", STARTUP):
@@ -25,6 +25,4 @@ def warm_models():
     with timed("dummy_pass_clip", STARTUP):
         clip(blank, candidate_labels=["a watch", "a photo"])
     with timed("dummy_pass_classifier", STARTUP):
-        from src.api import main
-
-        main.predict_family(blank)
+        predict_family(blank)
