@@ -10,13 +10,11 @@ from src.engines.common.timing import STARTUP, timed
 
 _settings = get_settings()
 PROJECT_ROOT = _settings.root
-ONNX_PATH = str(_settings.siglip_onnx)
 HEAD_PATH = PROJECT_ROOT / "models/siglip_head.npz"
 CATALOG_PATH = PROJECT_ROOT / "assets/rolex_variants.json"
 GALLERY_PATH = PROJECT_ROOT / "models/variant_gallery.npz"
 REFERENCE_PATH = PROJECT_ROOT / "models/reference_gallery.npz"
 COLOUR_PATH = PROJECT_ROOT / "models/colour_check.npz"
-THREADS = _settings.ort_threads
 
 
 _models = None
@@ -43,7 +41,8 @@ def load_models():
         from PIL import Image
 
         with timed("load_image_model", STARTUP):
-            encoder = ImageEncoder(ONNX_PATH, THREADS)
+            settings = get_settings()
+            encoder = ImageEncoder(str(settings.siglip_onnx), settings.ort_threads)
         with timed("load_head", STARTUP):
             identifier = Identifier(HEAD_PATH, CATALOG_PATH, GALLERY_PATH, REFERENCE_PATH, COLOUR_PATH)
         with timed("dummy_pass", STARTUP):

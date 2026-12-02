@@ -1,4 +1,6 @@
 from src.engines.fast import runtime as runtime
+from pathlib import Path
+
 from PIL import Image
 
 
@@ -64,3 +66,22 @@ def test_fast_prediction_formats_identified_watch(monkeypatch):
     monkeypatch.setattr(runtime, "format_model_name", lambda result: "Submariner")
     assert runtime.predict_image(Image.new("RGB", (20, 20)), Encoder(), Identifier(), {}) == {
         "predicted_class": "submariner", "model_name": "Submariner"}
+
+
+def test_fast_models_read_env_set_after_import(monkeypatch):
+    seen = []
+
+    class Encoder:
+        def __init__(self, path, threads):
+            seen.append((str(path), threads))
+
+        def embed(self, images):
+            pass
+
+    monkeypatch.setattr(runtime, "_models", None)
+    monkeypatch.setattr(runtime, "ImageEncoder", Encoder)
+    monkeypatch.setattr(runtime, "Identifier", lambda *paths: object())
+    monkeypatch.setenv("SIGLIP_ONNX", "/later/vision.onnx")
+    monkeypatch.setenv("ORT_THREADS", "2")
+    runtime.load_models()
+    assert seen == [(str(Path("/later/vision.onnx")), 2)]

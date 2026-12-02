@@ -12,14 +12,7 @@ from src.engines.common.siglip_onnx import load_image
 from src.engines.common.timing import STARTUP, timed
 from src.api.shared import add_cors, read_upload
 from src.api.contracts import ErrorResponse, FastHealth, FastRolexPrediction
-from src.engines.fast.runtime import (
-    PROJECT_ROOT, ONNX_PATH, HEAD_PATH, CATALOG_PATH, GALLERY_PATH, REFERENCE_PATH,
-    COLOUR_PATH, THREADS, load_models, container_id, predict_image,
-)
-
-
-# Legacy names re-exported for src.api.fast and older imports.
-__all__ = ["PROJECT_ROOT", "ONNX_PATH", "HEAD_PATH", "CATALOG_PATH", "GALLERY_PATH", "REFERENCE_PATH", "COLOUR_PATH", "THREADS"]
+from src.engines.fast.runtime import load_models, container_id, predict_image
 
 app = FastAPI(title="Rolex Classifier (fast)")
 add_cors(app)
