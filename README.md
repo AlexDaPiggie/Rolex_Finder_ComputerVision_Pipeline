@@ -4,6 +4,8 @@ An web-appp to identify Rolex watches for raw user upload of images. The pipelin
 
 I built this project because I love for watches, I built a ML pipeline to detect Rolex elegant timepieces; and my friend created a beautiful web interface for it. 
 
+The local **Watch Finder** pilot searches Rolex, Omega, Seiko, Casio and Citizen photos from the same upload interface. See the [multi-brand implementation plan](research_notes/watch-search/PLAN.md) for setup, catalog provenance and evaluation.
+
 ## Authors
 | **Phong Nguyen (Alex)** | **Huy Phan (Hertzy)** |
 |---|---|
@@ -119,7 +121,7 @@ python -m src.training.evaluate
 
 ## Benchmark
 
-Run `python -m src.training.benchmark --check-leakage` to measure the family classifier on the held-out test split. Full tables (per-class scores, confusion pairs, calibration) are in [`docs/benchmark.md`](docs/benchmark.md).
+Run `python -m src.training.benchmark --check-leakage` to measure the family classifier on the held-out test split.  The command prints per-class scores, confusion pairs and calibration, and writes a markdown summary to the `docs` folder.
 
 | Metric (14 families, 3,731 test images) | Value |
 |---|---|
@@ -127,7 +129,7 @@ Run `python -m src.training.benchmark --check-leakage` to measure the family cla
 | Top-3 accuracy | 99.9% |
 | Macro F1 | 0.985 |
 
-**Read this carefully:** this is an optimistic upper bound. The test images come from the same retailer as the training images, about 13% of them have a near-duplicate in the training set, and it measures the classifier only (not detection, alignment or variant matching) and not real phone photos. See [`docs/training_data_plan.md`](docs/training_data_plan.md) for the plan to get an honest number.
+**Read this carefully:** this is an optimistic upper bound. The test images come from the same retailer as the training images, about 13% of them have a near-duplicate in the training set, and it measures the classifier only (not detection, alignment or variant matching) and not real phone photos.
 
 Each `/predict` response includes `timings_ms` (decode, preprocess, classify, variant_match, total), and `/health` reports `startup_timings_ms` for model loading, so the cold start can be measured. Add `?include_steps=true` to `/predict` to get the preprocessing step images (debug only).
 
@@ -236,7 +238,7 @@ Rolex_Finder_DeepLearning_Model/
 
 ## Data Quality Improvements
 
-Short log of what was wrong with the data and what was done. Details: [`docs/training_data_plan.md`](docs/training_data_plan.md).
+Short log of what was wrong with the data and what was done.
 
 ### Problems found
 - **One source only.** All training photos come from one retailer (swisswatchexpo). Clean studio shots. Real phone photos look different.
@@ -246,7 +248,7 @@ Short log of what was wrong with the data and what was done. Details: [`docs/tra
 - **Very uneven classes.** Datejust about 6,000 train images. Milgauss about 150.
 
 ### What was done
-1. **Benchmark first.** `python -m src.training.benchmark --check-leakage` gives top-1, top-3, per-class scores, calibration and a leak check. See [`docs/benchmark.md`](docs/benchmark.md).
+1. **Benchmark first.** `python -m src.training.benchmark --check-leakage` gives top-1, top-3, per-class scores, calibration and a leak check.
 2. **Group split.** `src/training/group_split.py`. All photos of one listing go to the same split. Output: `data/grouped`.
 3. **Label audit with two independent signals.** `src/training/audit_labels.py`.
    - Signal 1: family named in the image file name.
@@ -287,7 +289,7 @@ What this means:
 
 **First real-world check.** 73 open-licence photos (Wikimedia Commons and Flickr via Openverse: wrists, shop windows, events), full pipeline through the live API: 24 of 73 correct (33%). The labels come from titles and categories, so some are wrong, and the set is small. Do not trust the exact number. It does show that the 99% above does not carry over to real photos. Collector: `src/collection/openverse.py` (rate-limited, so growth is slow). Images are private (not in the repo) because some licences forbid redistribution.
 
-Full tables: [`docs/benchmark_candidate.md`](docs/benchmark_candidate.md) and [`docs/benchmark_baseline_grouped.md`](docs/benchmark_baseline_grouped.md).
+Full tables are written by `modal_train.py` (see its docstring).
 
 ---
 
@@ -304,7 +306,7 @@ Code: `src/api/main.py`, `src/detection/watch_cropper.py`.
 4. **Dial crop.** Pick the round contour nearest the centre and crop it with 40% padding. If none is found, keep the aligned image.
 5. **Classify** the family, then rank the variants (see below).
 
-Tested on 133 real photos (`docs/benchmark_realworld.md`), accuracy by preprocessing variant (CLIP head):
+Tested on 133 real photos, accuracy by preprocessing variant (CLIP head):
 
 | Variant | Accuracy |
 |---|---|
@@ -323,8 +325,8 @@ Code: `src/training/`.
 - **Augmentation:** `--real-aug` makes studio photos look real (`src/training/real_aug.py`): white background swapped for wood, skin, cloth, leather or dark textures with a soft shadow; close-up crops; tilt; perspective; colour; glare; blur; JPEG compression. No horizontal flips (they break dials and the crown side).
 - **Two views:** train on both full studio photos and dial crops (`--data-root crops originals`), so the model copes with different crops.
 - **Family classifier, version 2 (CLIP head):** the site already loads CLIP B/16 for variant matching. Its image embeddings (512 numbers) go into a linear layer trained on about 113,000 augmented samples (`modal_improve.py` makes the embeddings, `src/training/clip_head.py` trains the head). CLIP was pretrained on varied web photos, so it copes with real photos better than a CNN trained on one retailer. Extra cost at inference: one small matrix multiply.
-- **Variants (version 1):** CLIP zero-shot text prompts per family (`src/identify/rolex_variants.json`). On retailer test photos with the family given: top-1 58%, top-3 86% (`docs/benchmark_variants.md`). Weak: Submariner (top-3 48%), Cellini, GMT-Master.
-- **Variants (version 2, live):** a trained head on CLIP embeddings. Labels come for free: retailer file names contain reference numbers (for example `126303`), and each reference belongs to one catalog variant (`src/identify/benchmark_variants.py`). About 6,200 labelled train photos, 53 of 95 variants have 5+ photos. Final score = 30% text prompts + 70% head (variants with no photos keep the text score only). Retailer test: top-1 97.8%, top-3 99.6% (`docs/benchmark_variants_head.md`). On 17 real photos with a reference in the title: top-1 59% (10 of 17) against 35% (6 of 17) for text prompts only. Re-measured on 31 real photos (`docs/benchmark_variants_real.md`): top-1 48% (15 of 31), top-3 87% (27 of 31), most misses are near-twin variants. Train: `python -m src.training.variant_head` (features from `modal run modal_improve.py::variants`). Set `VARIANT_MODEL=zero_shot` to turn the head off.
+- **Variants (version 1):** CLIP zero-shot text prompts per family (`src/identify/rolex_variants.json`). On retailer test photos with the family given: top-1 58%, top-3 86%. Weak: Submariner (top-3 48%), Cellini, GMT-Master.
+- **Variants (version 2, live):** a trained head on CLIP embeddings. Labels come for free: retailer file names contain reference numbers (for example `126303`), and each reference belongs to one catalog variant (`src/identify/benchmark_variants.py`). About 6,200 labelled train photos, 53 of 95 variants have 5+ photos. Final score = 30% text prompts + 70% head (variants with no photos keep the text score only). Retailer test: top-1 97.8%, top-3 99.6%. On 17 real photos with a reference in the title: top-1 59% (10 of 17) against 35% (6 of 17) for text prompts only. Re-measured on 31 real photos: top-1 48% (15 of 31), top-3 87% (27 of 31), most misses are near-twin variants. Train: `python -m src.training.variant_head` (features from `modal run modal_improve.py::variants`). Set `VARIANT_MODEL=zero_shot` to turn the head off.
 - **Where it runs:** training and feature extraction on Modal L4 GPUs (`modal_train.py`, `modal_improve.py`). Heads and comparisons run on a laptop CPU.
 
 ### 3. Data quality (details in the section above)
@@ -368,7 +370,7 @@ python -m src.training.audit_labels --apply
 python -m src.training.dedupe_splits
 modal run modal_improve.py::features      # CLIP features (needs data on the Modal volume, see modal_improve.py)
 modal run modal_improve.py::real          # real photos through detection
-python -m src.training.clip_head          # trains the head, writes docs/benchmark_realworld.md
+python -m src.training.clip_head          # trains the head and writes a report to docs/
 python -m src.training.clip_head --cv-weights 0 10 --real-weight 10   # the live head: adds real photos, prints grouped CV
 ```
 The API uses `models/clip_head.pt` when it exists. Set `FAMILY_MODEL=effnet` to use the EfficientNet instead.

@@ -1,4 +1,3 @@
-docs
 .pytest_cache
 *.webp
 *.pyc
@@ -13,3 +12,4 @@ animation/frames/
 
 features_out/
 models/candidate.pt
+models/watch_search*.npz
