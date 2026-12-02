@@ -46,6 +46,12 @@ def gallery_ids(html: str) -> list[str]:
     return ids
 
 
+def on_white(image: Image.Image) -> Image.Image:
+    """Flatten the transparent source photos onto white; dropping alpha leaves black and streaks."""
+    image = image.convert("RGBA")
+    return Image.alpha_composite(Image.new("RGBA", image.size, "white"), image).convert("RGB")
+
+
 def _get(session, url, delay):
     time.sleep(delay)
     response = session.get(url, headers=HEADERS, timeout=30)
@@ -89,7 +95,7 @@ def collect(site_name: str, out: Path, limit: int | None = None, delay: float = 
                 if not image:
                     continue
                 target = out / f"{reference}_{number}.jpg"
-                Image.open(BytesIO(image.content)).convert("RGB").save(target, quality=92)
+                on_white(Image.open(BytesIO(image.content))).save(target, quality=92)
                 model = site["brand"] if collection in site["generic"] else collection.replace("-watches", "")
                 writer.writerow({"brand": site["brand"], "model": model, "reference": reference, "configuration": "",
                                  "local_path": str(target), "listing_url": f"{site['base']}product/{reference}",
