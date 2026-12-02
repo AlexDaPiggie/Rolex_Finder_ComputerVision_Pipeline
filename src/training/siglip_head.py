@@ -6,7 +6,7 @@ Needs (from experiments/modal/modal_encoders.py and modal_siglip.py), in feature
 
     python -m src.training.siglip_head
 
-Writes models/siglip_head.npz, benchmarks/fast_pipeline.json and docs/benchmark_fast_pipeline.md.
+Writes models/siglip_head.npz, experiments/results/fast_pipeline.json and docs/benchmark_fast_pipeline.md.
 
 Every accuracy number is held out: 5-fold cross-validation on the real photos, split by photographer / website.
 The saved head is then trained on all of them.
@@ -27,7 +27,7 @@ REAL_WEIGHT, LAND_DWELLER_WEIGHT = 10, 4  # as the live head
 SKY_WEIGHTS = (0, 1, 2, 4)  # 0 = leave Sky-Dweller out (the live head cannot say it either)
 WEIGHT_DECAY, EPOCHS, FOLDS, SHUFFLES = 0.01, 60, 5, (0, 1)
 SIM_SCALE = 50.0
-# The family answer is the family of the best variant (benchmarks/exp/family_from_variant.py): at weight 6 it is as
+# The family answer is the family of the best variant (experiments/scripts/family_from_variant.py): at weight 6 it is as
 # accurate as the head alone, and temperature 6 gives about the same confidence levels as the head.
 FAMILY_WEIGHT, TEMPERATURE = 6.0, 6.0
 # Variants whose retailer labels are wrong, so the site photo is the reference. Labels come from reference numbers:
@@ -54,7 +54,7 @@ def load(features: Path) -> dict:
     bench = np.load(features / f"{TAG}_real.npz")
     extra = np.load(features / "extra.npz")
     assert (bench["files"] == extra["real_files"]).all()
-    excluded = json.loads(Path("benchmarks/real_exclude.json").read_text())
+    excluded = json.loads(Path("experiments/results/real_exclude.json").read_text())
     keep = np.array([f not in excluded for f in bench["files"]])
     non_watch = np.array([excluded.get(f) == "non-watch or unclear" for f in bench["files"]])
 
@@ -124,7 +124,7 @@ def accuracy(probs: np.ndarray, labels: np.ndarray, mask: np.ndarray, k: int) ->
 def prototypes(d: dict, catalog: dict, min_photos: int = 1, site_only: tuple = ()):
     """One reference vector per variant: mean of its clean retailer photos, else the site's photo.
     Variants with fewer than min_photos, or listed in site_only, use the site photo when there is one."""
-    labels = json.loads(Path("benchmarks/variant_labels.json").read_text())
+    labels = json.loads(Path("experiments/results/variant_labels.json").read_text())
     train = d["train"]
     rows = np.array([a == 0 and k in labels for k, a in zip(train["keys"], train["augs"])])
     feats = train["feats"][rows].astype("float32")
@@ -161,7 +161,7 @@ def variant_test(d: dict, catalog: dict, ids, protos, source, probs: np.ndarray,
     """Pick the family weight on retailer validation photos, report every weight on the hand-labelled real photos."""
     family_of = {v["id"]: family for family, items in catalog.items() for v in items}
     prototype_family = np.array([d["names"].index(family_of[i]) for i in ids])
-    labels = json.loads(Path("benchmarks/variant_labels.json").read_text())
+    labels = json.loads(Path("experiments/results/variant_labels.json").read_text())
 
     val = d["val"]
     rows = np.array([a == 1 and k in labels for k, a in zip(val["keys"], val["augs"])])
@@ -176,7 +176,7 @@ def variant_test(d: dict, catalog: dict, ids, protos, source, probs: np.ndarray,
                              "top3": float(np.mean([r is not None and r <= 3 for r in ranks]))}
     chosen = max(FAMILY_WEIGHTS, key=lambda w: sum(selection[str(w)].values()))
 
-    queries = json.loads(Path("benchmarks/real_variant_labels.json").read_text(encoding="utf-8"))
+    queries = json.loads(Path("experiments/results/real_variant_labels.json").read_text(encoding="utf-8"))
     row_of = {Path(f).name: i for i, f in enumerate(d["files"])}
     extra = d["extra"]
     all_real = {Path(f).name: i for i, f in enumerate(extra["real_files"])}
@@ -282,7 +282,7 @@ def main():
              text_emb=extra["text_emb"], watch_text=extra["watch_text"], other_text=extra["other_text"],
              watch_threshold=threshold, sim_scale=SIM_SCALE, family_weight=family_weight,
              temperature=TEMPERATURE, family_reference_names=np.array(bare), family_references=references)
-    Path("benchmarks/fast_pipeline.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
+    Path("experiments/results/fast_pipeline.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
     write_doc(result)
 
 
@@ -310,7 +310,7 @@ def write_doc(r: dict):
               f"All {v['references']} variants with a reference are ranked at once ({v['from_site_photo']} references are a "
               f"single site photo). {v['photos']} hand-labelled real photos; {v['queries_relying_on_site_photo']} of them "
               "can only be found through a single site photo. Family weight "
-              f"{v['chosen_family_weight']} is used (benchmarks/exp/family_from_variant.py). Today's pipeline: top-1 15, top-3 27.", "",
+              f"{v['chosen_family_weight']} is used (experiments/scripts/family_from_variant.py). Today's pipeline: top-1 15, top-3 27.", "",
               "| Family weight | Real top-1 | Real top-3 |", "|---|---|---|"]
     lines += [f"| {w}{' (chosen)' if float(w) == v['chosen_family_weight'] else ''} | {a['top1']} | {a['top3']} |"
               for w, a in v["real"].items()]

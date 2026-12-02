@@ -3,7 +3,7 @@ Build the "not a Rolex I know" gate: CLIP zero-shot "Rolex vs other brand" score
 
     python -m src.training.open_set_gate
 
-Saves models/open_set.pt (text vectors, threshold) and benchmarks/open_set_gate.json.
+Saves models/open_set.pt (text vectors, threshold) and experiments/results/open_set_gate.json.
 Threshold = the score that wrongly rejects 5% of real Rolex photos (reject below it).
 Uses features_out/real.npz (real Rolex photos, crop view) and features_out/other.npz (other brands).
 """
@@ -42,7 +42,7 @@ def rolex_score(embedding: torch.Tensor, text: torch.Tensor) -> torch.Tensor:
 def main():
     feat = Path("features_out")
     real, other = np.load(feat / "real.npz"), np.load(feat / "other.npz")
-    excluded = set(json.loads(Path("benchmarks/real_exclude.json").read_text()))
+    excluded = set(json.loads(Path("experiments/results/real_exclude.json").read_text()))
     keep = np.array([f.replace("\\", "/") not in excluded for f in real["files"]])
     text = text_vectors()
     pos = rolex_score(torch.tensor(real["emb"][keep][:, VIEW], dtype=torch.float32), text).numpy()
@@ -56,7 +56,7 @@ def main():
               "rolex_rejected": round(float((pos < thr).mean()), 3), "other_rejected": round(float((neg < thr).mean()), 3),
               "other_rejected_by_brand": per}
     print(json.dumps(report, indent=1))
-    Path("benchmarks/open_set_gate.json").write_text(json.dumps(report, indent=1), encoding="utf-8")
+    Path("experiments/results/open_set_gate.json").write_text(json.dumps(report, indent=1), encoding="utf-8")
     torch.save({"text": text.cpu(), "threshold": thr, "scale": SCALE}, "models/open_set.pt")
 
 

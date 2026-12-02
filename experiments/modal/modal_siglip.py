@@ -188,7 +188,7 @@ def embed_texts(texts: list[str]):
 def gallery():
     import numpy as np
 
-    entries = json.loads((APP_ROOT / "benchmarks/variant_gallery.json").read_text(encoding="utf-8"))
+    entries = json.loads((APP_ROOT / "experiments/results/variant_gallery.json").read_text(encoding="utf-8"))
     folder = APP_ROOT / "assets/gallery/variant_gallery"
     emb = np.stack(embed_files.remote([(folder / e["file"]).read_bytes() for e in entries]))
     np.savez(APP_ROOT / "models/variant_gallery.npz", emb=emb,
@@ -201,7 +201,7 @@ def gallery():
     np.savez(APP_ROOT / "models/colour_check.npz", bright=np.stack(embed_texts.remote(BRIGHT_DIAL_PROMPTS)),
              plain=np.stack(embed_texts.remote(PLAIN_DIAL_PROMPTS)))
 
-    refs = json.loads((APP_ROOT / "benchmarks/reference_gallery.json").read_text(encoding="utf-8"))
+    refs = json.loads((APP_ROOT / "experiments/results/reference_gallery.json").read_text(encoding="utf-8"))
     names = sorted({e["file"] for e in refs})
     folder = APP_ROOT / "assets/gallery/reference_gallery"
     vectors = dict(zip(names, embed_files.remote([(folder / n).read_bytes() for n in names])))

@@ -10,7 +10,7 @@ site feeds to the variant step.
     python -m src.evaluation.benchmark_variants
     python -m src.evaluation.benchmark_variants --limit 300      # quick run
 
-Writes benchmarks/variants_metrics.json and docs/benchmark_variants.md.
+Writes experiments/results/variants_metrics.json and docs/benchmark_variants.md.
 """
 import argparse
 import csv
@@ -57,7 +57,7 @@ def main():
     parser.add_argument("--manifest", type=Path, default=Path("data/manifests/images.csv"))
     parser.add_argument("--catalog", type=Path, default=Path("assets/rolex_variants.json"))
     parser.add_argument("--limit", type=int, default=0)
-    parser.add_argument("--json-out", type=Path, default=Path("benchmarks/variants_metrics.json"))
+    parser.add_argument("--json-out", type=Path, default=Path("experiments/results/variants_metrics.json"))
     parser.add_argument("--md-out", type=Path, default=Path("docs/benchmark_variants.md"))
     args = parser.parse_args()
 

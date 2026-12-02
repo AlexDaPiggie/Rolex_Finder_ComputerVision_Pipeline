@@ -35,7 +35,7 @@ def main():
     parser.add_argument("--splits", nargs="+", default=["train", "val"])
     parser.add_argument("--checkpoint", type=Path, default=Path("models/rolex_classifier_model.pt"))
     parser.add_argument("--min-confidence", type=float, default=0.9)
-    parser.add_argument("--out", type=Path, default=Path("benchmarks/label_review.csv"))
+    parser.add_argument("--out", type=Path, default=Path("experiments/results/label_review.csv"))
     args = parser.parse_args()
 
     checkpoint = torch.load(args.checkpoint, map_location="cpu", weights_only=True)

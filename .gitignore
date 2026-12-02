@@ -20,3 +20,8 @@ __pycache__/
 front_end/dist
 front_end/public-demo
 models/experimental/
+
+# Experiment output: keep JSON summaries, not logs or sheets
+experiments/results/*.log
+experiments/results/*.jpg
+experiments/results/new_sheets/

@@ -48,7 +48,7 @@ def evaluate(index, encoder, cases, *, transform_views=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--index", type=Path, default=DEFAULT_INDEX)
-    parser.add_argument("--queries", type=Path, default=ROOT / "benchmarks/watch_search_queries.json")
+    parser.add_argument("--queries", type=Path, default=ROOT / "experiments/results/watch_search_queries.json")
     args = parser.parse_args()
     index = WatchIndex.load(args.index)
     cases = json.loads(args.queries.read_text(encoding="utf-8"))

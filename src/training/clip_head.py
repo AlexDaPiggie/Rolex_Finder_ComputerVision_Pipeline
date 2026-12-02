@@ -9,7 +9,7 @@ then compares on three test sets:
   2. retailer test split (real-look aug)     - same photos with backgrounds, blur, glare, close-ups
   3. real photos (Wikimedia, Flickr)         - the number that matters, per preprocessing variant
 
-Writes benchmarks/clip_head.pt (head weights), benchmarks/real_eval.json and docs/benchmark_realworld.md.
+Writes experiments/results/clip_head.pt (head weights), experiments/results/real_eval.json and docs/benchmark_realworld.md.
 """
 import argparse
 import json
@@ -18,6 +18,7 @@ from pathlib import Path
 
 import numpy as np
 import torch
+from src.training.names import load_family_names
 
 VIEW_NAMES = ["full", "crop", "aligned", "dial"]
 
@@ -134,13 +135,13 @@ def main():
     parser.add_argument("--real-weight", type=int, default=0, help="add real photos to the saved head, repeated this many times (0 = off)")
     parser.add_argument("--cv-weights", type=int, nargs="*", default=[], help="report creator-grouped CV with these real-photo weights")
     parser.add_argument("--features", type=Path, default=Path("features_out"))
-    parser.add_argument("--exclude", type=Path, default=Path("benchmarks/real_exclude.json"))
-    parser.add_argument("--out-json", type=Path, default=Path("benchmarks/real_eval.json"))
+    parser.add_argument("--exclude", type=Path, default=Path("experiments/results/real_exclude.json"))
+    parser.add_argument("--out-json", type=Path, default=Path("experiments/results/real_eval.json"))
     parser.add_argument("--out-md", type=Path, default=Path("docs/benchmark_realworld.md"))
-    parser.add_argument("--head-out", type=Path, default=Path("benchmarks/clip_head.pt"))
+    parser.add_argument("--head-out", type=Path, default=Path("experiments/results/clip_head.pt"))
     args = parser.parse_args()
 
-    names = [n for n, _ in sorted(json.loads(Path("data/processed/class_mapping.json").read_text()).items(), key=lambda kv: kv[1])]
+    names = load_family_names(Path("data/processed"))
     class_weight = {names.index(k): int(v) for k, v in (item.split("=") for item in args.class_weight)}
     tr = np.load(args.features / "train.npz")
     va = np.load(args.features / "val.npz")

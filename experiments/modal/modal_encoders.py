@@ -6,13 +6,13 @@ Modal jobs to compare image encoders (candidates to replace CLIP B/16) on identi
 2. embed: embed all of them with each encoder, to /enc/features/<model>_{train,val,test,real}.npz.
 3. bench: CPU speed of each image tower on a 4-core container (torch, and ONNX Runtime for chosen models).
 
-Nothing here writes to /models. Evaluation: benchmarks/exp/encoder_test.py.
+Nothing here writes to /models. Evaluation: experiments/scripts/encoder_test.py.
 
 Run (Git Bash: export MSYS_NO_PATHCONV=1 PYTHONUTF8=1):
     modal run experiments/modal/modal_encoders.py::smoke
     modal run experiments/modal/modal_encoders.py::render
     modal run experiments/modal/modal_encoders.py::embed
-    (download the features file by file: see benchmarks/exp/encoder_test.py)
+    (download the features file by file: see experiments/scripts/encoder_test.py)
     modal run experiments/modal/modal_encoders.py::bench --onnx clip-b16,<best>,<second>
 """
 import json

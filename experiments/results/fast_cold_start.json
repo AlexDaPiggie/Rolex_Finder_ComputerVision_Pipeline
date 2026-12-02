@@ -1,0 +1,36 @@
+{
+  "container": "4 CPU, 2 GB, no GPU",
+  "client": "user machine, includes network and upload",
+  "cold_seconds_snapshot_on": [
+    6.57,
+    4.41,
+    6.02,
+    4.53,
+    9.75,
+    20.07,
+    7.6,
+    6.98,
+    2.67,
+    6.96
+  ],
+  "cold_seconds_snapshot_off": [
+    7.01,
+    6.73,
+    7.08,
+    6.44,
+    8.28,
+    5.42,
+    6.14,
+    5.61,
+    4.68,
+    5.3
+  ],
+  "server_ms_median_warm": 408,
+  "server_ms_p95_warm": 449,
+  "end_to_end": {
+    "photos": 150,
+    "same_family": 150,
+    "same_top_variant": 145,
+    "same_watch_answer": 150
+  }
+}

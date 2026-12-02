@@ -1,0 +1,908 @@
+{
+  "photos": 454,
+  "creators": 215,
+  "detection": {
+    "gdino": {
+      "detected": 454,
+      "rate": 1.0,
+      "detected_all": 503,
+      "photos_all": 517
+    },
+    "yolo": {
+      "detected": 454,
+      "rate": 1.0,
+      "detected_all": 516,
+      "photos_all": 517
+    }
+  },
+  "cv": {
+    "gdino/all/dial": {
+      "acc": 0.793,
+      "ci95": [
+        0.753,
+        0.828
+      ],
+      "per_family": {
+        "airking": {
+          "n": 7,
+          "acc": 0.86
+        },
+        "cellini": {
+          "n": 6,
+          "acc": 1.0
+        },
+        "datejust": {
+          "n": 54,
+          "acc": 0.52
+        },
+        "daytona": {
+          "n": 40,
+          "acc": 0.9
+        },
+        "explorer": {
+          "n": 28,
+          "acc": 0.86
+        },
+        "gmt_master": {
+          "n": 31,
+          "acc": 0.94
+        },
+        "milgauss": {
+          "n": 13,
+          "acc": 0.69
+        },
+        "oyster_perpetual": {
+          "n": 15,
+          "acc": 0.27
+        },
+        "oysterquartz": {
+          "n": 1,
+          "acc": 0.0
+        },
+        "president": {
+          "n": 12,
+          "acc": 0.33
+        },
+        "sea_dweller": {
+          "n": 31,
+          "acc": 0.65
+        },
+        "submariner": {
+          "n": 45,
+          "acc": 0.62
+        },
+        "turn_o_graph": {
+          "n": 5,
+          "acc": 0.6
+        },
+        "yacht_master": {
+          "n": 6,
+          "acc": 1.0
+        },
+        "land_dweller": {
+          "n": 160,
+          "acc": 0.98
+        }
+      }
+    },
+    "gdino/all/crop": {
+      "acc": 0.7819,
+      "ci95": [
+        0.742,
+        0.817
+      ],
+      "per_family": {
+        "airking": {
+          "n": 7,
+          "acc": 0.57
+        },
+        "cellini": {
+          "n": 6,
+          "acc": 1.0
+        },
+        "datejust": {
+          "n": 54,
+          "acc": 0.57
+        },
+        "daytona": {
+          "n": 40,
+          "acc": 0.9
+        },
+        "explorer": {
+          "n": 28,
+          "acc": 0.71
+        },
+        "gmt_master": {
+          "n": 31,
+          "acc": 0.9
+        },
+        "milgauss": {
+          "n": 13,
+          "acc": 0.77
+        },
+        "oyster_perpetual": {
+          "n": 15,
+          "acc": 0.27
+        },
+        "oysterquartz": {
+          "n": 1,
+          "acc": 0.0
+        },
+        "president": {
+          "n": 12,
+          "acc": 0.42
+        },
+        "sea_dweller": {
+          "n": 31,
+          "acc": 0.71
+        },
+        "submariner": {
+          "n": 45,
+          "acc": 0.62
+        },
+        "turn_o_graph": {
+          "n": 5,
+          "acc": 0.0
+        },
+        "yacht_master": {
+          "n": 6,
+          "acc": 0.5
+        },
+        "land_dweller": {
+          "n": 160,
+          "acc": 0.99
+        }
+      }
+    },
+    "gdino/all/avg(full,crop,dial)": {
+      "acc": 0.8106,
+      "ci95": [
+        0.772,
+        0.844
+      ],
+      "per_family": {
+        "airking": {
+          "n": 7,
+          "acc": 1.0
+        },
+        "cellini": {
+          "n": 6,
+          "acc": 1.0
+        },
+        "datejust": {
+          "n": 54,
+          "acc": 0.54
+        },
+        "daytona": {
+          "n": 40,
+          "acc": 0.9
+        },
+        "explorer": {
+          "n": 28,
+          "acc": 0.82
+        },
+        "gmt_master": {
+          "n": 31,
+          "acc": 0.94
+        },
+        "milgauss": {
+          "n": 13,
+          "acc": 0.77
+        },
+        "oyster_perpetual": {
+          "n": 15,
+          "acc": 0.4
+        },
+        "oysterquartz": {
+          "n": 1,
+          "acc": 0.0
+        },
+        "president": {
+          "n": 12,
+          "acc": 0.42
+        },
+        "sea_dweller": {
+          "n": 31,
+          "acc": 0.77
+        },
+        "submariner": {
+          "n": 45,
+          "acc": 0.64
+        },
+        "turn_o_graph": {
+          "n": 5,
+          "acc": 0.2
+        },
+        "yacht_master": {
+          "n": 6,
+          "acc": 0.83
+        },
+        "land_dweller": {
+          "n": 160,
+          "acc": 0.99
+        }
+      }
+    },
+    "gdino/without Land-Dweller/dial": {
+      "acc": 0.6905,
+      "ci95": [
+        0.635,
+        0.741
+      ],
+      "per_family": {
+        "airking": {
+          "n": 7,
+          "acc": 0.86
+        },
+        "cellini": {
+          "n": 6,
+          "acc": 1.0
+        },
+        "datejust": {
+          "n": 54,
+          "acc": 0.52
+        },
+        "daytona": {
+          "n": 40,
+          "acc": 0.9
+        },
+        "explorer": {
+          "n": 28,
+          "acc": 0.86
+        },
+        "gmt_master": {
+          "n": 31,
+          "acc": 0.94
+        },
+        "milgauss": {
+          "n": 13,
+          "acc": 0.69
+        },
+        "oyster_perpetual": {
+          "n": 15,
+          "acc": 0.27
+        },
+        "oysterquartz": {
+          "n": 1,
+          "acc": 0.0
+        },
+        "president": {
+          "n": 12,
+          "acc": 0.33
+        },
+        "sea_dweller": {
+          "n": 31,
+          "acc": 0.65
+        },
+        "submariner": {
+          "n": 45,
+          "acc": 0.62
+        },
+        "turn_o_graph": {
+          "n": 5,
+          "acc": 0.6
+        },
+        "yacht_master": {
+          "n": 6,
+          "acc": 1.0
+        }
+      }
+    },
+    "gdino/without Land-Dweller/crop": {
+      "acc": 0.6701,
+      "ci95": [
+        0.614,
+        0.721
+      ],
+      "per_family": {
+        "airking": {
+          "n": 7,
+          "acc": 0.57
+        },
+        "cellini": {
+          "n": 6,
+          "acc": 1.0
+        },
+        "datejust": {
+          "n": 54,
+          "acc": 0.57
+        },
+        "daytona": {
+          "n": 40,
+          "acc": 0.9
+        },
+        "explorer": {
+          "n": 28,
+          "acc": 0.71
+        },
+        "gmt_master": {
+          "n": 31,
+          "acc": 0.9
+        },
+        "milgauss": {
+          "n": 13,
+          "acc": 0.77
+        },
+        "oyster_perpetual": {
+          "n": 15,
+          "acc": 0.27
+        },
+        "oysterquartz": {
+          "n": 1,
+          "acc": 0.0
+        },
+        "president": {
+          "n": 12,
+          "acc": 0.42
+        },
+        "sea_dweller": {
+          "n": 31,
+          "acc": 0.71
+        },
+        "submariner": {
+          "n": 45,
+          "acc": 0.62
+        },
+        "turn_o_graph": {
+          "n": 5,
+          "acc": 0.0
+        },
+        "yacht_master": {
+          "n": 6,
+          "acc": 0.5
+        }
+      }
+    },
+    "gdino/without Land-Dweller/avg(full,crop,dial)": {
+      "acc": 0.7143,
+      "ci95": [
+        0.66,
+        0.763
+      ],
+      "per_family": {
+        "airking": {
+          "n": 7,
+          "acc": 1.0
+        },
+        "cellini": {
+          "n": 6,
+          "acc": 1.0
+        },
+        "datejust": {
+          "n": 54,
+          "acc": 0.54
+        },
+        "daytona": {
+          "n": 40,
+          "acc": 0.9
+        },
+        "explorer": {
+          "n": 28,
+          "acc": 0.82
+        },
+        "gmt_master": {
+          "n": 31,
+          "acc": 0.94
+        },
+        "milgauss": {
+          "n": 13,
+          "acc": 0.77
+        },
+        "oyster_perpetual": {
+          "n": 15,
+          "acc": 0.4
+        },
+        "oysterquartz": {
+          "n": 1,
+          "acc": 0.0
+        },
+        "president": {
+          "n": 12,
+          "acc": 0.42
+        },
+        "sea_dweller": {
+          "n": 31,
+          "acc": 0.77
+        },
+        "submariner": {
+          "n": 45,
+          "acc": 0.64
+        },
+        "turn_o_graph": {
+          "n": 5,
+          "acc": 0.2
+        },
+        "yacht_master": {
+          "n": 6,
+          "acc": 0.83
+        }
+      }
+    },
+    "yolo/all/dial": {
+      "acc": 0.7709,
+      "ci95": [
+        0.73,
+        0.807
+      ],
+      "per_family": {
+        "airking": {
+          "n": 7,
+          "acc": 0.57
+        },
+        "cellini": {
+          "n": 6,
+          "acc": 1.0
+        },
+        "datejust": {
+          "n": 54,
+          "acc": 0.44
+        },
+        "daytona": {
+          "n": 40,
+          "acc": 0.9
+        },
+        "explorer": {
+          "n": 28,
+          "acc": 0.75
+        },
+        "gmt_master": {
+          "n": 31,
+          "acc": 0.87
+        },
+        "milgauss": {
+          "n": 13,
+          "acc": 0.69
+        },
+        "oyster_perpetual": {
+          "n": 15,
+          "acc": 0.33
+        },
+        "oysterquartz": {
+          "n": 1,
+          "acc": 0.0
+        },
+        "president": {
+          "n": 12,
+          "acc": 0.33
+        },
+        "sea_dweller": {
+          "n": 31,
+          "acc": 0.61
+        },
+        "submariner": {
+          "n": 45,
+          "acc": 0.64
+        },
+        "turn_o_graph": {
+          "n": 5,
+          "acc": 0.6
+        },
+        "yacht_master": {
+          "n": 6,
+          "acc": 1.0
+        },
+        "land_dweller": {
+          "n": 160,
+          "acc": 0.98
+        }
+      }
+    },
+    "yolo/all/crop": {
+      "acc": 0.7819,
+      "ci95": [
+        0.742,
+        0.817
+      ],
+      "per_family": {
+        "airking": {
+          "n": 7,
+          "acc": 0.86
+        },
+        "cellini": {
+          "n": 6,
+          "acc": 1.0
+        },
+        "datejust": {
+          "n": 54,
+          "acc": 0.52
+        },
+        "daytona": {
+          "n": 40,
+          "acc": 0.93
+        },
+        "explorer": {
+          "n": 28,
+          "acc": 0.75
+        },
+        "gmt_master": {
+          "n": 31,
+          "acc": 0.9
+        },
+        "milgauss": {
+          "n": 13,
+          "acc": 0.77
+        },
+        "oyster_perpetual": {
+          "n": 15,
+          "acc": 0.4
+        },
+        "oysterquartz": {
+          "n": 1,
+          "acc": 0.0
+        },
+        "president": {
+          "n": 12,
+          "acc": 0.33
+        },
+        "sea_dweller": {
+          "n": 31,
+          "acc": 0.68
+        },
+        "submariner": {
+          "n": 45,
+          "acc": 0.58
+        },
+        "turn_o_graph": {
+          "n": 5,
+          "acc": 0.0
+        },
+        "yacht_master": {
+          "n": 6,
+          "acc": 0.83
+        },
+        "land_dweller": {
+          "n": 160,
+          "acc": 0.98
+        }
+      }
+    },
+    "yolo/all/avg(full,crop,dial)": {
+      "acc": 0.8018,
+      "ci95": [
+        0.763,
+        0.836
+      ],
+      "per_family": {
+        "airking": {
+          "n": 7,
+          "acc": 0.57
+        },
+        "cellini": {
+          "n": 6,
+          "acc": 1.0
+        },
+        "datejust": {
+          "n": 54,
+          "acc": 0.54
+        },
+        "daytona": {
+          "n": 40,
+          "acc": 0.93
+        },
+        "explorer": {
+          "n": 28,
+          "acc": 0.75
+        },
+        "gmt_master": {
+          "n": 31,
+          "acc": 0.94
+        },
+        "milgauss": {
+          "n": 13,
+          "acc": 0.77
+        },
+        "oyster_perpetual": {
+          "n": 15,
+          "acc": 0.4
+        },
+        "oysterquartz": {
+          "n": 1,
+          "acc": 0.0
+        },
+        "president": {
+          "n": 12,
+          "acc": 0.33
+        },
+        "sea_dweller": {
+          "n": 31,
+          "acc": 0.74
+        },
+        "submariner": {
+          "n": 45,
+          "acc": 0.69
+        },
+        "turn_o_graph": {
+          "n": 5,
+          "acc": 0.2
+        },
+        "yacht_master": {
+          "n": 6,
+          "acc": 0.83
+        },
+        "land_dweller": {
+          "n": 160,
+          "acc": 0.99
+        }
+      }
+    },
+    "yolo/without Land-Dweller/dial": {
+      "acc": 0.6565,
+      "ci95": [
+        0.6,
+        0.708
+      ],
+      "per_family": {
+        "airking": {
+          "n": 7,
+          "acc": 0.57
+        },
+        "cellini": {
+          "n": 6,
+          "acc": 1.0
+        },
+        "datejust": {
+          "n": 54,
+          "acc": 0.44
+        },
+        "daytona": {
+          "n": 40,
+          "acc": 0.9
+        },
+        "explorer": {
+          "n": 28,
+          "acc": 0.75
+        },
+        "gmt_master": {
+          "n": 31,
+          "acc": 0.87
+        },
+        "milgauss": {
+          "n": 13,
+          "acc": 0.69
+        },
+        "oyster_perpetual": {
+          "n": 15,
+          "acc": 0.33
+        },
+        "oysterquartz": {
+          "n": 1,
+          "acc": 0.0
+        },
+        "president": {
+          "n": 12,
+          "acc": 0.33
+        },
+        "sea_dweller": {
+          "n": 31,
+          "acc": 0.61
+        },
+        "submariner": {
+          "n": 45,
+          "acc": 0.64
+        },
+        "turn_o_graph": {
+          "n": 5,
+          "acc": 0.6
+        },
+        "yacht_master": {
+          "n": 6,
+          "acc": 1.0
+        }
+      }
+    },
+    "yolo/without Land-Dweller/crop": {
+      "acc": 0.6735,
+      "ci95": [
+        0.618,
+        0.725
+      ],
+      "per_family": {
+        "airking": {
+          "n": 7,
+          "acc": 0.86
+        },
+        "cellini": {
+          "n": 6,
+          "acc": 1.0
+        },
+        "datejust": {
+          "n": 54,
+          "acc": 0.52
+        },
+        "daytona": {
+          "n": 40,
+          "acc": 0.93
+        },
+        "explorer": {
+          "n": 28,
+          "acc": 0.75
+        },
+        "gmt_master": {
+          "n": 31,
+          "acc": 0.9
+        },
+        "milgauss": {
+          "n": 13,
+          "acc": 0.77
+        },
+        "oyster_perpetual": {
+          "n": 15,
+          "acc": 0.4
+        },
+        "oysterquartz": {
+          "n": 1,
+          "acc": 0.0
+        },
+        "president": {
+          "n": 12,
+          "acc": 0.33
+        },
+        "sea_dweller": {
+          "n": 31,
+          "acc": 0.68
+        },
+        "submariner": {
+          "n": 45,
+          "acc": 0.58
+        },
+        "turn_o_graph": {
+          "n": 5,
+          "acc": 0.0
+        },
+        "yacht_master": {
+          "n": 6,
+          "acc": 0.83
+        }
+      }
+    },
+    "yolo/without Land-Dweller/avg(full,crop,dial)": {
+      "acc": 0.7007,
+      "ci95": [
+        0.646,
+        0.75
+      ],
+      "per_family": {
+        "airking": {
+          "n": 7,
+          "acc": 0.57
+        },
+        "cellini": {
+          "n": 6,
+          "acc": 1.0
+        },
+        "datejust": {
+          "n": 54,
+          "acc": 0.54
+        },
+        "daytona": {
+          "n": 40,
+          "acc": 0.93
+        },
+        "explorer": {
+          "n": 28,
+          "acc": 0.75
+        },
+        "gmt_master": {
+          "n": 31,
+          "acc": 0.94
+        },
+        "milgauss": {
+          "n": 13,
+          "acc": 0.77
+        },
+        "oyster_perpetual": {
+          "n": 15,
+          "acc": 0.4
+        },
+        "oysterquartz": {
+          "n": 1,
+          "acc": 0.0
+        },
+        "president": {
+          "n": 12,
+          "acc": 0.33
+        },
+        "sea_dweller": {
+          "n": 31,
+          "acc": 0.74
+        },
+        "submariner": {
+          "n": 45,
+          "acc": 0.69
+        },
+        "turn_o_graph": {
+          "n": 5,
+          "acc": 0.2
+        },
+        "yacht_master": {
+          "n": 6,
+          "acc": 0.83
+        }
+      }
+    }
+  },
+  "paired": {
+    "all/dial": {
+      "photos": 454,
+      "gdino_right_yolo_wrong": 19,
+      "yolo_right_gdino_wrong": 9,
+      "mcnemar_exact_p": 0.0872,
+      "yolo_minus_gdino_points": -2.2
+    },
+    "all/crop": {
+      "photos": 454,
+      "gdino_right_yolo_wrong": 12,
+      "yolo_right_gdino_wrong": 12,
+      "mcnemar_exact_p": 1.0,
+      "yolo_minus_gdino_points": 0.0
+    },
+    "all/avg(full,crop,dial)": {
+      "photos": 454,
+      "gdino_right_yolo_wrong": 11,
+      "yolo_right_gdino_wrong": 7,
+      "mcnemar_exact_p": 0.4807,
+      "yolo_minus_gdino_points": -0.88
+    },
+    "without Land-Dweller/dial": {
+      "photos": 294,
+      "gdino_right_yolo_wrong": 18,
+      "yolo_right_gdino_wrong": 8,
+      "mcnemar_exact_p": 0.0755,
+      "yolo_minus_gdino_points": -3.4
+    },
+    "without Land-Dweller/crop": {
+      "photos": 294,
+      "gdino_right_yolo_wrong": 11,
+      "yolo_right_gdino_wrong": 12,
+      "mcnemar_exact_p": 1.0,
+      "yolo_minus_gdino_points": 0.34
+    },
+    "without Land-Dweller/avg(full,crop,dial)": {
+      "photos": 294,
+      "gdino_right_yolo_wrong": 11,
+      "yolo_right_gdino_wrong": 7,
+      "mcnemar_exact_p": 0.4807,
+      "yolo_minus_gdino_points": -1.36
+    }
+  },
+  "box_agreement": {
+    "both_detected": 454,
+    "only_gdino": 0,
+    "only_yolo": 0,
+    "neither": 0,
+    "median_iou": 0.982,
+    "mean_iou": 0.935,
+    "share_iou_gt_0.5": 0.98,
+    "share_iou_gt_0.8": 0.916
+  },
+  "non_watch": {
+    "photos": 38,
+    "gdino": 14,
+    "yolo": 1
+  },
+  "detector_train": {
+    "map50": 0.5958,
+    "map50_95": 0.5065,
+    "epochs": 60,
+    "train_images": 3848,
+    "val_images": 383,
+    "label_boxes": 10685,
+    "background_images": 3
+  },
+  "detector_gpu": {
+    "gdino_load_s": 2.32,
+    "yolo_load_s": 2.16,
+    "gdino_gpu_ms_median": 345.7,
+    "yolo_gpu_ms_median": 18.3,
+    "gpu_minutes_total_approx": 75
+  },
+  "cpu_latency": {
+    "yolo_onnx_load_s": 0.084,
+    "yolo_onnx_cpu_ms_median": 26.7,
+    "yolo_onnx_size_mb": 10.7,
+    "gdino_load_s": 4.02,
+    "gdino_cpu_ms_median": 7271.0,
+    "gdino_params_m": 232.0,
+    "cpu_threads": 8
+  }
+}

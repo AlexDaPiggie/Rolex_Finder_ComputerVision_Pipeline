@@ -22,10 +22,10 @@ from src.engines.common.summary import CLOSEST_NOTE, variant_status
 TOP_VARIANTS = 3
 LISTED_VARIANTS = 10
 # Part of a variant's similarity comes from its closest gallery photos, which helps variants known from few photos
-# (benchmarks/exp/gallery_rank.py: better or equal on every test set; a larger weight hurt).
+# (experiments/scripts/gallery_rank.py: better or equal on every test set; a larger weight hurt).
 GALLERY_WEIGHT, GALLERY_NEAREST = 0.25, 3
 # Gallery photos named "x_..." belong to a bright-dial variant: they join its reference and gallery only when the
-# visitor's photo passes the dial-colour check (benchmarks/exp/stella.py).
+# visitor's photo passes the dial-colour check (experiments/scripts/stella.py).
 CHECKED_PREFIX = "x_"
 # Very rare variants that look like a common one except for small dial print, which the image model cannot read.
 # They stay in the list but are never put first.

@@ -2,7 +2,7 @@
 Build a single-file HTML page for reviewing likely label errors, and apply the decisions afterwards.
 
 Usage:
-    python -m src.training.label_review_page build                      # benchmarks/label_review.csv -> benchmarks/label_review.html
+    python -m src.training.label_review_page build                      # experiments/results/label_review.csv -> experiments/results/label_review.html
     # open the HTML in a browser, decide on each image, click "Export decisions" (downloads label_decisions.json)
     python -m src.training.label_review_page apply --decisions ~/Downloads/label_decisions.json --data-root data/grouped
     python -m src.training.label_review_page apply --decisions label_decisions.json --data-root data/grouped --dry-run
@@ -207,8 +207,8 @@ def main():
     sub = parser.add_subparsers(dest="command", required=True)
 
     b = sub.add_parser("build")
-    b.add_argument("--csv", type=Path, default=Path("benchmarks/label_review.csv"))
-    b.add_argument("--out", type=Path, default=Path("benchmarks/label_review.html"))
+    b.add_argument("--csv", type=Path, default=Path("experiments/results/label_review.csv"))
+    b.add_argument("--out", type=Path, default=Path("experiments/results/label_review.html"))
     b.add_argument("--class-mapping", type=Path, default=Path("data/processed/class_mapping.json"))
 
     a = sub.add_parser("apply")

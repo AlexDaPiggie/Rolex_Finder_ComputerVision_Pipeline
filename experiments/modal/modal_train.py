@@ -17,7 +17,7 @@ Results are written next to the project files:
     models/experimental/candidate.pt                        new checkpoint (does NOT replace the live model)
     docs/benchmark_candidate.md                candidate on the grouped, cropped test split
     docs/benchmark_baseline_grouped.md         current live model on the same test split (fair comparison)
-    benchmarks/*.json                          same numbers as JSON, plus crop_report.json
+    experiments/results/*.json                          same numbers as JSON, plus crop_report.json
 
 Rough cost on an L4: cropping about 25k images is the biggest part (roughly 1-2 GPU hours in total, spread
 over parallel containers), training about 15-30 minutes. Expect a few dollars; check your Modal usage page.
@@ -151,9 +151,9 @@ def main(epochs: int = 10, skip_crop: bool = False):
 
     destinations = {
         "candidate.pt": APP_ROOT / "models/experimental/candidate.pt",
-        "candidate_metrics.json": APP_ROOT / "benchmarks/candidate_metrics.json",
-        "baseline_grouped_metrics.json": APP_ROOT / "benchmarks/baseline_grouped_metrics.json",
-        "crop_report.json": APP_ROOT / "benchmarks/crop_report.json",
+        "candidate_metrics.json": APP_ROOT / "experiments/results/candidate_metrics.json",
+        "baseline_grouped_metrics.json": APP_ROOT / "experiments/results/baseline_grouped_metrics.json",
+        "crop_report.json": APP_ROOT / "experiments/results/crop_report.json",
         "benchmark_candidate.md": APP_ROOT / "docs/benchmark_candidate.md",
         "benchmark_baseline_grouped.md": APP_ROOT / "docs/benchmark_baseline_grouped.md",
     }

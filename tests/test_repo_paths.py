@@ -4,7 +4,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-PATH_RE = re.compile(r"(?:src|models|benchmarks|docs|deploy|tests|front_end)/[\w./-]+\.(?:py|json|npz|pt|md|jsx?)")
+PATH_RE = re.compile(r"(?:src|models|experiments|docs|deploy|tests|front_end)/[\w./-]+\.(?:py|json|npz|pt|md|jsx?)")
 
 
 def test_documented_paths_exist():

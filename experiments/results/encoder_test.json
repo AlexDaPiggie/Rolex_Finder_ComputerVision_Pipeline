@@ -1,0 +1,2281 @@
+{
+  "models": {
+    "clip-b16": {
+      "weight_decay": 0.01,
+      "selection": {
+        "0.01": {
+          "val_clean": 0.96964586846543,
+          "val_aug": 0.9260419176102144
+        },
+        "0.1": {
+          "val_clean": 0.9684413394362804,
+          "val_aug": 0.9245964827752349
+        }
+      },
+      "retailer": {
+        "test_clean": 0.9651046859421735,
+        "test_aug": 0.9297108673978066
+      },
+      "no_real_photos_in_training": {
+        "photos": 294,
+        "full": 0.48299319727891155,
+        "dial": 0.6394557823129252
+      },
+      "cv": {
+        "all/full": {
+          "photos": 454,
+          "top1": 0.7165932452276065,
+          "top3": 0.8854625550660793,
+          "top1_per_shuffle": [
+            0.7203,
+            0.7203,
+            0.7093
+          ]
+        },
+        "without_ld/full": {
+          "photos": 294,
+          "top1": 0.5782312925170068,
+          "top3": 0.8231292517006803,
+          "top1_per_shuffle": [
+            0.5782,
+            0.585,
+            0.5714
+          ]
+        },
+        "all/crop": {
+          "photos": 454,
+          "top1": 0.7613803230543319,
+          "top3": 0.9155653450807636,
+          "top1_per_shuffle": [
+            0.7555,
+            0.7643,
+            0.7643
+          ]
+        },
+        "without_ld/crop": {
+          "photos": 294,
+          "top1": 0.6394557823129252,
+          "top3": 0.8696145124716553,
+          "top1_per_shuffle": [
+            0.6293,
+            0.6429,
+            0.6463
+          ]
+        },
+        "all/dial": {
+          "photos": 454,
+          "top1": 0.78928046989721,
+          "top3": 0.9243759177679882,
+          "top1_per_shuffle": [
+            0.7952,
+            0.7863,
+            0.7863
+          ]
+        },
+        "without_ld/dial": {
+          "photos": 294,
+          "top1": 0.6859410430839002,
+          "top3": 0.8866213151927438,
+          "top1_per_shuffle": [
+            0.6939,
+            0.6803,
+            0.6837
+          ]
+        },
+        "all/mean3": {
+          "photos": 454,
+          "top1": 0.78928046989721,
+          "top3": 0.9317180616740088,
+          "top1_per_shuffle": [
+            0.7819,
+            0.7952,
+            0.7907
+          ]
+        },
+        "without_ld/mean3": {
+          "photos": 294,
+          "top1": 0.6825396825396826,
+          "top3": 0.8979591836734694,
+          "top1_per_shuffle": [
+            0.6701,
+            0.6905,
+            0.6871
+          ]
+        }
+      },
+      "paired_vs_clip": {},
+      "per_family_dial_294": {
+        "airking": {
+          "n": 7,
+          "top1": 0.8571428571428571
+        },
+        "cellini": {
+          "n": 6,
+          "top1": 1.0
+        },
+        "datejust": {
+          "n": 54,
+          "top1": 0.5185185185185185
+        },
+        "daytona": {
+          "n": 40,
+          "top1": 0.8833333333333333
+        },
+        "explorer": {
+          "n": 28,
+          "top1": 0.8571428571428571
+        },
+        "gmt_master": {
+          "n": 31,
+          "top1": 0.9139784946236559
+        },
+        "milgauss": {
+          "n": 13,
+          "top1": 0.6923076923076923
+        },
+        "oyster_perpetual": {
+          "n": 15,
+          "top1": 0.35555555555555557
+        },
+        "oysterquartz": {
+          "n": 1,
+          "top1": 0.0
+        },
+        "president": {
+          "n": 12,
+          "top1": 0.3333333333333333
+        },
+        "sea_dweller": {
+          "n": 31,
+          "top1": 0.6236559139784946
+        },
+        "submariner": {
+          "n": 45,
+          "top1": 0.6074074074074074
+        },
+        "turn_o_graph": {
+          "n": 5,
+          "top1": 0.6
+        },
+        "yacht_master": {
+          "n": 6,
+          "top1": 1.0
+        }
+      },
+      "variant": {
+        "missing_from_gallery": {
+          "daytona_paul_newman_vintage": 5,
+          "gmt_batman_batgirl": 1,
+          "submariner_two_tone": 1
+        },
+        "photos": 31,
+        "variant_in_gallery": 24,
+        "gallery_images": 12376,
+        "variants": 53,
+        "results": {
+          "prototype/dial": {
+            "top1": 8,
+            "top3": 16,
+            "ranks": [
+              1,
+              1,
+              2,
+              3,
+              10,
+              2,
+              6,
+              null,
+              null,
+              null,
+              2,
+              1,
+              1,
+              6,
+              2,
+              4,
+              6,
+              4,
+              null,
+              5,
+              5,
+              1,
+              2,
+              null,
+              null,
+              2,
+              2,
+              null,
+              1,
+              1,
+              1
+            ]
+          },
+          "knn10/dial": {
+            "top1": 13,
+            "top3": 19,
+            "ranks": [
+              1,
+              1,
+              1,
+              1,
+              4,
+              2,
+              2,
+              null,
+              null,
+              null,
+              1,
+              2,
+              1,
+              2,
+              1,
+              1,
+              5,
+              4,
+              null,
+              7,
+              4,
+              1,
+              1,
+              null,
+              null,
+              2,
+              1,
+              null,
+              1,
+              2,
+              1
+            ]
+          },
+          "prototype/mean3": {
+            "top1": 10,
+            "top3": 17,
+            "ranks": [
+              1,
+              1,
+              3,
+              4,
+              9,
+              1,
+              6,
+              null,
+              null,
+              null,
+              2,
+              1,
+              1,
+              7,
+              2,
+              3,
+              1,
+              4,
+              null,
+              9,
+              5,
+              1,
+              2,
+              null,
+              null,
+              1,
+              2,
+              null,
+              1,
+              1,
+              2
+            ]
+          },
+          "knn10/mean3": {
+            "top1": 13,
+            "top3": 19,
+            "ranks": [
+              1,
+              2,
+              1,
+              1,
+              3,
+              4,
+              6,
+              null,
+              null,
+              null,
+              1,
+              2,
+              1,
+              2,
+              1,
+              1,
+              2,
+              4,
+              null,
+              9,
+              5,
+              1,
+              1,
+              null,
+              null,
+              1,
+              1,
+              null,
+              1,
+              2,
+              1
+            ]
+          }
+        }
+      },
+      "cpu": {
+        "tag": "clip-b16",
+        "input": 224,
+        "threads": 4,
+        "params_m": 86.2,
+        "weights_mb": 344.8,
+        "load_first_s": 0.1,
+        "load_repeat_s": 0.11,
+        "torch_ms_1": 177.6,
+        "torch_ms_3": 454.7,
+        "onnx_mb": 345.0,
+        "onnx_load_first_s": 0.43,
+        "onnx_load_repeat_s": 0.44,
+        "onnx_ms_1": 130.8,
+        "onnx_ms_3": 379.5,
+        "onnx_cosine_vs_torch": 1.0,
+        "seconds": 25.6
+      }
+    },
+    "siglip2-b16-256": {
+      "weight_decay": 0.01,
+      "selection": {
+        "0.01": {
+          "val_clean": 0.9930137316309323,
+          "val_aug": 0.9804866297277764
+        },
+        "0.1": {
+          "val_clean": 0.9927728258251024,
+          "val_aug": 0.9802457239219465
+        }
+      },
+      "retailer": {
+        "test_clean": 0.9945164506480558,
+        "test_aug": 0.9810568295114656
+      },
+      "no_real_photos_in_training": {
+        "photos": 294,
+        "full": 0.8707482993197279,
+        "dial": 0.9047619047619048
+      },
+      "cv": {
+        "all/full": {
+          "photos": 454,
+          "top1": 0.9243759177679882,
+          "top3": 0.9743024963289281,
+          "top1_per_shuffle": [
+            0.9251,
+            0.9251,
+            0.9229
+          ]
+        },
+        "without_ld/full": {
+          "photos": 294,
+          "top1": 0.8934240362811792,
+          "top3": 0.963718820861678,
+          "top1_per_shuffle": [
+            0.8946,
+            0.8946,
+            0.8912
+          ]
+        },
+        "all/crop": {
+          "photos": 454,
+          "top1": 0.9405286343612335,
+          "top3": 0.9860499265785609,
+          "top1_per_shuffle": [
+            0.9427,
+            0.9405,
+            0.9383
+          ]
+        },
+        "without_ld/crop": {
+          "photos": 294,
+          "top1": 0.9149659863945578,
+          "top3": 0.981859410430839,
+          "top1_per_shuffle": [
+            0.9184,
+            0.915,
+            0.9116
+          ]
+        },
+        "all/dial": {
+          "photos": 454,
+          "top1": 0.9353891336270191,
+          "top3": 0.9757709251101322,
+          "top1_per_shuffle": [
+            0.9339,
+            0.9383,
+            0.9339
+          ]
+        },
+        "without_ld/dial": {
+          "photos": 294,
+          "top1": 0.9070294784580499,
+          "top3": 0.9693877551020408,
+          "top1_per_shuffle": [
+            0.9048,
+            0.9116,
+            0.9048
+          ]
+        },
+        "all/mean3": {
+          "photos": 454,
+          "top1": 0.94640234948605,
+          "top3": 0.9823788546255506,
+          "top1_per_shuffle": [
+            0.9471,
+            0.9449,
+            0.9471
+          ]
+        },
+        "without_ld/mean3": {
+          "photos": 294,
+          "top1": 0.9240362811791383,
+          "top3": 0.9761904761904762,
+          "top1_per_shuffle": [
+            0.9252,
+            0.9218,
+            0.9252
+          ]
+        }
+      },
+      "paired_vs_clip": {
+        "all/dial": {
+          "only_clip_right": 8,
+          "only_model_right": 73,
+          "p": 2.98e-14
+        },
+        "without_ld/dial": {
+          "only_clip_right": 8,
+          "only_model_right": 72,
+          "p": 5.38e-14
+        },
+        "all/mean3": {
+          "only_clip_right": 8,
+          "only_model_right": 77,
+          "p": 2.77e-15
+        },
+        "without_ld/mean3": {
+          "only_clip_right": 8,
+          "only_model_right": 77,
+          "p": 2.77e-15
+        }
+      },
+      "per_family_dial_294": {
+        "airking": {
+          "n": 7,
+          "top1": 0.8571428571428571
+        },
+        "cellini": {
+          "n": 6,
+          "top1": 1.0
+        },
+        "datejust": {
+          "n": 54,
+          "top1": 0.7901234567901234
+        },
+        "daytona": {
+          "n": 40,
+          "top1": 0.975
+        },
+        "explorer": {
+          "n": 28,
+          "top1": 0.9523809523809523
+        },
+        "gmt_master": {
+          "n": 31,
+          "top1": 1.0
+        },
+        "milgauss": {
+          "n": 13,
+          "top1": 0.7692307692307693
+        },
+        "oyster_perpetual": {
+          "n": 15,
+          "top1": 0.9333333333333333
+        },
+        "oysterquartz": {
+          "n": 1,
+          "top1": 1.0
+        },
+        "president": {
+          "n": 12,
+          "top1": 0.75
+        },
+        "sea_dweller": {
+          "n": 31,
+          "top1": 0.967741935483871
+        },
+        "submariner": {
+          "n": 45,
+          "top1": 0.9111111111111111
+        },
+        "turn_o_graph": {
+          "n": 5,
+          "top1": 0.8666666666666667
+        },
+        "yacht_master": {
+          "n": 6,
+          "top1": 1.0
+        }
+      },
+      "variant": {
+        "missing_from_gallery": {
+          "daytona_paul_newman_vintage": 5,
+          "gmt_batman_batgirl": 1,
+          "submariner_two_tone": 1
+        },
+        "photos": 31,
+        "variant_in_gallery": 24,
+        "gallery_images": 12376,
+        "variants": 53,
+        "results": {
+          "prototype/dial": {
+            "top1": 20,
+            "top3": 24,
+            "ranks": [
+              1,
+              1,
+              1,
+              1,
+              2,
+              2,
+              1,
+              null,
+              null,
+              null,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              null,
+              2,
+              2,
+              1,
+              1,
+              null,
+              null,
+              1,
+              1,
+              null,
+              1,
+              1,
+              1
+            ]
+          },
+          "knn10/dial": {
+            "top1": 17,
+            "top3": 24,
+            "ranks": [
+              1,
+              1,
+              2,
+              1,
+              1,
+              2,
+              1,
+              null,
+              null,
+              null,
+              1,
+              3,
+              1,
+              2,
+              1,
+              1,
+              1,
+              1,
+              null,
+              2,
+              2,
+              1,
+              1,
+              null,
+              null,
+              1,
+              1,
+              null,
+              1,
+              2,
+              1
+            ]
+          },
+          "prototype/mean3": {
+            "top1": 20,
+            "top3": 24,
+            "ranks": [
+              1,
+              1,
+              1,
+              1,
+              2,
+              1,
+              1,
+              null,
+              null,
+              null,
+              1,
+              1,
+              1,
+              2,
+              1,
+              1,
+              1,
+              1,
+              null,
+              2,
+              2,
+              1,
+              1,
+              null,
+              null,
+              1,
+              1,
+              null,
+              1,
+              1,
+              1
+            ]
+          },
+          "knn10/mean3": {
+            "top1": 18,
+            "top3": 24,
+            "ranks": [
+              1,
+              1,
+              2,
+              1,
+              1,
+              2,
+              1,
+              null,
+              null,
+              null,
+              1,
+              2,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              null,
+              2,
+              2,
+              1,
+              1,
+              null,
+              null,
+              1,
+              1,
+              null,
+              1,
+              2,
+              1
+            ]
+          }
+        }
+      },
+      "cpu": {
+        "tag": "siglip2-b16-256",
+        "input": 256,
+        "threads": 4,
+        "params_m": 92.9,
+        "weights_mb": 371.7,
+        "load_first_s": 0.12,
+        "load_repeat_s": 0.1,
+        "torch_ms_1": 229.5,
+        "torch_ms_3": 619.7,
+        "onnx_mb": 372.0,
+        "onnx_load_first_s": 0.35,
+        "onnx_load_repeat_s": 0.5,
+        "onnx_ms_1": 184.3,
+        "onnx_ms_3": 426.3,
+        "onnx_cosine_vs_torch": 1.0,
+        "seconds": 22.5
+      },
+      "decision": {
+        "gain_points_294": {
+          "dial/top1": 22.11,
+          "dial/top3": 8.28,
+          "mean3/top1": 24.15,
+          "mean3/top3": 7.82
+        },
+        "accuracy_pass": true,
+        "cpu_3_views_s": 0.4263,
+        "cpu_pass": true,
+        "pass": true
+      }
+    },
+    "siglip2-b16-384": {
+      "weight_decay": 0.01,
+      "selection": {
+        "0.01": {
+          "val_clean": 0.9932546374367622,
+          "val_aug": 0.9824138761744158
+        },
+        "0.1": {
+          "val_clean": 0.9927728258251024,
+          "val_aug": 0.9821729703685859
+        }
+      },
+      "retailer": {
+        "test_clean": 0.9945164506480558,
+        "test_aug": 0.982801595214357
+      },
+      "no_real_photos_in_training": {
+        "photos": 294,
+        "full": 0.9047619047619048,
+        "dial": 0.9149659863945578
+      },
+      "cv": {
+        "all/full": {
+          "photos": 454,
+          "top1": 0.9383259911894273,
+          "top3": 0.9794419970631424,
+          "top1_per_shuffle": [
+            0.9405,
+            0.9361,
+            0.9383
+          ]
+        },
+        "without_ld/full": {
+          "photos": 294,
+          "top1": 0.9104308390022676,
+          "top3": 0.971655328798186,
+          "top1_per_shuffle": [
+            0.915,
+            0.9048,
+            0.9116
+          ]
+        },
+        "all/crop": {
+          "photos": 454,
+          "top1": 0.9493392070484582,
+          "top3": 0.9809104258443465,
+          "top1_per_shuffle": [
+            0.9493,
+            0.9493,
+            0.9493
+          ]
+        },
+        "without_ld/crop": {
+          "photos": 294,
+          "top1": 0.9285714285714286,
+          "top3": 0.9739229024943311,
+          "top1_per_shuffle": [
+            0.9286,
+            0.9286,
+            0.9286
+          ]
+        },
+        "all/dial": {
+          "photos": 454,
+          "top1": 0.9515418502202643,
+          "top3": 0.9772393538913363,
+          "top1_per_shuffle": [
+            0.9515,
+            0.9515,
+            0.9515
+          ]
+        },
+        "without_ld/dial": {
+          "photos": 294,
+          "top1": 0.9319727891156463,
+          "top3": 0.971655328798186,
+          "top1_per_shuffle": [
+            0.932,
+            0.932,
+            0.932
+          ]
+        },
+        "all/mean3": {
+          "photos": 454,
+          "top1": 0.9478707782672541,
+          "top3": 0.9809104258443465,
+          "top1_per_shuffle": [
+            0.9471,
+            0.9493,
+            0.9471
+          ]
+        },
+        "without_ld/mean3": {
+          "photos": 294,
+          "top1": 0.9263038548752834,
+          "top3": 0.9739229024943311,
+          "top1_per_shuffle": [
+            0.9252,
+            0.9286,
+            0.9252
+          ]
+        }
+      },
+      "paired_vs_clip": {
+        "all/dial": {
+          "only_clip_right": 3,
+          "only_model_right": 75,
+          "p": 5.24e-19
+        },
+        "without_ld/dial": {
+          "only_clip_right": 3,
+          "only_model_right": 74,
+          "p": 1.01e-18
+        },
+        "all/mean3": {
+          "only_clip_right": 6,
+          "only_model_right": 76,
+          "p": 1.57e-16
+        },
+        "without_ld/mean3": {
+          "only_clip_right": 6,
+          "only_model_right": 76,
+          "p": 1.57e-16
+        }
+      },
+      "per_family_dial_294": {
+        "airking": {
+          "n": 7,
+          "top1": 0.8571428571428571
+        },
+        "cellini": {
+          "n": 6,
+          "top1": 1.0
+        },
+        "datejust": {
+          "n": 54,
+          "top1": 0.8333333333333334
+        },
+        "daytona": {
+          "n": 40,
+          "top1": 0.975
+        },
+        "explorer": {
+          "n": 28,
+          "top1": 0.9642857142857143
+        },
+        "gmt_master": {
+          "n": 31,
+          "top1": 1.0
+        },
+        "milgauss": {
+          "n": 13,
+          "top1": 0.7692307692307693
+        },
+        "oyster_perpetual": {
+          "n": 15,
+          "top1": 1.0
+        },
+        "oysterquartz": {
+          "n": 1,
+          "top1": 1.0
+        },
+        "president": {
+          "n": 12,
+          "top1": 0.9166666666666666
+        },
+        "sea_dweller": {
+          "n": 31,
+          "top1": 0.956989247311828
+        },
+        "submariner": {
+          "n": 45,
+          "top1": 0.9407407407407408
+        },
+        "turn_o_graph": {
+          "n": 5,
+          "top1": 1.0
+        },
+        "yacht_master": {
+          "n": 6,
+          "top1": 1.0
+        }
+      },
+      "variant": {
+        "missing_from_gallery": {
+          "daytona_paul_newman_vintage": 5,
+          "gmt_batman_batgirl": 1,
+          "submariner_two_tone": 1
+        },
+        "photos": 31,
+        "variant_in_gallery": 24,
+        "gallery_images": 12376,
+        "variants": 53,
+        "results": {
+          "prototype/dial": {
+            "top1": 17,
+            "top3": 24,
+            "ranks": [
+              1,
+              1,
+              2,
+              1,
+              2,
+              1,
+              1,
+              null,
+              null,
+              null,
+              1,
+              1,
+              1,
+              2,
+              1,
+              2,
+              1,
+              1,
+              null,
+              2,
+              2,
+              1,
+              2,
+              null,
+              null,
+              1,
+              1,
+              null,
+              1,
+              1,
+              1
+            ]
+          },
+          "knn10/dial": {
+            "top1": 15,
+            "top3": 24,
+            "ranks": [
+              1,
+              1,
+              2,
+              1,
+              2,
+              2,
+              2,
+              null,
+              null,
+              null,
+              1,
+              2,
+              1,
+              2,
+              1,
+              1,
+              1,
+              1,
+              null,
+              3,
+              2,
+              1,
+              1,
+              null,
+              null,
+              1,
+              1,
+              null,
+              1,
+              2,
+              1
+            ]
+          },
+          "prototype/mean3": {
+            "top1": 20,
+            "top3": 24,
+            "ranks": [
+              1,
+              1,
+              1,
+              1,
+              2,
+              1,
+              1,
+              null,
+              null,
+              null,
+              1,
+              1,
+              1,
+              2,
+              1,
+              1,
+              1,
+              1,
+              null,
+              2,
+              2,
+              1,
+              1,
+              null,
+              null,
+              1,
+              1,
+              null,
+              1,
+              1,
+              1
+            ]
+          },
+          "knn10/mean3": {
+            "top1": 15,
+            "top3": 24,
+            "ranks": [
+              1,
+              1,
+              2,
+              1,
+              2,
+              2,
+              2,
+              null,
+              null,
+              null,
+              1,
+              2,
+              1,
+              2,
+              1,
+              1,
+              1,
+              1,
+              null,
+              2,
+              2,
+              1,
+              1,
+              null,
+              null,
+              1,
+              1,
+              null,
+              1,
+              2,
+              1
+            ]
+          }
+        }
+      },
+      "cpu": {
+        "tag": "siglip2-b16-384",
+        "input": 384,
+        "threads": 4,
+        "params_m": 93.2,
+        "weights_mb": 372.7,
+        "load_first_s": 0.13,
+        "load_repeat_s": 0.11,
+        "torch_ms_1": 512.3,
+        "torch_ms_3": 1455.1,
+        "onnx_mb": 372.9,
+        "onnx_load_first_s": 0.33,
+        "onnx_load_repeat_s": 0.44,
+        "onnx_ms_1": 430.1,
+        "onnx_ms_3": 1019.8,
+        "onnx_cosine_vs_torch": 1.0,
+        "seconds": 46.7
+      },
+      "decision": {
+        "gain_points_294": {
+          "dial/top1": 24.6,
+          "dial/top3": 8.5,
+          "mean3/top1": 24.38,
+          "mean3/top3": 7.6
+        },
+        "accuracy_pass": true,
+        "cpu_3_views_s": 1.0198,
+        "cpu_pass": true,
+        "pass": true
+      }
+    },
+    "dinov2-base": {
+      "weight_decay": 0.01,
+      "selection": {
+        "0.01": {
+          "val_clean": 0.981932064562756,
+          "val_aug": 0.9595278246205734
+        },
+        "0.1": {
+          "val_clean": 0.9807275355336064,
+          "val_aug": 0.9602505420380631
+        }
+      },
+      "retailer": {
+        "test_clean": 0.9875373878364905,
+        "test_aug": 0.9643569292123629
+      },
+      "no_real_photos_in_training": {
+        "photos": 294,
+        "full": 0.4523809523809524,
+        "dial": 0.5782312925170068
+      },
+      "cv": {
+        "all/full": {
+          "photos": 454,
+          "top1": 0.73568281938326,
+          "top3": 0.8795888399412628,
+          "top1_per_shuffle": [
+            0.7357,
+            0.7357,
+            0.7357
+          ]
+        },
+        "without_ld/full": {
+          "photos": 294,
+          "top1": 0.6145124716553289,
+          "top3": 0.8174603174603174,
+          "top1_per_shuffle": [
+            0.6156,
+            0.6156,
+            0.6122
+          ]
+        },
+        "all/crop": {
+          "photos": 454,
+          "top1": 0.7980910425844346,
+          "top3": 0.9170337738619677,
+          "top1_per_shuffle": [
+            0.7996,
+            0.8018,
+            0.793
+          ]
+        },
+        "without_ld/crop": {
+          "photos": 294,
+          "top1": 0.6972789115646258,
+          "top3": 0.8752834467120182,
+          "top1_per_shuffle": [
+            0.6973,
+            0.7041,
+            0.6905
+          ]
+        },
+        "all/dial": {
+          "photos": 454,
+          "top1": 0.8215859030837004,
+          "top3": 0.9368575624082232,
+          "top1_per_shuffle": [
+            0.8238,
+            0.8194,
+            0.8216
+          ]
+        },
+        "without_ld/dial": {
+          "photos": 294,
+          "top1": 0.7312925170068028,
+          "top3": 0.9024943310657596,
+          "top1_per_shuffle": [
+            0.7347,
+            0.7279,
+            0.7313
+          ]
+        },
+        "all/mean3": {
+          "photos": 454,
+          "top1": 0.8164464023494861,
+          "top3": 0.9361233480176211,
+          "top1_per_shuffle": [
+            0.8106,
+            0.8216,
+            0.8172
+          ]
+        },
+        "without_ld/mean3": {
+          "photos": 294,
+          "top1": 0.7233560090702947,
+          "top3": 0.9013605442176871,
+          "top1_per_shuffle": [
+            0.7143,
+            0.7313,
+            0.7245
+          ]
+        }
+      },
+      "paired_vs_clip": {
+        "all/dial": {
+          "only_clip_right": 34,
+          "only_model_right": 48,
+          "p": 0.151
+        },
+        "without_ld/dial": {
+          "only_clip_right": 34,
+          "only_model_right": 47,
+          "p": 0.182
+        },
+        "all/mean3": {
+          "only_clip_right": 32,
+          "only_model_right": 43,
+          "p": 0.248
+        },
+        "without_ld/mean3": {
+          "only_clip_right": 32,
+          "only_model_right": 43,
+          "p": 0.248
+        }
+      },
+      "per_family_dial_294": {
+        "airking": {
+          "n": 7,
+          "top1": 0.42857142857142855
+        },
+        "cellini": {
+          "n": 6,
+          "top1": 1.0
+        },
+        "datejust": {
+          "n": 54,
+          "top1": 0.7222222222222222
+        },
+        "daytona": {
+          "n": 40,
+          "top1": 0.925
+        },
+        "explorer": {
+          "n": 28,
+          "top1": 0.7380952380952381
+        },
+        "gmt_master": {
+          "n": 31,
+          "top1": 0.8279569892473119
+        },
+        "milgauss": {
+          "n": 13,
+          "top1": 0.6153846153846154
+        },
+        "oyster_perpetual": {
+          "n": 15,
+          "top1": 0.35555555555555557
+        },
+        "oysterquartz": {
+          "n": 1,
+          "top1": 0.0
+        },
+        "president": {
+          "n": 12,
+          "top1": 0.25
+        },
+        "sea_dweller": {
+          "n": 31,
+          "top1": 0.8709677419354839
+        },
+        "submariner": {
+          "n": 45,
+          "top1": 0.6962962962962963
+        },
+        "turn_o_graph": {
+          "n": 5,
+          "top1": 0.6
+        },
+        "yacht_master": {
+          "n": 6,
+          "top1": 1.0
+        }
+      },
+      "variant": {
+        "missing_from_gallery": {
+          "daytona_paul_newman_vintage": 5,
+          "gmt_batman_batgirl": 1,
+          "submariner_two_tone": 1
+        },
+        "photos": 31,
+        "variant_in_gallery": 24,
+        "gallery_images": 12376,
+        "variants": 53,
+        "results": {
+          "prototype/dial": {
+            "top1": 4,
+            "top3": 4,
+            "ranks": [
+              16,
+              9,
+              21,
+              27,
+              22,
+              29,
+              28,
+              null,
+              null,
+              null,
+              6,
+              9,
+              4,
+              20,
+              4,
+              30,
+              20,
+              1,
+              null,
+              20,
+              22,
+              1,
+              7,
+              null,
+              null,
+              21,
+              20,
+              null,
+              1,
+              1,
+              8
+            ]
+          },
+          "knn10/dial": {
+            "top1": 4,
+            "top3": 9,
+            "ranks": [
+              3,
+              6,
+              12,
+              3,
+              11,
+              14,
+              13,
+              null,
+              null,
+              null,
+              1,
+              26,
+              2,
+              9,
+              1,
+              7,
+              13,
+              4,
+              null,
+              35,
+              35,
+              1,
+              5,
+              null,
+              null,
+              13,
+              7,
+              null,
+              1,
+              3,
+              3
+            ]
+          },
+          "prototype/mean3": {
+            "top1": 4,
+            "top3": 4,
+            "ranks": [
+              32,
+              7,
+              21,
+              21,
+              23,
+              20,
+              37,
+              null,
+              null,
+              null,
+              12,
+              8,
+              4,
+              24,
+              9,
+              16,
+              10,
+              1,
+              null,
+              21,
+              22,
+              1,
+              8,
+              null,
+              null,
+              11,
+              20,
+              null,
+              1,
+              1,
+              14
+            ]
+          },
+          "knn10/mean3": {
+            "top1": 4,
+            "top3": 8,
+            "ranks": [
+              8,
+              7,
+              10,
+              7,
+              14,
+              7,
+              24,
+              null,
+              null,
+              null,
+              1,
+              26,
+              1,
+              10,
+              2,
+              7,
+              12,
+              4,
+              null,
+              33,
+              36,
+              1,
+              3,
+              null,
+              null,
+              13,
+              7,
+              null,
+              1,
+              3,
+              2
+            ]
+          }
+        }
+      },
+      "cpu": {
+        "tag": "dinov2-base",
+        "input": 224,
+        "threads": 4,
+        "params_m": 86.6,
+        "weights_mb": 346.3,
+        "load_first_s": 0.12,
+        "load_repeat_s": 0.1,
+        "torch_ms_1": 204.6,
+        "torch_ms_3": 563.4,
+        "seconds": 10.8
+      },
+      "decision": {
+        "gain_points_294": {
+          "dial/top1": 4.54,
+          "dial/top3": 1.59,
+          "mean3/top1": 4.08,
+          "mean3/top3": 0.34
+        },
+        "accuracy_pass": false,
+        "cpu_3_views_s": 0.5634,
+        "cpu_pass": true,
+        "pass": false
+      }
+    },
+    "marqo-ecom-b": {
+      "weight_decay": 0.1,
+      "selection": {
+        "0.01": {
+          "val_clean": 0.9934955432425921,
+          "val_aug": 0.9718140207178994
+        },
+        "0.1": {
+          "val_clean": 0.9934955432425921,
+          "val_aug": 0.9720549265237293
+        }
+      },
+      "retailer": {
+        "test_clean": 0.9935194416749751,
+        "test_aug": 0.9743270189431705
+      },
+      "no_real_photos_in_training": {
+        "photos": 294,
+        "full": 0.8163265306122449,
+        "dial": 0.8639455782312925
+      },
+      "cv": {
+        "all/full": {
+          "photos": 454,
+          "top1": 0.8994126284875184,
+          "top3": 0.9654919236417033,
+          "top1_per_shuffle": [
+            0.8987,
+            0.9009,
+            0.8987
+          ]
+        },
+        "without_ld/full": {
+          "photos": 294,
+          "top1": 0.8526077097505669,
+          "top3": 0.9478458049886621,
+          "top1_per_shuffle": [
+            0.8503,
+            0.8537,
+            0.8537
+          ]
+        },
+        "all/crop": {
+          "photos": 454,
+          "top1": 0.9111600587371512,
+          "top3": 0.9647577092511013,
+          "top1_per_shuffle": [
+            0.9119,
+            0.9119,
+            0.9097
+          ]
+        },
+        "without_ld/crop": {
+          "photos": 294,
+          "top1": 0.8696145124716553,
+          "top3": 0.9478458049886621,
+          "top1_per_shuffle": [
+            0.8707,
+            0.8707,
+            0.8673
+          ]
+        },
+        "all/dial": {
+          "photos": 454,
+          "top1": 0.9185022026431718,
+          "top3": 0.9676945668135095,
+          "top1_per_shuffle": [
+            0.9163,
+            0.9185,
+            0.9207
+          ]
+        },
+        "without_ld/dial": {
+          "photos": 294,
+          "top1": 0.8843537414965986,
+          "top3": 0.9569160997732427,
+          "top1_per_shuffle": [
+            0.881,
+            0.8844,
+            0.8878
+          ]
+        },
+        "all/mean3": {
+          "photos": 454,
+          "top1": 0.9229074889867841,
+          "top3": 0.9698972099853157,
+          "top1_per_shuffle": [
+            0.9207,
+            0.9251,
+            0.9229
+          ]
+        },
+        "without_ld/mean3": {
+          "photos": 294,
+          "top1": 0.8877551020408163,
+          "top3": 0.9569160997732427,
+          "top1_per_shuffle": [
+            0.8844,
+            0.8912,
+            0.8878
+          ]
+        }
+      },
+      "paired_vs_clip": {
+        "all/dial": {
+          "only_clip_right": 8,
+          "only_model_right": 65,
+          "p": 3.23e-12
+        },
+        "without_ld/dial": {
+          "only_clip_right": 7,
+          "only_model_right": 64,
+          "p": 1.26e-12
+        },
+        "all/mean3": {
+          "only_clip_right": 10,
+          "only_model_right": 68,
+          "p": 9.71e-12
+        },
+        "without_ld/mean3": {
+          "only_clip_right": 10,
+          "only_model_right": 68,
+          "p": 9.71e-12
+        }
+      },
+      "per_family_dial_294": {
+        "airking": {
+          "n": 7,
+          "top1": 0.8571428571428571
+        },
+        "cellini": {
+          "n": 6,
+          "top1": 1.0
+        },
+        "datejust": {
+          "n": 54,
+          "top1": 0.7654320987654321
+        },
+        "daytona": {
+          "n": 40,
+          "top1": 0.975
+        },
+        "explorer": {
+          "n": 28,
+          "top1": 0.8571428571428571
+        },
+        "gmt_master": {
+          "n": 31,
+          "top1": 1.0
+        },
+        "milgauss": {
+          "n": 13,
+          "top1": 0.7692307692307693
+        },
+        "oyster_perpetual": {
+          "n": 15,
+          "top1": 0.9111111111111111
+        },
+        "oysterquartz": {
+          "n": 1,
+          "top1": 0.0
+        },
+        "president": {
+          "n": 12,
+          "top1": 0.8333333333333334
+        },
+        "sea_dweller": {
+          "n": 31,
+          "top1": 0.978494623655914
+        },
+        "submariner": {
+          "n": 45,
+          "top1": 0.8814814814814815
+        },
+        "turn_o_graph": {
+          "n": 5,
+          "top1": 0.6
+        },
+        "yacht_master": {
+          "n": 6,
+          "top1": 1.0
+        }
+      },
+      "variant": {
+        "missing_from_gallery": {
+          "daytona_paul_newman_vintage": 5,
+          "gmt_batman_batgirl": 1,
+          "submariner_two_tone": 1
+        },
+        "photos": 31,
+        "variant_in_gallery": 24,
+        "gallery_images": 12376,
+        "variants": 53,
+        "results": {
+          "prototype/dial": {
+            "top1": 16,
+            "top3": 21,
+            "ranks": [
+              1,
+              1,
+              4,
+              1,
+              3,
+              4,
+              3,
+              null,
+              null,
+              null,
+              1,
+              1,
+              1,
+              5,
+              1,
+              1,
+              1,
+              1,
+              null,
+              2,
+              2,
+              1,
+              1,
+              null,
+              null,
+              1,
+              2,
+              null,
+              1,
+              1,
+              1
+            ]
+          },
+          "knn10/dial": {
+            "top1": 14,
+            "top3": 23,
+            "ranks": [
+              1,
+              1,
+              2,
+              1,
+              2,
+              2,
+              2,
+              null,
+              null,
+              null,
+              1,
+              2,
+              1,
+              1,
+              1,
+              1,
+              1,
+              2,
+              null,
+              2,
+              5,
+              1,
+              1,
+              null,
+              null,
+              1,
+              2,
+              null,
+              1,
+              2,
+              1
+            ]
+          },
+          "prototype/mean3": {
+            "top1": 16,
+            "top3": 21,
+            "ranks": [
+              1,
+              1,
+              4,
+              1,
+              3,
+              5,
+              2,
+              null,
+              null,
+              null,
+              1,
+              1,
+              1,
+              4,
+              1,
+              1,
+              1,
+              1,
+              null,
+              2,
+              2,
+              1,
+              1,
+              null,
+              null,
+              1,
+              2,
+              null,
+              1,
+              1,
+              1
+            ]
+          },
+          "knn10/mean3": {
+            "top1": 15,
+            "top3": 22,
+            "ranks": [
+              1,
+              1,
+              2,
+              1,
+              2,
+              2,
+              1,
+              null,
+              null,
+              null,
+              1,
+              3,
+              1,
+              1,
+              1,
+              1,
+              1,
+              2,
+              null,
+              4,
+              4,
+              1,
+              1,
+              null,
+              null,
+              1,
+              2,
+              null,
+              1,
+              2,
+              1
+            ]
+          }
+        }
+      },
+      "cpu": {
+        "tag": "marqo-ecom-b",
+        "input": 224,
+        "threads": 4,
+        "params_m": 92.9,
+        "weights_mb": 371.6,
+        "load_first_s": 0.1,
+        "load_repeat_s": 0.13,
+        "torch_ms_1": 167.6,
+        "torch_ms_3": 431.3,
+        "seconds": 11.6
+      },
+      "decision": {
+        "gain_points_294": {
+          "dial/top1": 19.84,
+          "dial/top3": 7.03,
+          "mean3/top1": 20.52,
+          "mean3/top3": 5.9
+        },
+        "accuracy_pass": true,
+        "cpu_3_views_s": 0.4313,
+        "cpu_pass": true,
+        "pass": true
+      }
+    },
+    "siglip2-so400m-384": {
+      "weight_decay": 0.01,
+      "selection": {
+        "0.01": {
+          "val_clean": 0.9951818838834016,
+          "val_aug": 0.9889183329318236
+        },
+        "0.1": {
+          "val_clean": 0.9951818838834016,
+          "val_aug": 0.9886774271259937
+        }
+      },
+      "retailer": {
+        "test_clean": 0.9950149551345963,
+        "test_aug": 0.9897806580259222
+      },
+      "no_real_photos_in_training": {
+        "photos": 294,
+        "full": 0.9183673469387755,
+        "dial": 0.9387755102040817
+      },
+      "cv": {
+        "all/full": {
+          "photos": 454,
+          "top1": 0.9515418502202643,
+          "top3": 0.9823788546255506,
+          "top1_per_shuffle": [
+            0.9515,
+            0.9515,
+            0.9515
+          ]
+        },
+        "without_ld/full": {
+          "photos": 294,
+          "top1": 0.9251700680272109,
+          "top3": 0.9727891156462585,
+          "top1_per_shuffle": [
+            0.9252,
+            0.9252,
+            0.9252
+          ]
+        },
+        "all/crop": {
+          "photos": 454,
+          "top1": 0.9676945668135095,
+          "top3": 0.9845814977973568,
+          "top1_per_shuffle": [
+            0.967,
+            0.9692,
+            0.967
+          ]
+        },
+        "without_ld/crop": {
+          "photos": 294,
+          "top1": 0.9501133786848073,
+          "top3": 0.9761904761904762,
+          "top1_per_shuffle": [
+            0.949,
+            0.9524,
+            0.949
+          ]
+        },
+        "all/dial": {
+          "photos": 454,
+          "top1": 0.960352422907489,
+          "top3": 0.986784140969163,
+          "top1_per_shuffle": [
+            0.9604,
+            0.9604,
+            0.9604
+          ]
+        },
+        "without_ld/dial": {
+          "photos": 294,
+          "top1": 0.9455782312925171,
+          "top3": 0.9795918367346939,
+          "top1_per_shuffle": [
+            0.9456,
+            0.9456,
+            0.9456
+          ]
+        },
+        "all/mean3": {
+          "photos": 454,
+          "top1": 0.9647577092511013,
+          "top3": 0.9845814977973568,
+          "top1_per_shuffle": [
+            0.9648,
+            0.9626,
+            0.967
+          ]
+        },
+        "without_ld/mean3": {
+          "photos": 294,
+          "top1": 0.9478458049886621,
+          "top3": 0.9761904761904762,
+          "top1_per_shuffle": [
+            0.949,
+            0.9456,
+            0.949
+          ]
+        }
+      },
+      "paired_vs_clip": {
+        "all/dial": {
+          "only_clip_right": 4,
+          "only_model_right": 80,
+          "p": 2.1e-19
+        },
+        "without_ld/dial": {
+          "only_clip_right": 3,
+          "only_model_right": 78,
+          "p": 7.33e-20
+        },
+        "all/mean3": {
+          "only_clip_right": 5,
+          "only_model_right": 82,
+          "p": 5.08e-19
+        },
+        "without_ld/mean3": {
+          "only_clip_right": 5,
+          "only_model_right": 81,
+          "p": 9.58e-19
+        }
+      },
+      "per_family_dial_294": {
+        "airking": {
+          "n": 7,
+          "top1": 0.8571428571428571
+        },
+        "cellini": {
+          "n": 6,
+          "top1": 1.0
+        },
+        "datejust": {
+          "n": 54,
+          "top1": 0.8518518518518519
+        },
+        "daytona": {
+          "n": 40,
+          "top1": 0.975
+        },
+        "explorer": {
+          "n": 28,
+          "top1": 0.9642857142857143
+        },
+        "gmt_master": {
+          "n": 31,
+          "top1": 1.0
+        },
+        "milgauss": {
+          "n": 13,
+          "top1": 0.9230769230769231
+        },
+        "oyster_perpetual": {
+          "n": 15,
+          "top1": 1.0
+        },
+        "oysterquartz": {
+          "n": 1,
+          "top1": 1.0
+        },
+        "president": {
+          "n": 12,
+          "top1": 0.9166666666666666
+        },
+        "sea_dweller": {
+          "n": 31,
+          "top1": 1.0
+        },
+        "submariner": {
+          "n": 45,
+          "top1": 0.9555555555555556
+        },
+        "turn_o_graph": {
+          "n": 5,
+          "top1": 0.8
+        },
+        "yacht_master": {
+          "n": 6,
+          "top1": 1.0
+        }
+      },
+      "variant": {
+        "missing_from_gallery": {
+          "daytona_paul_newman_vintage": 5,
+          "gmt_batman_batgirl": 1,
+          "submariner_two_tone": 1
+        },
+        "photos": 31,
+        "variant_in_gallery": 24,
+        "gallery_images": 12376,
+        "variants": 53,
+        "results": {
+          "prototype/dial": {
+            "top1": 20,
+            "top3": 23,
+            "ranks": [
+              1,
+              1,
+              1,
+              1,
+              4,
+              2,
+              2,
+              null,
+              null,
+              null,
+              1,
+              1,
+              1,
+              2,
+              1,
+              1,
+              1,
+              1,
+              null,
+              1,
+              1,
+              1,
+              1,
+              null,
+              null,
+              1,
+              1,
+              null,
+              1,
+              1,
+              1
+            ]
+          },
+          "knn10/dial": {
+            "top1": 15,
+            "top3": 24,
+            "ranks": [
+              1,
+              1,
+              2,
+              1,
+              2,
+              2,
+              2,
+              null,
+              null,
+              null,
+              1,
+              2,
+              1,
+              2,
+              1,
+              1,
+              1,
+              1,
+              null,
+              3,
+              2,
+              1,
+              1,
+              null,
+              null,
+              1,
+              1,
+              null,
+              1,
+              2,
+              1
+            ]
+          },
+          "prototype/mean3": {
+            "top1": 18,
+            "top3": 23,
+            "ranks": [
+              1,
+              1,
+              1,
+              1,
+              4,
+              2,
+              2,
+              null,
+              null,
+              null,
+              1,
+              1,
+              1,
+              3,
+              1,
+              1,
+              1,
+              1,
+              null,
+              2,
+              2,
+              1,
+              1,
+              null,
+              null,
+              1,
+              1,
+              null,
+              1,
+              1,
+              1
+            ]
+          },
+          "knn10/mean3": {
+            "top1": 15,
+            "top3": 23,
+            "ranks": [
+              1,
+              1,
+              2,
+              1,
+              2,
+              2,
+              2,
+              null,
+              null,
+              null,
+              1,
+              2,
+              1,
+              2,
+              1,
+              1,
+              1,
+              1,
+              null,
+              5,
+              2,
+              1,
+              1,
+              null,
+              null,
+              1,
+              1,
+              null,
+              1,
+              2,
+              1
+            ]
+          }
+        }
+      },
+      "cpu": {
+        "tag": "siglip2-so400m-384",
+        "input": 384,
+        "threads": 4,
+        "params_m": 428.2,
+        "weights_mb": 1713.0,
+        "load_first_s": 0.29,
+        "load_repeat_s": 0.21,
+        "torch_ms_1": 2718.0,
+        "torch_ms_3": 7981.9,
+        "onnx_mb": 1713.4,
+        "onnx_load_first_s": 1.81,
+        "onnx_load_repeat_s": 1.77,
+        "onnx_ms_1": 2016.0,
+        "onnx_ms_3": 5584.8,
+        "onnx_cosine_vs_torch": 1.0,
+        "seconds": 242.0
+      },
+      "decision": {
+        "gain_points_294": {
+          "dial/top1": 25.96,
+          "dial/top3": 9.3,
+          "mean3/top1": 26.53,
+          "mean3/top3": 7.82
+        },
+        "accuracy_pass": true,
+        "cpu_3_views_s": 5.5848,
+        "cpu_pass": false,
+        "pass": false
+      }
+    }
+  },
+  "photos": 454,
+  "creators": 215,
+  "sanity_gate": {
+    "all": {
+      "expected": 0.793,
+      "got": 0.78928046989721,
+      "pass": true
+    },
+    "without_ld": {
+      "expected": 0.69,
+      "got": 0.6859410430839002,
+      "pass": true
+    }
+  },
+  "licences": {
+    "clip-b16": {
+      "repo": "openai/clip-vit-base-patch16",
+      "licence": null,
+      "gated": false,
+      "revision": "57c216476eefef5ab752ec549e440a49ae4ae5f3"
+    },
+    "siglip2-b16-256": {
+      "repo": "google/siglip2-base-patch16-256",
+      "licence": "apache-2.0",
+      "gated": false,
+      "revision": "3f9f96cb90da5dbc758b01813f2f6f1aee24c1ab"
+    },
+    "siglip2-b16-384": {
+      "repo": "google/siglip2-base-patch16-384",
+      "licence": "apache-2.0",
+      "gated": false,
+      "revision": "f775b65a79762255128c981547af89addcfe0f88"
+    },
+    "dinov2-base": {
+      "repo": "facebook/dinov2-base",
+      "licence": "apache-2.0",
+      "gated": false,
+      "revision": "f9e44c814b77203eaa57a6bdbbd535f21ede1415"
+    },
+    "marqo-ecom-b": {
+      "repo": "Marqo/marqo-ecommerce-embeddings-B",
+      "licence": "apache-2.0",
+      "gated": false,
+      "revision": "6854090aa39b2a9d70f390d83ae9e70cf9d9004e"
+    },
+    "siglip2-so400m-384": {
+      "repo": "google/siglip2-so400m-patch14-384",
+      "licence": "apache-2.0",
+      "gated": false,
+      "revision": "e8e487298228002f3d8a82e0cd5c8ea9c567f57f"
+    }
+  },
+  "cost": {
+    "total_usd": 2.09,
+    "by_step_usd": {
+      "smoke test": 0.218,
+      "render": 0.285,
+      "embed": 1.554,
+      "cpu bench": 0.03
+    },
+    "by_resource_usd": {
+      "Network Egress": 0.004,
+      "Memory": 0.163,
+      "L4": 1.344,
+      "CPU": 0.576
+    },
+    "gpu_minutes_inside_functions": {
+      "embed": 81.9,
+      "render_real": 3.8
+    },
+    "source": "modal billing report, 2026-11-26 UTC"
+  }
+}

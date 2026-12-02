@@ -1,7 +1,7 @@
 """
 SigLIP2 B/16 256 image embeddings with ONNX Runtime. No torch, so the CPU container starts fast.
 
-Preprocessing matches the benchmark (benchmarks/exp/encoder_test.py): plain square bicubic resize, no centre crop,
+Preprocessing matches the benchmark (experiments/scripts/encoder_test.py): plain square bicubic resize, no centre crop,
 so the whole watch and bracelet stay in view; pixels scaled to [-1, 1].
 """
 from io import BytesIO

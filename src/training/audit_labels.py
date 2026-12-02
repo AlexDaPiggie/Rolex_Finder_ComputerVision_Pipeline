@@ -13,10 +13,10 @@ Policy (per image):
   - everything else -> keep
 
 Usage:
-    python -m src.training.audit_labels                 # scan data/grouped, write benchmarks/label_audit.csv (no changes)
+    python -m src.training.audit_labels                 # scan data/grouped, write experiments/results/label_audit.csv (no changes)
     python -m src.training.audit_labels --apply         # also move/remove files (removed ones go to data/grouped/_removed)
 
-Class probabilities are cached in benchmarks/grouped_probs.npz so re-runs are fast.
+Class probabilities are cached in experiments/results/grouped_probs.npz so re-runs are fast.
 """
 import argparse
 import csv
@@ -118,8 +118,8 @@ def main():
     parser.add_argument("--data-root", type=Path, default=Path("data/grouped"))
     parser.add_argument("--manifest", type=Path, default=Path("data/manifests/images.csv"))
     parser.add_argument("--checkpoint", type=Path, default=Path("models/rolex_classifier_model.pt"))
-    parser.add_argument("--cache", type=Path, default=Path("benchmarks/grouped_probs.npz"))
-    parser.add_argument("--out", type=Path, default=Path("benchmarks/label_audit.csv"))
+    parser.add_argument("--cache", type=Path, default=Path("experiments/results/grouped_probs.npz"))
+    parser.add_argument("--out", type=Path, default=Path("experiments/results/label_audit.csv"))
     parser.add_argument("--apply", action="store_true")
     args = parser.parse_args()
 

@@ -7,7 +7,7 @@ Usage (from the project root):
     python -m src.training.benchmark --data-root data/realworld --split test   # your own real-world photos
 
 Writes:
-    benchmarks/classifier_metrics.json   machine-readable numbers
+    experiments/results/classifier_metrics.json   machine-readable numbers
     docs/benchmark.md                    readable summary for the README / model card
 
 The metric helpers are pure functions (numpy only) so they can be unit tested.
@@ -274,7 +274,7 @@ def parse_args():
     parser.add_argument("--num-workers", type=int, default=0)
     parser.add_argument("--device", default="cpu", help="cpu or cuda")
     parser.add_argument("--check-leakage", action="store_true", help="look for test images that also appear in train")
-    parser.add_argument("--json-out", type=Path, default=Path("benchmarks/classifier_metrics.json"))
+    parser.add_argument("--json-out", type=Path, default=Path("experiments/results/classifier_metrics.json"))
     parser.add_argument("--md-out", type=Path, default=Path("docs/benchmark.md"))
     return parser.parse_args()
 
