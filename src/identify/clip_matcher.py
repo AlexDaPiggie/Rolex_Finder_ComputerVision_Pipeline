@@ -3,6 +3,7 @@ import torch
 from PIL import Image
 from transformers import pipeline
 from src.inference.device import resolve_device
+from src.identify.summary import variant_status
 
 '''
 This file implement the logic of the zero-shot clip model. This comes in action after the deeplearning model has predicted the Rolex model. It checks the model variants in the file rolex_variants.json to tell which specific variant that model is.
@@ -80,35 +81,15 @@ def rank_variants(
             }
         )
 
-    top_score = ranked[0]['score'] if ranked else 0.0
-    second_score = ranked[1]['score'] if len (ranked) > 1 else 0.0 
-    if top_score < 0.35 or top_score - second_score < 0.08:
-        return {
-            "variant_status": "closest_known_matches",
-            "variant_note": "The exact variant may not be in the catalog; these are the closest known matches",
-            "variant_candidates": ranked,
-            "variant_scores": all_scores,
-        }
-    return {
-        "variant_status": "matched_known_variant",
-        "variant_note": "The top result is the strongest match among known catalog variants, not a guaranteed exact reference",
-        "variant_candidates": ranked,
-        "variant_scores": all_scores,
-    }
+    return _package (ranked, all_scores)
 
 def _package (ranked: list, all_scores: list):
     top_score = ranked[0]['score'] if ranked else 0.0
     second_score = ranked[1]['score'] if len (ranked) > 1 else 0.0
-    if top_score < 0.35 or top_score - second_score < 0.08:
-        return {
-            "variant_status": "closest_known_matches",
-            "variant_note": "The exact variant may not be in the catalog; these are the closest known matches",
-            "variant_candidates": ranked,
-            "variant_scores": all_scores,
-        }
+    status, note = variant_status (top_score, second_score)
     return {
-        "variant_status": "matched_known_variant",
-        "variant_note": "The top result is the strongest match among known catalog variants, not a guaranteed exact reference",
+        "variant_status": status,
+        "variant_note": note,
         "variant_candidates": ranked,
         "variant_scores": all_scores,
     }

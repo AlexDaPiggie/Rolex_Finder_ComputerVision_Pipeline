@@ -115,3 +115,16 @@ def test_rank_variants_returns_a_score_for_every_variant():
     assert [item["id"] for item in results["variant_scores"]] == ["gmt_batman", "gmt_pepsi"]
     assert results["variant_scores"][0]["description"] == "Rolex GMT-Master II with black and blue hour bezel"
     assert results["variant_scores"][1]["score"] == 0.22
+
+
+def test_variant_status_thresholds():
+    from src.identify.summary import MIN_GAP, MIN_TOP, variant_status
+
+    assert (MIN_TOP, MIN_GAP) == (0.35, 0.08)
+    assert variant_status(0.34, 0.0)[0] == "closest_known_matches"
+    assert variant_status(0.5, 0.45)[0] == "closest_known_matches"
+    assert variant_status(0.5, 0.4)[0] == "matched_known_variant"
+    assert variant_status(0.35, 0.0)[0] == "matched_known_variant"
+    assert variant_status(0.5, 0.5 - 0.08)[0] == "matched_known_variant"
+    assert variant_status(0.5, 0.4)[1].startswith("The top result is the strongest match")
+    assert variant_status(0.1, 0.0)[1].startswith("The exact variant may not be in the catalog")
