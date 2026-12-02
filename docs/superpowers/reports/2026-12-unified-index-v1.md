@@ -1,12 +1,38 @@
 # Unified index v1 - status
 
-Status: NOT RUN. No data was collected, no index built, no evaluation done. No precision or coverage numbers exist yet.
+Status: step 1 done. Steps 2-7 NOT RUN. No new data was collected, no index built, no evaluation done. No precision or coverage numbers exist yet.
 
 Code for the pipeline is done (plan tasks 1-5, 7, 8). This file is the runbook for task 6.
 
+## Step 1: brand ranking and quotas (done)
+
+Source: listing counts per brand from `P6_COVERAGE.md` (catalog `p6-v1`, SwissWatchExpo only, 13 brands). `plan_quotas(counts, 40000)`, minimum 3 per brand, rest shared by listing count.
+
+| Rank | Brand | Listings | Photos now | Quota (40000) | Still to collect |
+| ---: | --- | ---: | ---: | ---: | ---: |
+| 1 | Rolex | 1,031 | 1,044 | 8,496 | 7,452 |
+| 2 | Omega | 539 | 1,216 | 4,443 | 3,227 |
+| 3 | Cartier | 529 | 1,276 | 4,360 | 3,084 |
+| 4 | Panerai | 459 | 879 | 3,784 | 2,905 |
+| 5 | Jaeger LeCoultre | 409 | 970 | 3,372 | 2,402 |
+| 6 | Tag Heuer | 405 | 935 | 3,339 | 2,404 |
+| 7 | IWC | 389 | 926 | 3,207 | 2,281 |
+| 8 | Patek Philippe | 357 | 938 | 2,943 | 2,005 |
+| 9 | Audemars Piguet | 321 | 798 | 2,647 | 1,849 |
+| 10 | Vacheron Constantin | 209 | 502 | 1,724 | 1,222 |
+| 11 | Breitling | 101 | 271 | 835 | 564 |
+| 12 | Tudor | 98 | 281 | 810 | 529 |
+| 13 | Hublot | 4 | 15 | 35 | 20 |
+| | Total | 4,851 | 10,051 | 39,995 | 29,944 |
+
+Notes:
+- Quotas follow listing count only, so Rolex gets the largest share. Hublot has 4 listings and gets about 1.2k photos by quota, far more than it has listings. Cap quotas at what the sources can supply when collecting.
+- These counts come from one retailer. Casio, Seiko, Citizen and other brands from the earlier pilot are not in P6, so they have no quota yet. Add their counts before step 2 if they should be in scope.
+- Photos now (10,051) are private research assets, not cleared for the public demo. Step 2 needs 3 retailers with 1,000 or more kept photos each; only SwissWatchExpo exists so far.
+
 ## Runbook
 
-1. Brand quotas: put listing counts per brand in a CSV (`brand,listings`), then
+1. (Done, see above.) Brand quotas: put listing counts per brand in a CSV (`brand,listings`), then
    `python -m src.collection.brand_plan counts.csv --total 40000`. Record the table here.
 2. Collect photos per brand with `RETAILER_COLLECTION.md`, `src/collection/swisswatchexpo/{discover,batch}.py` and the Jomashop/Macy's intake tools. Run the duplicate and validation tools. Done when 3 or more retailers each have 1000 or more kept photos.
 3. Splits: `python -m src.evaluation.split_by_listing reviewed.csv manifest.csv --heldout-retailers A B C`. Heldout retailers: the three with most coverage, not the largest source. Check printed split counts and absent rows.
