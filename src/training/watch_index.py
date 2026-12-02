@@ -10,6 +10,7 @@ from time import perf_counter
 import numpy as np
 
 from src.engines.watch_search.index import GALLERY, ROOT, WatchIndex, catalog_photos
+from src.engines.watch_search.private_catalog import load_private_catalog
 from src.engines.common.siglip_onnx import centre_crop, load_image
 from src.engines.watch_search.encoder import CLIP, SIGLIP, make_encoder
 
@@ -32,6 +33,24 @@ def build_index(encoder_id, include_legacy_rolex, min_similarity):
                       np.concatenate([features[row.photo["src"]] for row in rows]), encoder_id, min_similarity)
 
 
+def build_private_index(manifest, root, encoder_id, pooled=True, split="index"):
+    """One vector per private photo: unit-normalised mean of full and centre-crop views."""
+    rows = load_private_catalog(manifest, root, split)
+    if not rows:
+        raise ValueError("Private manifest has no usable rows for this split")
+    encoder = make_encoder(encoder_id)
+    vectors = []
+    for start in range(0, len(rows), 12):
+        batch = rows[start : start + 12]
+        images = [load_image(Path(row.photo["local_path"]).read_bytes()) for row in batch]
+        views = encoder.embed([view for image in images for view in (image, centre_crop(image))])
+        vectors.extend(np.asarray(views[2 * i : 2 * i + 2], dtype=np.float32) for i in range(len(batch)))
+    if pooled:
+        unit = [v / np.linalg.norm(v, axis=1, keepdims=True) for v in vectors]
+        return WatchIndex(rows, np.stack([v.mean(axis=0) for v in unit]), encoder_id)
+    return WatchIndex([row for row in rows for _ in range(2)], np.concatenate(vectors), encoder_id)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--encoder", choices=(CLIP, SIGLIP), default=SIGLIP)
@@ -39,6 +58,9 @@ def main():
     parser.add_argument("--licensed-only", action="store_true")
     parser.add_argument("--min-similarity", type=float, help="Optional threshold chosen on a separate validation set")
     parser.add_argument("--report", type=Path, help="Write input and coverage evidence as JSON")
+    parser.add_argument("--private-manifest", type=Path, help="Reviewed retailer manifest CSV (private index)")
+    parser.add_argument("--root", type=Path, default=ROOT, help="Base folder for manifest local_path values")
+    parser.add_argument("--split", default="index", help="Manifest split to index")
     parser.add_argument("--threads", type=int, default=4, help="CPU threads for embedding; default 4")
     args = parser.parse_args()
     if args.threads < 1:
@@ -51,21 +73,32 @@ def main():
     except ImportError:
         pass
     build_started = perf_counter()
-    index = build_index(args.encoder, not args.licensed_only, args.min_similarity)
+    if args.private_manifest:
+        index = build_private_index(args.private_manifest, args.root, args.encoder, split=args.split)
+    else:
+        index = build_index(args.encoder, not args.licensed_only, args.min_similarity)
     build_seconds = perf_counter() - build_started
     save_started = perf_counter()
     index.save(args.output)
     save_seconds = perf_counter() - save_started
-    photos = sorted({row.photo["src"] for row in index.rows})
+    private = bool(args.private_manifest)
+    if private:
+        catalog = args.private_manifest
+        photos = [{"sha256": hashlib.sha256(Path(p).read_bytes()).hexdigest()}
+                  for p in sorted({row.photo["local_path"] for row in index.rows})]
+    else:
+        catalog = ROOT / "assets/watch_catalog.json"
+        photos = [{"src": src, "sha256": hashlib.sha256((GALLERY / src.lstrip("/")).read_bytes()).hexdigest()}
+                  for src in sorted({row.photo["src"] for row in index.rows})]
     report = {
         "command": "python -m src.training.watch_index " + " ".join(sys.argv[1:]),
         "encoder": index.encoder_id,
         "licensed_only": args.licensed_only,
-        "catalog": "assets/watch_catalog.json",
-        "catalog_sha256": hashlib.sha256((ROOT / "assets/watch_catalog.json").read_bytes()).hexdigest(),
+        "catalog": "private manifest" if private else "assets/watch_catalog.json",
+        "catalog_sha256": hashlib.sha256(catalog.read_bytes()).hexdigest(),
         "brands": sorted({row.brand for row in index.rows}),
         "references": sorted({f"{row.brand} {row.reference}" for row in index.rows}),
-        "photos": [{"src": src, "sha256": hashlib.sha256((GALLERY / src.lstrip("/")).read_bytes()).hexdigest()} for src in photos],
+        "photos": photos,
         "photo_count": len(photos),
         "reference_count": len({row.reference_key for row in index.rows}),
         "brand_count": len({row.brand for row in index.rows}),
