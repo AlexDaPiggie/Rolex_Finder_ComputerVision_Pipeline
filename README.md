@@ -74,7 +74,7 @@ $env:HF_TOKEN="your_hf_token"     # Windows PowerShell
 # export HF_TOKEN="your_hf_token" # Linux/macOS
 
 # Run FastAPI dev server
-uvicorn src.api.main:app --host 0.0.0.0 --port 8000 --reload
+uvicorn src.api.rolex_standard:app --host 0.0.0.0 --port 8000 --reload
 ```
 
 - API Base URL: `http://localhost:8000`
@@ -298,7 +298,7 @@ Full tables are written by `modal_train.py` (see its docstring).
 Plain summary of how the model is trained, how the data is cleaned, and how images are preprocessed.
 
 ### 1. Image preprocessing (runs on every upload)
-Code: `src/api/main.py`, `src/detection/watch_cropper.py`.
+Code: `src/api/rolex_standard.py`, `src/detection/watch_cropper.py`.
 
 1. **Decode and fix rotation.** Read EXIF orientation so sideways phone photos stand up.
 2. **Find the watch.** Grounding DINO with the prompt `"watch. wristwatch."`. Best box, 12% padding. No box means "No watch found".

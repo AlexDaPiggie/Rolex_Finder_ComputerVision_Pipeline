@@ -386,6 +386,33 @@ def bracelet_edge_overlay(image: Image.Image, max_side: int = 520):
     overlay[..., 3] = alpha
     return Image.fromarray(overlay, mode="RGBA")
 
+def stages_from_box(image: Image.Image, box, score: float, label: str):
+    """
+    Everything after box selection: padded crop, alignment, dial crop.
+    Any detector can feed this. Returns (final_image, crop_info, stages) like crop_watch_stages.
+    """
+    cropped_image, crop_info = crop_from_box (
+        image,
+        box = box,
+        score = score,
+        label = label,
+    )
+
+    if not crop_info.get ("crop_used"):
+        return cropped_image, crop_info, {}
+
+    aligned_image, alignment_info = align_watch_crop(cropped_image)
+    dial_image, dial_info = crop_dial_region (aligned_image)
+    crop_info["alignment"] = alignment_info
+    crop_info["dial_crop"] = dial_info
+
+    stages = {
+        "crop": cropped_image,
+        "aligned": aligned_image,
+        "dial": dial_image,
+    }
+    return dial_image, crop_info, stages
+
 def crop_watch_stages(image: Image.Image):
     """
     Same as crop_watch, but also returns the image after each preprocessing step,
@@ -406,27 +433,12 @@ def crop_watch_stages(image: Image.Image):
         }, {}
 
     best_index = int(scores.argmax().item())
-    cropped_image, crop_info = crop_from_box (
+    return stages_from_box(
         image,
         box = boxes[best_index].tolist(),
         score = float (scores[best_index].item()),
         label = str(labels[best_index]),
     )
-
-    if not crop_info.get ("crop_used"):
-        return cropped_image, crop_info, {}
-
-    aligned_image, alignment_info = align_watch_crop(cropped_image)
-    dial_image, dial_info = crop_dial_region (aligned_image)
-    crop_info["alignment"] = alignment_info
-    crop_info["dial_crop"] = dial_info
-
-    stages = {
-        "crop": cropped_image,
-        "aligned": aligned_image,
-        "dial": dial_image,
-    }
-    return dial_image, crop_info, stages
 
 def crop_watch (image: Image.Image):
     final_image, crop_info, _ = crop_watch_stages(image)

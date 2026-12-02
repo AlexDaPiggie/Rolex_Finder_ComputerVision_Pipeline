@@ -3,7 +3,8 @@ from fastapi.testclient import TestClient
 from PIL import Image
 import torch 
 import torch.nn as nn
-from src.api import main
+from src.api import rolex_standard as main
+from src.inference import rolex_standard_runtime as runtime
 
 class FixedModel (nn.Module):
     def forward (self, images):
@@ -22,19 +23,21 @@ import pytest
 @pytest.fixture(autouse=True)
 def zero_shot_variants(monkeypatch):
     monkeypatch.setenv('VARIANT_MODEL', 'zero_shot')
-    monkeypatch.setattr(main, '_variant_head', None)
+    monkeypatch.setattr(runtime, '_variant_head', None)
 
 
 def test_predict_return_probabilities (monkeypatch): 
-    monkeypatch.setattr(main, 'model', FixedModel())
-    monkeypatch.setattr(main, 'class_names', ['datejust', 'gmt_master', 'submariner'])
+    monkeypatch.setattr(runtime, 'model', FixedModel())
+    monkeypatch.setattr(runtime, 'class_names', ['datejust', 'gmt_master', 'submariner'])
+    # This test supplies an EfficientNet model; do not load an on-disk CLIP head.
+    monkeypatch.setattr(runtime, 'get_head', lambda: None)
     monkeypatch.setattr(
         main,
         'crop_watch_stages',
         lambda image: (image, {"crop_used": True}, {}),
     )
     monkeypatch.setattr(
-        main,
+        runtime,
         'rank_variants',
         lambda image, variants: {
             "variant_status": "matched_known_variant",

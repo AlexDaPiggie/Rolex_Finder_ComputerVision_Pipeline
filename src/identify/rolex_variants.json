@@ -101,6 +101,11 @@
             "id": "datejust_fluted",
             "display_name": "Rolex Datejust Fluted Bezel",
             "reference_examples": ["126234", "126334", "126233", "16234", "1601"],
+            "reference_features": {
+                "126234": "fluted-bezel",
+                "126334": "fluted-bezel",
+                "126233": "fluted-bezel"
+            },
             "clip_text": "Rolex Datejust Fluted, sharp ridged bezel, faceted polished cuts around the dial, scalloped tooth-like metal edge reflecting light, no gem or diamond, no mother-of-pearl, date window with cyclops magnifier at 3 o'clock, Jubilee or Oyster bracelet, baton or baguette diamond hour markers"
         },
         {
@@ -637,6 +642,44 @@
             "display_name": "Rolex Land-Dweller Diamond-Set Bezel",
             "reference_examples": ["127285TBR", "127385TBR", "127286TBR", "127386TBR"],
             "clip_text": "Rolex Land-Dweller with a bezel set with baguette-cut diamonds instead of a plain fluted bezel, honeycomb dial in white, silver or ice blue, flat Jubilee-style bracelet in Everose gold or platinum"
+        }
+    ],
+    "sky_dweller": [
+        {
+            "id": "sky_dweller_steel",
+            "display_name": "Rolex Sky-Dweller Steel",
+            "reference_examples": ["326934", "336934"],
+            "clip_text": "Rolex Sky-Dweller in Oystersteel with a white gold fluted bezel, steel Oyster or Jubilee bracelet, blue, black or white dial, off-center second time zone disc, date window with a Saros annual calendar ring of month windows around the dial"
+        },
+        {
+            "id": "sky_dweller_two_tone_yellow",
+            "display_name": "Rolex Sky-Dweller Steel and Yellow Gold",
+            "reference_examples": ["326933", "336933"],
+            "clip_text": "Rolex Sky-Dweller in Rolesor, steel and yellow gold, yellow gold fluted bezel and center links, champagne, white or black dial, off-center second time zone disc, date window, annual calendar month windows"
+        },
+        {
+            "id": "sky_dweller_two_tone_everose",
+            "display_name": "Rolex Sky-Dweller Steel and Everose Gold",
+            "reference_examples": ["326935", "336935"],
+            "clip_text": "Rolex Sky-Dweller in Rolesor, steel and pink Everose gold, Everose gold fluted bezel and center links, chocolate, white or silver dial, off-center second time zone disc, date window, annual calendar month windows"
+        },
+        {
+            "id": "sky_dweller_yellow_gold",
+            "display_name": "Rolex Sky-Dweller Yellow Gold",
+            "reference_examples": ["326938", "336938"],
+            "clip_text": "Rolex Sky-Dweller in full yellow gold, yellow gold fluted bezel and bracelet, champagne or white dial, off-center second time zone disc, date window, annual calendar month windows"
+        },
+        {
+            "id": "sky_dweller_everose_gold",
+            "display_name": "Rolex Sky-Dweller Everose Gold",
+            "reference_examples": ["326135", "336235"],
+            "clip_text": "Rolex Sky-Dweller in full pink Everose gold, Everose gold fluted bezel and bracelet, chocolate, white or champagne dial, off-center second time zone disc, date window, annual calendar month windows"
+        },
+        {
+            "id": "sky_dweller_white_gold",
+            "display_name": "Rolex Sky-Dweller White Gold",
+            "reference_examples": ["326139", "336239"],
+            "clip_text": "Rolex Sky-Dweller in full white gold, white gold fluted bezel and bracelet, black, blue or silver dial, off-center second time zone disc, date window, annual calendar month windows"
         }
     ]
 }

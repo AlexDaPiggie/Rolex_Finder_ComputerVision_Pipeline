@@ -3,21 +3,17 @@ from io import BytesIO
 from fastapi.testclient import TestClient
 from PIL import Image
 
-from src.api import fast, main, rolex_fast, rolex_standard
-from src.inference.rolex_classifier import build_eval_transform, create_model
+from src.api import rolex_fast, rolex_standard
+from src.inference.rolex_classifier import build_eval_transform
 from src.training.dataset import build_transforms
-from src.training.models import create_model as training_create_model
 
 
-def test_legacy_api_imports_resolve_to_capability_entrypoints():
-    assert main is rolex_standard
-    assert fast is rolex_fast
-    assert main.app is rolex_standard.app
-    assert fast.app is rolex_fast.app
+def test_entrypoints_expose_apps():
+    assert rolex_standard.app.title
+    assert rolex_fast.app.title
 
 
-def test_training_and_inference_share_classifier_and_eval_preprocessing():
-    assert training_create_model is create_model
+def test_training_and_inference_share_eval_preprocessing():
     image = Image.new("RGB", (37, 19), (100, 150, 200))
     assert torch.equal(build_transforms(train=False)(image), build_eval_transform()(image))
 

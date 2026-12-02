@@ -195,7 +195,7 @@ def eval_real(folder: str = "real", out_name: str = "real", known_only: bool = T
     from src.detection.watch_cropper import crop_watch_stages
     from src.inference.clip_embed import embed
     from src.training.dataset import build_transforms
-    from src.training.models import create_model
+    from src.inference.rolex_classifier import create_model
 
     names = _class_names()
     index = {n: i for i, n in enumerate(names)}
@@ -318,3 +318,10 @@ def other():
     """Embeddings of non-Rolex watch photos (label -1), for unknown-watch handling.
     Setup: modal volume put -f rolex-training-data data/otherwatches/test /other"""
     print(eval_real.remote("other", "other", False))
+
+
+@app.local_entrypoint()
+def family(folder: str = "sky", out_name: str = "sky"):
+    """Embeddings of photos of one family added after the first 14 (folder/<family>/*.jpg), saved as features/<out_name>.npz.
+    Setup: modal volume put -f rolex-training-data data/skydweller_final/sky_dweller /sky/sky_dweller"""
+    print(eval_real.remote(folder, out_name, True))

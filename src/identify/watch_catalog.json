@@ -1,0 +1,178 @@
+[
+  {
+    "brand": "Rolex",
+    "model": "Datejust",
+    "reference": "126234",
+    "configuration": "Black dial · fluted bezel · Jubilee bracelet",
+    "photos": [
+      {
+        "src": "/variants/datejust_fluted.jpg",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Rolex_Datejust_126234.jpg",
+        "credit": "ajay_suresh",
+        "license": "CC BY 2.0",
+        "license_url": "https://creativecommons.org/licenses/by/2.0/",
+        "modifications": "Cropped and resized"
+      }
+    ]
+  },
+  {
+    "brand": "Omega",
+    "model": "Genève Pocket Watch",
+    "reference": "121.1740",
+    "configuration": null,
+    "photos": [
+      {
+        "src": "/watch-catalog/omega-121-1740-1.jpg",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Omega_Gen%C3%A8ve_121.1740_--_2022_--_0001.jpg",
+        "credit": "Anil Öztas",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "modifications": "Resized and encoded as JPEG"
+      },
+      {
+        "src": "/watch-catalog/omega-121-1740-2.jpg",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Omega_Gen%C3%A8ve_121.1740_--_2022_--_0008.jpg",
+        "credit": "Anil Öztas",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "modifications": "Resized and encoded as JPEG"
+      },
+      {
+        "src": "/watch-catalog/omega-121-1740-3.jpg",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Omega_Gen%C3%A8ve_121.1740_--_2022_--_0016.jpg",
+        "credit": "Anil Öztas",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "modifications": "Resized and encoded as JPEG"
+      }
+    ]
+  },
+  {
+    "brand": "Seiko",
+    "model": "Selection Solar Radio",
+    "reference": "SBTM323",
+    "configuration": null,
+    "photos": [
+      {
+        "src": "/watch-catalog/seiko-sbtm323-1.jpg",
+        "source_url": "https://commons.wikimedia.org/wiki/File:SEIKO_Watch_SBTM323.jpg",
+        "credit": "Buehl106",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Resized and encoded as JPEG"
+      }
+    ]
+  },
+  {
+    "brand": "Seiko",
+    "model": "Speed-Timer Bullhead",
+    "reference": "6138-0040",
+    "configuration": null,
+    "photos": [
+      {
+        "src": "/watch-catalog/seiko-6138-0040-1.jpg",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Dial_detail_of_a_Seiko_Speed-Timer_Chronograph_Automatic_6138-0040_(%22Bullhead%22),_1976.jpg",
+        "credit": "Dnalor 01",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "modifications": "Resized and encoded as JPEG"
+      }
+    ]
+  },
+  {
+    "brand": "Casio",
+    "model": "Lineage Titanium",
+    "reference": "LIN-163",
+    "configuration": null,
+    "photos": [
+      {
+        "src": "/watch-catalog/casio-lin-163-1.jpg",
+        "source_url": "https://commons.wikimedia.org/wiki/File:20250920_Casio_Lineage_Titanium_LIN-163.jpg",
+        "credit": "Abraham",
+        "license": "CC0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "modifications": "Resized and encoded as JPEG"
+      }
+    ]
+  },
+  {
+    "brand": "Casio",
+    "model": "Digital",
+    "reference": "F-91W",
+    "configuration": null,
+    "photos": [
+      {
+        "src": "/watch-catalog/casio-f-91w-1.jpg",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Casio_F-91W.jpg",
+        "credit": "NotFromUtrecht",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "modifications": "Resized and encoded as JPEG"
+      }
+    ]
+  },
+  {
+    "brand": "Casio",
+    "model": "Edifice",
+    "reference": "EFR-529",
+    "configuration": null,
+    "photos": [
+      {
+        "src": "/watch-catalog/casio-efr-529-1.jpg",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Casio_Edifice_EFR-529_(1).jpg",
+        "credit": "Map hobby",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "modifications": "Resized and encoded as JPEG"
+      }
+    ]
+  },
+  {
+    "brand": "Casio",
+    "model": "Lineage",
+    "reference": "LIW-T100T",
+    "configuration": null,
+    "photos": [
+      {
+        "src": "/watch-catalog/casio-liw-t100t-1.jpg",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Casio_Lineage_LIW-T100T_01.JPG",
+        "credit": "Kansai explorer",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "modifications": "Resized and encoded as JPEG"
+      }
+    ]
+  },
+  {
+    "brand": "Casio",
+    "model": "Collection Tank",
+    "reference": "LTP-B165L-2BVEF",
+    "configuration": null,
+    "photos": [
+      {
+        "src": "/watch-catalog/casio-ltp-b165l-2bvef-1.jpg",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Casio_LTP-B165L-2BVEF_Tiffany_Tank.png",
+        "credit": "Łukasz Pojezierski",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Resized and encoded as JPEG"
+      }
+    ]
+  },
+  {
+    "brand": "Citizen",
+    "model": "Promaster Automatic Diver",
+    "reference": "NY0040-09EE",
+    "configuration": "Black dial",
+    "photos": [
+      {
+        "src": "/watch-catalog/citizen-ny0040-09ee-1.jpg",
+        "source_url": "https://commons.wikimedia.org/wiki/File:SNB1654001.JPG",
+        "credit": "Alexander Kurtchitski",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "modifications": "Resized and encoded as JPEG"
+      }
+    ]
+  }
+]

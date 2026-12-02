@@ -21,7 +21,7 @@ from src.inference.rolex_standard_runtime import (
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
-# Legacy names re-exported for src.api.main and older imports.
+# Names re-exported for importers of this module.
 __all__ = ["encode_data_url", "get_model", "load_model", "get_head", "get_variant_head", "get_open_set",
            "head_probabilities", "predict_family"]
 

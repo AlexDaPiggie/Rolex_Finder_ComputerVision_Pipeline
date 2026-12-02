@@ -5,7 +5,7 @@ import torch.nn as nn
 from torch.utils.data import ConcatDataset, DataLoader
 import numpy as np
 from src.training.dataset import IMAGE_SIZE, load_class_names, make_image_folder
-from src.training.models import create_model
+from src.inference.rolex_classifier import create_model
 
 def save_checkpoint (
     output_path: Path,

@@ -1,0 +1,183 @@
+from io import BytesIO
+
+import numpy as np
+import pytest
+from fastapi import HTTPException, UploadFile
+from PIL import Image
+
+from src.api import watch_search
+from src.identify.watch_search import PUBLIC, GalleryPhoto, WatchIndex, catalog_photos
+
+
+def test_global_search_is_unique_by_brand_and_reference_and_preserves_photo_identity(tmp_path):
+    def row(brand, reference, dial):
+        return GalleryPhoto(brand, "Model", reference, dial, {"src": f"/{dial}.jpg"})
+
+    rows = [
+        row("Rolex", "6536", "black"),
+        row("Rolex", "6536/1", "black-alt"),
+        row("Casio", "6536", "blue"),
+        row("Casio", "6536", "silver"),
+    ]
+    index = WatchIndex(rows, [[1, 0], [1, .1], [0, 1], [.1, 1]], "test")
+    path = tmp_path / "index.npz"
+    index.save(path)
+    result = WatchIndex.load(path).search([[0, 1]])
+    assert [(item["brand"], item["reference"]) for item in result["candidates"]] == [
+        ("Casio", "6536"), ("Rolex", "6536/1"), ("Rolex", "6536"),
+    ]
+    assert result["candidates"][0]["configuration"] == "blue"
+    assert result["candidates"][0]["photo"]["src"] == "/blue.jpg"
+
+
+def test_pilot_catalog_uses_existing_photos_with_attribution():
+    rows = list(catalog_photos(include_legacy_rolex=False))
+    assert {row.brand for row in rows} >= {"Rolex", "Omega", "Casio", "Citizen", "Seiko"}
+    for row in rows:
+        assert row.photo["license_url"].startswith("https://creativecommons.org/")
+        assert (PUBLIC / row.photo["src"].lstrip("/")).is_file()
+
+
+def test_identify_returns_an_unknown_and_rejects_invalid_upload(monkeypatch):
+    row = GalleryPhoto("Citizen", "Promaster", "NY0040-09EE", None, {"src": "/citizen.jpg"})
+    index = WatchIndex([row], [[1, 0]], "test")
+
+    class Encoder:
+        def embed(self, views):
+            assert len(views) == 2
+            return np.array([[0, 1], [0, 1]])
+
+    monkeypatch.setattr(watch_search, "runtime", lambda: (index, Encoder()))
+    monkeypatch.setattr(watch_search, "has_watch", lambda image: True)
+    monkeypatch.setattr(watch_search, "load_result_policy", lambda index: {
+        "levels": {level: {"enabled": False, "threshold": None}
+                   for level in ("brand", "model", "reference")}
+    })
+    image = BytesIO()
+    Image.new("RGB", (60, 60), "#ccbbaa").save(image, "JPEG")
+    response = watch_search.identify(UploadFile(BytesIO(image.getvalue()), filename="query.jpg"))
+    assert response == {"status": "no_match", "provider": "local", "candidate": None}
+    with pytest.raises(HTTPException) as invalid:
+        watch_search.identify(UploadFile(BytesIO(b"bad"), filename="bad.txt"))
+    assert invalid.value.status_code == 400
+    monkeypatch.setattr(watch_search, "MAX_BYTES", 2)
+    with pytest.raises(HTTPException) as oversized:
+        watch_search.identify(UploadFile(BytesIO(image.getvalue()), filename="big.jpg"))
+    assert oversized.value.status_code == 413
+
+
+def test_identify_returns_at_most_one_gated_candidate_from_one_catalog_record(monkeypatch):
+    row = GalleryPhoto("Citizen", "Promaster", "NY0040-09EE", "Black dial", {
+        "src": "/citizen.jpg", "source_url": "https://example.test/watch",
+        "credit": "Example", "license": "CC BY", "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    })
+    index = WatchIndex([row], [[1, 0]], "test")
+
+    class Encoder:
+        def embed(self, views):
+            return np.array([[1, 0], [1, 0]])
+
+    policy = {"levels": {level: {"enabled": True, "threshold": 0.8}
+                         for level in ("brand", "model", "reference")}}
+    monkeypatch.setattr(watch_search, "runtime", lambda: (index, Encoder()))
+    monkeypatch.setattr(watch_search, "has_watch", lambda image: True)
+    monkeypatch.setattr(watch_search, "load_result_policy", lambda index: policy)
+    image = BytesIO()
+    Image.new("RGB", (60, 60), "#ccbbaa").save(image, "JPEG")
+
+    response = watch_search.identify(UploadFile(BytesIO(image.getvalue()), filename="query.jpg"))
+
+    assert response["status"] == "match"
+    assert response["provider"] == "local"
+    assert response["candidate"]["reference"] == "NY0040-09EE"
+    assert response["candidate"]["photo"]["source_url"] == "https://example.test/watch"
+    assert "candidates" not in response
+
+
+def test_no_watch_skips_catalog_policy_and_has_distinct_result(monkeypatch):
+    monkeypatch.setattr(watch_search, "runtime", lambda: pytest.fail("runtime should not load for no-watch"))
+    monkeypatch.setattr(watch_search, "has_watch", lambda image: False)
+    image = BytesIO()
+    Image.new("RGB", (60, 60), "#ccbbaa").save(image, "JPEG")
+
+    response = watch_search.search_local(Image.open(BytesIO(image.getvalue())), None, None)
+
+    assert response == {"status": "no_watch", "provider": "local", "candidate": None}
+
+
+@pytest.mark.parametrize(("failure", "detail"), [
+    ("detection", "Watch detection is unavailable"),
+    ("policy", "Watch search policy is unavailable"),
+    ("ranking", "Watch search is unavailable"),
+])
+def test_local_search_maps_service_failures_to_http(monkeypatch, failure, detail):
+    def fail(*args, **kwargs):
+        raise ValueError("unavailable")
+
+    monkeypatch.setattr(watch_search, "has_watch", fail if failure == "detection" else lambda _: True)
+    monkeypatch.setattr(watch_search, "load_result_policy", fail if failure == "policy" else lambda _: {})
+    encoder = type("Encoder", (), {"embed": staticmethod(fail)})()
+    with pytest.raises(HTTPException) as error:
+        watch_search.search_local(Image.new("RGB", (20, 20)), None, encoder)
+    assert (error.value.status_code, error.value.detail) == (503, detail)
+
+
+def test_result_policy_requires_passing_release_gates_and_bound_evidence():
+    index_hash = "a" * 64
+    policy = {
+        "version": 1, "target_precision": 0.95, "development_queries": 20,
+        "note": "Frozen scorecard", "index_sha256": index_hash,
+        "pooling_options": watch_search.POOLING_OPTIONS,
+        "levels": {level: {"enabled": False, "threshold": None, "accepted": 0,
+                            "correct": 0, "false_accepts": 0, "target_precision": 0.95,
+                            "gate": "point precision"}
+                   for level in ("brand", "model", "reference")},
+        "release_gates": {"release_ready": True, "measured_gates_met": True,
+                           "source_access_verified": True},
+        "release_evidence": {key: "b" * 64 for key in (
+            "development_output_sha256", "heldout_output_sha256", "manifest_sha256",
+            "source_access_report_sha256")},
+    }
+    policy["release_evidence"]["index_sha256"] = index_hash
+
+    assert watch_search.validate_result_policy(policy, index_hash) is policy
+    policy["release_gates"]["release_ready"] = False
+    with pytest.raises(ValueError, match="passing release scorecard"):
+        watch_search.validate_result_policy(policy, index_hash)
+
+
+def test_health_reports_degraded_until_a_bound_policy_is_ready(monkeypatch):
+    index = type("Index", (), {"encoder_id": "test"})()
+
+    def missing_policy(index):
+        raise ValueError("policy missing")
+
+    monkeypatch.setattr(watch_search, "runtime", lambda: (index, object()))
+    monkeypatch.setattr(watch_search, "load_result_policy", missing_policy)
+
+    assert watch_search.health() == {
+        "status": "degraded", "search_available": False,
+        "result_policy_ready": False, "encoder": "test",
+    }
+
+    monkeypatch.setattr(watch_search, "load_result_policy", lambda index: {"version": 1})
+    assert watch_search.health()["search_available"] is True
+
+
+def test_catalog_photos_skips_unknown_variant(monkeypatch, tmp_path):
+    import json
+    from src.identify import watch_search as ws
+    from pathlib import Path
+
+    names = json.loads((Path(ws.__file__).with_name("rolex_variants.json")).read_text(encoding="utf-8"))
+    known = next(v["id"] for items in names.values() for v in items)
+    photo = {"file": "a.jpg", "gallery": None, "page": "p", "credit": "c"}
+    matches = tmp_path / "front_end/src/data/referencePhotoMatches.json"
+    matches.parent.mkdir(parents=True)
+    matches.write_text(json.dumps({"no_such_variant": {"1": [photo]}, known: {"2": [photo]}}), encoding="utf-8")
+    seed = tmp_path / "seed.json"
+    seed.write_text("[]", encoding="utf-8")
+    monkeypatch.setattr(ws, "ROOT", tmp_path)
+    monkeypatch.setattr(ws, "SEED_CATALOG", seed)
+    rows = list(ws.catalog_photos())
+    assert [row.reference for row in rows] == ["2"]

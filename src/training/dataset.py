@@ -5,9 +5,7 @@ from pathlib import Path
 from PIL import Image
 from torchvision import datasets, transforms
 
-IMAGE_SIZE = 224 #resive for cnn models
-IMAGENET_MEAN = (0.485, 0.456, 0.406) #normalizaation
-IMAGENET_STD = (0.229, 0.224, 0.225) #standard deviation
+from src.inference.rolex_classifier import IMAGE_SIZE, IMAGENET_MEAN, IMAGENET_STD, build_eval_transform
 
 def load_class_mapping (data_root: Path): 
     '''
@@ -126,13 +124,7 @@ def build_transforms (train: bool, real: bool = False):
             ]
         )
     
-    return transforms.Compose(
-        [
-            transforms.Resize((IMAGE_SIZE, IMAGE_SIZE)),
-            transforms.ToTensor(),
-            transforms.Normalize(IMAGENET_MEAN, IMAGENET_STD),
-        ]
-    )
+    return build_eval_transform()
 
 def make_image_folder (data_root: Path, split: str, train: bool, real: bool = False):
     '''
