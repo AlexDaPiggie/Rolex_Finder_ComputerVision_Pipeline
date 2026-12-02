@@ -19,3 +19,4 @@ output_image/
 __pycache__/
 front_end/dist
 front_end/public-demo
+models/experimental/

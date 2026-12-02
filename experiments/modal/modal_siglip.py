@@ -39,9 +39,9 @@ image = (
     .pip_install("transformers==4.56.2", "pillow", "numpy", "onnx", "onnxruntime", "sentencepiece", "protobuf")
     .run_function(download_model)
     .add_local_dir(APP_ROOT / "src", remote_path="/app/src", copy=True)
-    .add_local_dir(APP_ROOT / "front_end/public/variants", remote_path="/app/variant_photos", copy=True)
-    .add_local_file(APP_ROOT / "src/identify/rolex_variants.json", remote_path="/app/catalog.json", copy=True)
-    .add_local_file(APP_ROOT / "front_end/src/data/variantPhotos.json", remote_path="/app/variant_photos.json", copy=True)
+    .add_local_dir(APP_ROOT / "assets/gallery/variants", remote_path="/app/variant_photos", copy=True)
+    .add_local_file(APP_ROOT / "assets/rolex_variants.json", remote_path="/app/catalog.json", copy=True)
+    .add_local_file(APP_ROOT / "assets/variantPhotos.json", remote_path="/app/variant_photos.json", copy=True)
     .env({"PYTHONPATH": "/app"})
 )
 
@@ -189,7 +189,7 @@ def gallery():
     import numpy as np
 
     entries = json.loads((APP_ROOT / "benchmarks/variant_gallery.json").read_text(encoding="utf-8"))
-    folder = APP_ROOT / "front_end/public/variant_gallery"
+    folder = APP_ROOT / "assets/gallery/variant_gallery"
     emb = np.stack(embed_files.remote([(folder / e["file"]).read_bytes() for e in entries]))
     np.savez(APP_ROOT / "models/variant_gallery.npz", emb=emb,
              **{key: np.array([e[name] for e in entries]) for key, name in
@@ -203,7 +203,7 @@ def gallery():
 
     refs = json.loads((APP_ROOT / "benchmarks/reference_gallery.json").read_text(encoding="utf-8"))
     names = sorted({e["file"] for e in refs})
-    folder = APP_ROOT / "front_end/public/reference_gallery"
+    folder = APP_ROOT / "assets/gallery/reference_gallery"
     vectors = dict(zip(names, embed_files.remote([(folder / n).read_bytes() for n in names])))
     np.savez(APP_ROOT / "models/reference_gallery.npz", emb=np.stack([vectors[e["file"]] for e in refs]),
              **{key: np.array([e[name] for e in refs]) for key, name in

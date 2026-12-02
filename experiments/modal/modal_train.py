@@ -14,7 +14,7 @@ Run everything (needs the rolex-huggingface secret, same as deploy/modal_standar
     modal volume get rolex-training-data /results .   # fetch results if the client disconnected
 
 Results are written next to the project files:
-    models/candidate.pt                        new checkpoint (does NOT replace the live model)
+    models/experimental/candidate.pt                        new checkpoint (does NOT replace the live model)
     docs/benchmark_candidate.md                candidate on the grouped, cropped test split
     docs/benchmark_baseline_grouped.md         current live model on the same test split (fair comparison)
     benchmarks/*.json                          same numbers as JSON, plus crop_report.json
@@ -150,7 +150,7 @@ def main(epochs: int = 10, skip_crop: bool = False):
     files = train_and_benchmark.remote(epochs, summary)
 
     destinations = {
-        "candidate.pt": APP_ROOT / "models/candidate.pt",
+        "candidate.pt": APP_ROOT / "models/experimental/candidate.pt",
         "candidate_metrics.json": APP_ROOT / "benchmarks/candidate_metrics.json",
         "baseline_grouped_metrics.json": APP_ROOT / "benchmarks/baseline_grouped_metrics.json",
         "crop_report.json": APP_ROOT / "benchmarks/crop_report.json",

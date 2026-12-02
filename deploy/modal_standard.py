@@ -55,6 +55,7 @@ image = (
         APP_ROOT / "models",
         remote_path= "/app/models",
         copy = True,
+        ignore = ["experimental/**"],
     )
     .env ({
         "PYTHONPATH": "/app",

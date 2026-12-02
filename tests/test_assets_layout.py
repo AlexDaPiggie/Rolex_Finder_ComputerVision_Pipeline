@@ -7,7 +7,7 @@ DEPLOY_FILES = ("modal_fast.py", "modal_standard.py", "Dockerfile")
 
 def test_backend_does_not_read_front_end():
     offenders = []
-    for base in ("src", "deploy"):
+    for base in ("src", "deploy", "experiments"):
         for path in (ROOT / base).rglob("*"):
             if not path.is_file() or path.suffix in {".pyc", ".npz", ".json", ".jpg"}:
                 continue

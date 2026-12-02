@@ -204,7 +204,7 @@ def eval_real(folder: str = "real", out_name: str = "real", known_only: bool = T
 
     nets = {}
     volume.reload()
-    checkpoints = [("base", "/app/models/rolex_classifier_model.pt"), ("cand", "/app/models/candidate.pt")]
+    checkpoints = [("base", "/app/models/rolex_classifier_model.pt"), ("cand", "/app/models/experimental/candidate.pt")]
     checkpoints += [(p.stem, str(p)) for p in sorted(Path(f"{DATA}/models").glob("*.pt"))]  # models trained by train_real
     for tag, path in checkpoints:
         if Path(path).exists():
@@ -285,7 +285,7 @@ def bench_retailer(tag: str) -> dict:
     shutil.copytree(f"{DATA}/grouped_crops/test", root / "test")
     shutil.copy2(f"{DATA}/grouped/class_mapping.json", root / "class_mapping.json")
     ckpt = f"{DATA}/models/{tag}.pt" if tag not in ("base", "cand") else (
-        "/app/models/rolex_classifier_model.pt" if tag == "base" else "/app/models/candidate.pt")
+        "/app/models/rolex_classifier_model.pt" if tag == "base" else "/app/models/experimental/candidate.pt")
     subprocess.run([sys.executable, "-m", "src.training.benchmark", "--data-root", str(root), "--checkpoint", ckpt,
                     "--device", "cuda", "--json-out", "/tmp/m.json", "--md-out", "/tmp/m.md"], check=True, cwd="/app")
     return json.loads(Path("/tmp/m.json").read_text())["metrics"]

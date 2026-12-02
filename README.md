@@ -278,7 +278,7 @@ Modal GPU run (crop, train 10 epochs with class-balanced loss, benchmark), same 
 
 | Model | Top-1 | Top-3 | Macro F1 | Calibration error (lower is better) |
 |---|---|---|---|---|
-| New model (`models/candidate.pt`, trained on cleaned, cropped data) | 99.45% | 99.90% | 0.992 | 0.003 |
+| New model (`models/experimental/candidate.pt`, trained on cleaned, cropped data) | 99.45% | 99.90% | 0.992 | 0.003 |
 | Current live model | 99.45% | 99.95% | 0.994 | 0.006 |
 
 What this means:
