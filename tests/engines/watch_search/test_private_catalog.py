@@ -72,4 +72,5 @@ def test_private_index_pools_two_views_into_one_unit_row_per_photo(tmp_path, mon
     monkeypatch.setattr(watch_index, "make_encoder", lambda _: Stub())
     index = watch_index.build_private_index(manifest, tmp_path, "stub")
     assert len(index.rows) == 2
+    assert index.storage_dtype == "float16"
     assert np.allclose(index.vectors, [[0.7071, 0.7071]] * 2, atol=1e-3)

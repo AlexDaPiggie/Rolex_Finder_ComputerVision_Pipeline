@@ -73,9 +73,12 @@ def unit_vectors(values):
 
 
 class WatchIndex:
-    def __init__(self, rows, vectors, encoder_id, min_similarity=None):
+    def __init__(self, rows, vectors, encoder_id, min_similarity=None, storage_dtype="float32"):
+        if storage_dtype not in ("float32", "float16"):
+            raise ValueError("storage_dtype must be float32 or float16")
         self.rows = tuple(rows)
-        self.vectors = unit_vectors(vectors)
+        self.storage_dtype = storage_dtype
+        self.vectors = unit_vectors(vectors).astype(storage_dtype)
         if len(self.rows) != len(self.vectors):
             raise ValueError("Gallery rows and embeddings do not align")
         self.encoder_id = encoder_id
@@ -86,7 +89,7 @@ class WatchIndex:
             raise ValueError("At least one result must be requested")
         views = unit_vectors(query)
         # Each reference gets one result, with its highest-scoring configuration/photo.
-        similarities = (views @ self.vectors.T).max(axis=0)
+        similarities = (views @ self.vectors.astype(np.float32).T).max(axis=0)
         candidates = {}
         for index in np.argsort(-similarities, kind="stable"):
             row = self.rows[index]
@@ -113,7 +116,7 @@ class WatchIndex:
             temp_path = Path(temporary.name)
         try:
             np.savez_compressed(temp_path, rows=rows, vectors=self.vectors, encoder=self.encoder_id,
-                                min_similarity=json.dumps(self.min_similarity))
+                                min_similarity=json.dumps(self.min_similarity), storage_dtype=self.storage_dtype)
             temp_path.replace(path)
         finally:
             temp_path.unlink(missing_ok=True)
@@ -122,4 +125,5 @@ class WatchIndex:
     def load(cls, path):
         with np.load(path, allow_pickle=False) as data:
             rows = [GalleryPhoto(**row) for row in json.loads(data["rows"].item())]
-            return cls(rows, data["vectors"], data["encoder"].item(), json.loads(data["min_similarity"].item()))
+            dtype = data["storage_dtype"].item() if "storage_dtype" in data.files else "float32"
+            return cls(rows, data["vectors"], data["encoder"].item(), json.loads(data["min_similarity"].item()), dtype)

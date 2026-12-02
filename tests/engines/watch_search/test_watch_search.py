@@ -183,3 +183,38 @@ def test_catalog_photos_skips_unknown_variant(monkeypatch, tmp_path):
     monkeypatch.setattr(ws, "SEED_CATALOG", seed)
     rows = list(ws.catalog_photos())
     assert [row.reference for row in rows] == ["2"]
+
+
+def _random_index(storage_dtype=None, n=500):
+    rng = np.random.default_rng(0)
+    vectors = rng.normal(size=(n, 768)).astype(np.float32)
+    rows = [GalleryPhoto("B", "M", f"ref{i}", None, {"source_url": "u"}) for i in range(n)]
+    kwargs = {} if storage_dtype is None else {"storage_dtype": storage_dtype}
+    return WatchIndex(rows, vectors, "stub", **kwargs), vectors
+
+
+def test_float16_index_round_trips_and_ranks_like_float32(tmp_path):
+    full, vectors = _random_index()
+    half, _ = _random_index("float16")
+    query = vectors[7:8]
+    expected = [row.reference_key for row, _ in full.rank(query, 5)]
+    assert [row.reference_key for row, _ in half.rank(query, 5)] == expected
+    half.save(tmp_path / "i.npz")
+    loaded = WatchIndex.load(tmp_path / "i.npz")
+    assert loaded.storage_dtype == "float16"
+    assert loaded.vectors.dtype == np.float16
+    assert [row.reference_key for row, _ in loaded.rank(query, 5)] == expected
+
+
+def test_float16_file_is_about_half_the_size(tmp_path):
+    full, _ = _random_index()
+    half, _ = _random_index("float16")
+    full.save(tmp_path / "full.npz")
+    half.save(tmp_path / "half.npz")
+    assert (tmp_path / "half.npz").stat().st_size < 0.65 * (tmp_path / "full.npz").stat().st_size
+
+
+def test_old_index_without_dtype_key_loads_as_float32(tmp_path):
+    full, _ = _random_index(n=5)
+    full.save(tmp_path / "i.npz")
+    assert WatchIndex.load(tmp_path / "i.npz").storage_dtype == "float32"

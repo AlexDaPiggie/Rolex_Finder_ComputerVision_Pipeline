@@ -47,7 +47,7 @@ def build_private_index(manifest, root, encoder_id, pooled=True, split="index"):
         vectors.extend(np.asarray(views[2 * i : 2 * i + 2], dtype=np.float32) for i in range(len(batch)))
     if pooled:
         unit = [v / np.linalg.norm(v, axis=1, keepdims=True) for v in vectors]
-        return WatchIndex(rows, np.stack([v.mean(axis=0) for v in unit]), encoder_id)
+        return WatchIndex(rows, np.stack([v.mean(axis=0) for v in unit]), encoder_id, storage_dtype="float16")
     return WatchIndex([row for row in rows for _ in range(2)], np.concatenate(vectors), encoder_id)
 
 
