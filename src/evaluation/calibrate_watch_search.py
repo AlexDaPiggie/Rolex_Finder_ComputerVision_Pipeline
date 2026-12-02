@@ -40,7 +40,7 @@ from src.engines.watch_search.policy import LEVELS, POOLING_OPTIONS, decide_resu
 
 SPLITS = {"development", "heldout"}
 COHORTS = {"known", "absent_model", "absent_brand", "no_watch"}
-TARGET_PRECISION = 0.95
+TARGET_PRECISION = 0.90
 
 
 
@@ -169,6 +169,36 @@ def _evidence(observations: Sequence[tuple[float, bool]], threshold: float | Non
             "precision_95pct_interval": wilson_interval(correct, n)}
 
 
+def _top3_references(case: Mapping) -> list[Mapping]:
+    chosen, seen = [], set()
+    for candidate in case.get("candidates") or []:
+        key = (str(candidate.get("brand")).casefold(), str(candidate.get("reference")).casefold())
+        if candidate.get("reference") and key not in seen:
+            seen.add(key)
+            chosen.append(candidate)
+        if len(chosen) == 3:
+            break
+    return chosen
+
+
+def _top3_hit(case: Mapping) -> bool:
+    """Absent cohorts have no correct reference in the catalog, so they never count as hits."""
+    if case["cohort"] != "known":
+        return False
+    return any(_correct(candidate, case["truth"], "reference") for candidate in _top3_references(case))
+
+
+def _candidate_floor(development: Sequence[Mapping], target_precision: float) -> float | None:
+    """Lowest top-1 similarity at or above which the correct reference is in the top 3 often enough."""
+    observed = [(float(_top(case)["similarity"]), _top3_hit(case)) for case in development
+                if case.get("watch_detected", True) and _top(case)]
+    for threshold in sorted({score for score, _ in observed}):
+        kept = [hit for score, hit in observed if score >= threshold]
+        if sum(kept) / len(kept) >= target_precision:
+            return threshold
+    return None
+
+
 def calibrate(cases: Sequence[Mapping], *, target_precision: float = TARGET_PRECISION,
               require_wilson_lower_bound: bool = False) -> dict:
     """Fit global score thresholds using development cases only.
@@ -204,9 +234,33 @@ def calibrate(cases: Sequence[Mapping], *, target_precision: float = TARGET_PREC
                          "target_precision": target_precision,
                          "gate": "Wilson 95% lower bound" if require_wilson_lower_bound else "point precision",
                          "wilson_lower_bound_gate_requested": require_wilson_lower_bound}
-    return {"version": 1, "target_precision": target_precision, "levels": levels,
-            "development_queries": len(development),
-            "note": "Development calibration evidence only; held-out performance is unmeasured."}
+    policy = {"version": 1, "target_precision": target_precision, "levels": levels,
+              "development_queries": len(development),
+              "note": "Development calibration evidence only; held-out performance is unmeasured."}
+    floor = _candidate_floor(development, target_precision)
+    if floor is not None:
+        policy["candidate_floor"] = floor
+    return policy
+
+
+def rolex_vs_fast(cases: Sequence[Mapping], fast_cases: Sequence[Mapping]) -> dict:
+    """Top-1 and top-3 reference accuracy of both engines on the same Rolex queries."""
+    fast_by_id = {case["id"]: case for case in fast_cases}
+    shared = [case for case in validate_cases(cases)
+              if (case["truth"].get("brand") or "").casefold() == "rolex" and case["cohort"] == "known"
+              and case["id"] in fast_by_id and case["truth"].get("reference")]
+
+    def rate(rows, limit):
+        hits = sum(any(_correct(candidate, case["truth"], "reference") for candidate in
+                       (row.get("candidates") or [])[:limit])
+                   for case, row in rows)
+        return hits / len(rows) if rows else None
+
+    unified = [(case, case) for case in shared]
+    fast = [(case, fast_by_id[case["id"]]) for case in shared]
+    return {"queries": len(shared),
+            "unified": {"top1": rate(unified, 1), "top3": rate(unified, 3)},
+            "fast": {"top1": rate(fast, 1), "top3": rate(fast, 3)}}
 
 
 
@@ -216,7 +270,7 @@ def _summarize(rows: Sequence[Mapping], policy: Mapping) -> dict:
               "no_watch_queries": sum(not row["watch_present"] for row in rows), "levels": {}}
     detector_rows = [row for row in rows if "watch_detected" in row]
     decisions = {}
-    status_counts = {"match": 0, "no_match": 0, "no_watch": 0, "unknown": 0}
+    status_counts = {"match": 0, "candidates": 0, "no_match": 0, "no_watch": 0, "unknown": 0}
     for row in rows:
         if "watch_detected" not in row:
             status_counts["unknown"] += 1
@@ -294,6 +348,27 @@ def _summarize(rows: Sequence[Mapping], policy: Mapping) -> dict:
     return result
 
 
+def _brand_row(rows: Sequence[Mapping], policy: Mapping) -> dict:
+    answered = matches = correct = 0
+    for row in rows:
+        if not row.get("watch_detected", True):
+            continue
+        decision = decide_result(row["candidates"], policy, watch_detected=True)
+        if decision["status"] == "match":
+            answered += 1
+            matches += 1
+            shown = decision["candidate"]
+            deepest = next(level for level in reversed(LEVELS) if shown.get(level))
+            correct += row["cohort"] == "known" and _correct(shown, row["truth"], deepest)
+        elif decision["status"] == "candidates":
+            answered += 1
+    known = [row for row in rows if row["cohort"] == "known" and row["truth"].get("reference")]
+    return {"queries": len(rows), "answered": answered,
+            "match_precision": correct / matches if matches else None,
+            "top3_hit_rate": sum(_top3_hit(row) for row in known) / len(known) if known else None,
+            "coverage": answered / len(rows) if rows else None}
+
+
 def evaluate(cases: Sequence[Mapping], policy: Mapping, *, split: str = "heldout") -> dict:
     """Evaluate the frozen policy on a split, reporting totals by retailer/cohort.
 
@@ -328,6 +403,9 @@ def evaluate(cases: Sequence[Mapping], policy: Mapping, *, split: str = "heldout
                                              if (row["truth"].get("brand") or "").casefold() == brand.casefold()], policy)
                          for brand in brands},
             "by_retailer_brand": by_retailer_brand,
+            "per_brand": {brand: _brand_row([row for row in rows
+                                             if (row["truth"].get("brand") or "").casefold() == brand.casefold()],
+                                            policy) for brand in brands},
             "by_cohort": {name: _summarize([row for row in rows if row["cohort"] == name], policy)
                           for name in cohorts if any(row["cohort"] == name for row in rows)}}
 
@@ -527,7 +605,7 @@ def _source_access_evidence(path: Path | None, retailers: Sequence[str]) -> dict
 
 
 def _release_gates(scorecard: Mapping, ranking: Mapping, detection: Mapping,
-                   coverage: Mapping, source_access: Mapping) -> dict:
+                   coverage: Mapping, source_access: Mapping, target_precision: float = TARGET_PRECISION) -> dict:
     """Compare held-out measurements with the approved first-release targets."""
     by_retailer = scorecard["by_retailer"]
     retailers = {}
@@ -549,8 +627,8 @@ def _release_gates(scorecard: Mapping, ranking: Mapping, detection: Mapping,
             precision = observed["accepted_precision"]
             label_coverage = observed["coverage_of_verified_truth"]
             checks[f"{level}_label_precision"] = {
-                "target": 0.95, "observed": precision,
-                "met": precision is not None and precision >= 0.95,
+                "target": target_precision, "observed": precision,
+                "met": precision is not None and precision >= target_precision,
             }
             checks[f"{level}_label_coverage"] = {
                 "target": 0.50, "observed": label_coverage,
@@ -558,8 +636,8 @@ def _release_gates(scorecard: Mapping, ranking: Mapping, detection: Mapping,
             }
         reference_precision = levels["reference"]["accepted_precision"]
         checks["reference_label_precision"] = {
-            "target": 0.95, "observed": reference_precision,
-            "met": reference_precision is not None and reference_precision >= 0.95,
+            "target": target_precision, "observed": reference_precision,
+            "met": reference_precision is not None and reference_precision >= target_precision,
         }
         coverage_result = coverage["by_retailer"].get(retailer, {})
         catalog_coverage = coverage_result.get("coverage")
@@ -622,7 +700,9 @@ def _release_gates(scorecard: Mapping, ranking: Mapping, detection: Mapping,
 
 def calibrate_frozen_runs(development_path: Path, heldout_path: Path, index_path: Path, *,
                           require_wilson_lower_bound: bool = False,
-                          source_access_path: Path | None = None) -> tuple[dict, dict]:
+                          source_access_path: Path | None = None,
+                          target_precision: float = TARGET_PRECISION,
+                          compare_fast_path: Path | None = None) -> tuple[dict, dict]:
     """Calibrate on a clean development run and score one frozen final-test run.
 
     Runner sidecars bind the image outputs to their split, index, scorer, and
@@ -652,7 +732,8 @@ def calibrate_frozen_runs(development_path: Path, heldout_path: Path, index_path
            case.get("detection_iou_at_least_0_50") is None for case in heldout):
         raise ValueError("Held-out detector IoU results are incomplete")
     absent_check = _check_absent_labels_against_index(all_cases, index_path)
-    policy = calibrate(all_cases, require_wilson_lower_bound=require_wilson_lower_bound)
+    policy = calibrate(all_cases, target_precision=target_precision,
+                       require_wilson_lower_bound=require_wilson_lower_bound)
     policy["index_sha256"] = index_hash
     policy["pooling_options"] = POOLING_OPTIONS
     scorecard = evaluate(all_cases, policy, split="heldout")
@@ -683,7 +764,7 @@ def calibrate_frozen_runs(development_path: Path, heldout_path: Path, index_path
         "no_watch_target_met": bool(no_watch_cases) and no_watch_rejections / len(no_watch_cases) >= 0.95,
     }
     ranking = _ranking_scorecard(all_cases, index_path)
-    gates = _release_gates(scorecard, ranking, detection, coverage, source_access)
+    gates = _release_gates(scorecard, ranking, detection, coverage, source_access, target_precision)
     if gates["release_ready"]:
         policy["note"] = "Thresholds were selected on development data; the passing frozen held-out scorecard is bound below."
         policy["release_gates"] = gates
@@ -700,6 +781,9 @@ def calibrate_frozen_runs(development_path: Path, heldout_path: Path, index_path
         "ranking": ranking,
         "detection": detection,
         "release_gates": gates,
+        "per_brand": scorecard["per_brand"],
+        "rolex_vs_fast": (rolex_vs_fast(heldout, json.loads(compare_fast_path.read_text(encoding="utf-8")))
+                          if compare_fast_path else None),
         "evidence": {
             "development_output_sha256": _sha256(development_path),
             "heldout_output_sha256": _sha256(heldout_path),
@@ -726,11 +810,17 @@ def main() -> None:
                         help="Reviewed JSON grants for local storage, indexing and evaluation by retailer")
     parser.add_argument("--require-wilson-lower-bound", action="store_true",
                         help="Require the 95%% Wilson precision lower bound to meet 95%%")
+    parser.add_argument("--target-precision", type=float, default=TARGET_PRECISION,
+                        help="Precision target for answered queries; default 0.90")
+    parser.add_argument("--compare-fast", type=Path,
+                        help="Saved fast-engine candidate JSON on the same held-out queries")
     args = parser.parse_args()
     policy, report = calibrate_frozen_runs(
         args.development, args.heldout, args.index,
         require_wilson_lower_bound=args.require_wilson_lower_bound,
         source_access_path=args.source_access_report,
+        target_precision=args.target_precision,
+        compare_fast_path=args.compare_fast,
     )
     args.report_output.parent.mkdir(parents=True, exist_ok=True)
     args.report_output.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

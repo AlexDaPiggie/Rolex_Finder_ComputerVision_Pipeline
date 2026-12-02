@@ -336,11 +336,20 @@ def main() -> None:
     parser.add_argument("--threads", type=int, default=4)
     parser.add_argument("--pool-views", action="store_true", help="Score paired views as their mean for averaged-view NPZ indexes")
     parser.add_argument("--detect", action="store_true", help="Run watch_cropper detector on CPU and record box/IoU evidence")
+    parser.add_argument("--compare-fast", type=Path,
+                        help="Saved fast-engine candidate JSON on the same queries; writes <output>.compare.json")
     args = parser.parse_args()
     _, metadata = run_manifest(args.manifest, args.index, args.output, split=args.split,
                                report_path=args.report, root=args.root, pool_views=args.pool_views,
                                detect=args.detect, threads=args.threads)
     print(json.dumps(metadata, indent=2))
+    if args.compare_fast:
+        from src.evaluation.calibrate_watch_search import rolex_vs_fast
+        comparison = rolex_vs_fast(json.loads(args.output.read_text(encoding="utf-8")),
+                                   json.loads(args.compare_fast.read_text(encoding="utf-8")))
+        args.output.with_suffix(".compare.json").write_text(json.dumps(comparison, indent=2) + "
+", encoding="utf-8")
+        print(json.dumps({"rolex_vs_fast": comparison}, indent=2))
 
 
 if __name__ == "__main__":

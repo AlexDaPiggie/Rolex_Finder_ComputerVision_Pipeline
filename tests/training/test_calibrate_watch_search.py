@@ -355,3 +355,70 @@ def test_frozen_run_calibration_releases_passing_synthetic_fixture(tmp_path):
     assert report["release_gates"]["release_ready"] is True
     assert "release_evidence" in policy
     assert validate_result_policy(policy, index_hash)["index_sha256"] == index_hash
+
+
+def ranked_case(case_id, scores_and_refs, truth_ref, *, split="development", cohort="known", brand="Omega"):
+    cands = [{"rank": i, "brand": brand, "model": "Seamaster", "reference": ref, "similarity": score}
+             for i, (score, ref) in enumerate(scores_and_refs, 1)]
+    return {"id": case_id, "retailer": "Shop", "cohort": cohort, "split": split, "group": case_id,
+            "watch_present": True, "watch_detected": True,
+            "truth": {"brand": brand, "model": "Seamaster", "reference": truth_ref}, "candidates": cands}
+
+
+def test_candidate_floor_meets_top3_target():
+    # high scores: truth is in top 3. Low scores (< 0.5): truth is never in top 3.
+    rows = [ranked_case(f"hi{i}", [(0.8, "A"), (0.7, "B"), (0.6, "C")], "C") for i in range(20)]
+    rows += [ranked_case(f"lo{i}", [(0.4, "A"), (0.3, "B"), (0.2, "C"), (0.1, "D")], "D") for i in range(20)]
+    policy = calibrate(rows, target_precision=0.90)
+    assert 0.4 < policy["candidate_floor"] <= 0.8
+    hits = [r for r in rows if r["candidates"][0]["similarity"] >= policy["candidate_floor"]]
+    assert sum(r["truth"]["reference"] in {c["reference"] for c in r["candidates"][:3]} for r in hits) / len(hits) >= 0.9
+    assert policy["target_precision"] == 0.90
+
+
+def test_candidate_floor_omitted_when_top3_target_never_met():
+    rows = [ranked_case(f"x{i}", [(0.8, "A"), (0.7, "B"), (0.6, "C"), (0.5, "D")], "D") for i in range(10)]
+    assert "candidate_floor" not in calibrate(rows)
+
+
+def test_report_has_per_brand_rows():
+    policy = calibrated_policy()
+    rows = [case("o1", split="heldout", candidate=candidate(0.95)),
+            case("o2", split="heldout", candidate=candidate(0.1)),
+            case("s1", split="heldout", truth={"brand": "Seiko", "model": "5", "reference": "S1"},
+                 candidate=candidate(0.95, brand="Seiko", model="5", reference="S1"))]
+    per_brand = evaluate(rows, policy)["per_brand"]
+    assert set(per_brand) == {"Omega", "Seiko"}
+    assert per_brand["Omega"]["queries"] == 2
+    assert per_brand["Omega"]["match_precision"] == 1.0
+    assert per_brand["Omega"]["top3_hit_rate"] == 1.0
+    assert per_brand["Omega"]["coverage"] == 0.5
+    assert per_brand["Seiko"]["coverage"] == 1.0
+
+
+def test_absent_queries_never_counted_as_correct_matches():
+    policy = calibrated_policy()
+    absent = case("abs", split="heldout", cohort="absent_model", candidate=candidate(0.95))
+    summary = evaluate([absent], policy)["per_brand"]["Omega"]
+    assert summary["match_precision"] == 0.0
+    assert summary["top3_hit_rate"] is None  # no known-reference queries
+    assert summary["answered"] == 1
+
+
+def test_candidates_status_is_counted_not_a_key_error():
+    policy = {"candidate_floor": 0.5, "levels": {l: {"enabled": False, "threshold": None}
+                                                 for l in ("brand", "model", "reference")}}
+    summary = evaluate([case("c", split="heldout", candidate=candidate(0.6))], policy)["overall"]
+    assert summary["detector"]["status_counts"]["candidates"] == 1
+
+
+def test_rolex_vs_fast_compares_top1_and_top3_on_common_queries():
+    from src.evaluation.calibrate_watch_search import rolex_vs_fast
+    unified = [ranked_case("r1", [(0.9, "A"), (0.8, "B")], "B", brand="Rolex"),
+               ranked_case("r2", [(0.9, "A")], "A", brand="Rolex"),
+               ranked_case("o1", [(0.9, "A")], "A")]
+    fast = [ranked_case("r1", [(0.9, "B")], "B", brand="Rolex"), ranked_case("r2", [(0.9, "X")], "A", brand="Rolex")]
+    out = rolex_vs_fast(unified, fast)
+    assert out["queries"] == 2
+    assert out["unified"] == {"top1": 0.5, "top3": 1.0}
+    assert out["fast"] == {"top1": 0.5, "top3": 0.5}
