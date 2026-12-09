@@ -165,6 +165,8 @@ export function useWatchScan() {
 
   async function findWatch() {
     if (!canScan) return;
+    // A sample already shows its saved result; there is nothing to ask the server.
+    if (photo.exampleId) return;
 
     resetScan();
     const id = scanId.current;
@@ -175,7 +177,7 @@ export function useWatchScan() {
       const result = await identifyImage(photo.file);
       if (id !== scanId.current) return;
       setPrediction(result);
-      if (!photo.exampleId) writeSession(RESULT_KEY, JSON.stringify(result));
+      writeSession(RESULT_KEY, JSON.stringify(result));
     } catch (err) {
       if (id === scanId.current) setError({ kind: err.kind ?? "server" });
     } finally {
