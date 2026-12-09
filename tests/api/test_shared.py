@@ -2,13 +2,12 @@ import pytest
 from fastapi import HTTPException
 from fastapi.testclient import TestClient
 
-from src.api import fast_app, standard_app, watch_search_app
+from src.api import fast_app, standard_app
 from src.api.shared import MAX_BYTES, read_upload
 
 APPS = [
     pytest.param(standard_app.app, "/predict", id="standard"),
     pytest.param(fast_app.app, "/predict", id="fast"),
-    pytest.param(watch_search_app.app, "/identify", id="watch"),
 ]
 
 
@@ -25,17 +24,6 @@ def test_cors_rejects_unknown_origin(app, path):
     reply = TestClient(app).options(path, headers={
         "Origin": "https://evil.example", "Access-Control-Request-Method": "POST"})
     assert "access-control-allow-origin" not in reply.headers
-
-
-def test_cors_allows_configured_watch_origin(monkeypatch):
-    monkeypatch.setenv("WATCH_ORIGINS", "https://finder.example")
-    from fastapi import FastAPI
-    from src.api.shared import add_cors
-    app = FastAPI()
-    add_cors(app)
-    reply = TestClient(app).options("/x", headers={
-        "Origin": "https://finder.example", "Access-Control-Request-Method": "POST"})
-    assert reply.headers.get("access-control-allow-origin") == "https://finder.example"
 
 
 @pytest.mark.parametrize("app,path", APPS)

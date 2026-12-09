@@ -1,4 +1,4 @@
-"""Wire contracts for the three HTTP applications.
+"""Wire contracts for the two HTTP applications.
 
 These models document responses without filtering route output. Fields that are
 only produced by a particular engine or outcome are optional; extra fields are
@@ -65,45 +65,3 @@ class StandardHealth(WireModel):
 
 class FastHealth(StandardHealth):
     container: str
-
-
-class PhotoAttribution(WireModel):
-    src: str | None = None
-    source_url: str | None = None
-    credit: str | None = None
-    license: str | None = None
-    license_url: str | None = None
-    modifications: str | None = None
-
-
-class WatchCandidate(WireModel):
-    brand: str | None = None
-    model: str | None = None
-    reference: str | None = None
-    photo: PhotoAttribution | None = None
-
-
-class LocalWatchResult(WireModel):
-    status: Literal["match", "candidates", "no_match", "no_watch"]
-    provider: Literal["local"]
-    candidate: WatchCandidate | None
-    candidates: list[WatchCandidate] = []
-
-
-class ProviderWatchResult(WireModel):
-    status: Literal["closest_catalog_matches", "no_confident_match"]
-    provider: Literal["watchid"]
-    detected: dict[str, str | None]
-    candidates: list[WatchCandidate]
-    experimental: bool
-
-
-class WatchHealth(WireModel):
-    status: Literal["ok", "degraded"]
-    search_available: bool
-    result_policy_ready: bool
-    encoder: str
-
-
-class WatchCapabilities(WireModel):
-    watchid: bool

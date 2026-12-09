@@ -1,1 +1,0 @@
-"""SwissWatchExpo collection workflow."""

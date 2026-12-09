@@ -12,7 +12,7 @@ from src.detection.watch_cropper import crop_watch_stages
 from src.api.preprocessing_preview import build_steps, encode_data_url
 from src.api.contracts import ErrorResponse, StandardHealth, StandardRolexPrediction
 from src.api.rolex_response import no_watch_response
-from src.api.image_upload import decode_rolex_upload as decode_image
+from src.api.image_upload import decode_upload as decode_image
 from src.api.shared import add_cors, read_upload
 from src.engines.common.timing import STARTUP, timed
 from src.engines.standard.runtime import (

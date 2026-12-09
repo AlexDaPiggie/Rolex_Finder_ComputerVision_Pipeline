@@ -14,10 +14,7 @@ Rebuilt from plans 1-3 in `docs/superpowers/plans/`. Items 1-13 follow plan 1 nu
 8. Missing family model gives `NoneType` call, no clear error. Status: fixed in plan 1
 9. No-watch response hardcodes 15 families, misses new ones (landdweller). Status: fixed in plan 1
 10. Env vars (`ORT_THREADS`, `SIGLIP_ONNX`) read at import time, tests set env too late. Status: fixed in plan 3
-11. Watch result policy file re-read on every request. Status: fixed in plan 1
-12. Failed watch index load retried on every request. Status: fixed in plan 1
 13. Variant status rule copied 3 times with drift risk. Status: fixed in plan 1
-14. `catalog_photos` raises `KeyError` on unknown variant id in legacy index. Status: fixed in plan 1
 15. 34 unused imports and dead variables, no lint gate (`tests/test_lint.py`). Status: fixed in plan 1
 16. `class_mapping.json` sorted-by-index idiom copied 7 times (`src/training/names.py`). Status: fixed in plan 3
 
@@ -28,15 +25,15 @@ Rebuilt from plans 1-3 in `docs/superpowers/plans/`. Items 1-13 follow plan 1 nu
 3. Shared catalog JSON and gallery photos live in `front_end`, backend reads the front end. Status: fixed in plan 3
 4. Settings and `os.getenv` scattered over `src` (`src/config.py`, `tests/test_config.py`). Status: fixed in plan 3
 5. Runtime code split between `inference` and `identify` by layer, not by engine. Status: fixed in plan 3
-6. CORS and upload handling copied in three apps (`src/api/shared.py`). Status: fixed in plan 3
+6. CORS and upload handling copied in every app (`src/api/shared.py`). Status: fixed in plan 3
 7. Experimental models mixed with production models, no engine list (`src/engines/registry.py`). Status: fixed in plan 3
 8. Benchmark scripts mixed with results under `benchmarks`. Status: fixed in plan 3
 
 ## Proposed structure
 
 - `src/config.py`: one `get_settings()`, paths and env.
-- `src/engines/{standard,fast,watch_search,common}/`: runtime and logic per engine, no cross imports.
-- `src/api/`: thin apps `standard_app.py`, `fast_app.py`, `watch_search_app.py`, plus `shared.py` and `contracts.py`.
+- `src/engines/{standard,fast,common}/`: runtime and logic per engine, no cross imports.
+- `src/api/`: thin apps `standard_app.py`, `fast_app.py`, plus `shared.py` and `contracts.py`.
 - `assets/`: shared catalog JSON and `assets/gallery/`, copied into the front end at build.
 - `models/`: production artifacts; `models/experimental/` for the rest.
 - `deploy/`: production deploy files only. `experiments/{scripts,results,modal}/`.
@@ -56,3 +53,4 @@ Deleted by plan 2 or 3, kept here for history. Not path-checked.
 - `src/api/main.py`, `src/api/fast.py`, `modal_app.py`, `modal_fast.py`: shims.
 - `src/inference/rolex_standard_runtime.py`, `src/identify/fast_identify.py`: moved into `src/engines`.
 - `docs/workflow_inventory.md`: stale reference.
+- Multi-brand watch search (engine, collectors, evaluation): moved to its own project, with its bug items 11, 12 and 14.

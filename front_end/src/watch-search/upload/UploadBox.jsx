@@ -5,9 +5,9 @@ import "../status/States.css";
 import ExamplePicker from "../examples/ExamplePicker";
 
 function UploadBox({
-  image, fileName, canScan, activeExample, localError, isScanning, searchMode,
-  canSearchCatalog, serverState, inputRef, selectImage, pickExample, removeImage,
-  findWatch, changeSearchMode,
+  image, fileName, canScan, activeExample, localError, isScanning,
+  serverState, inputRef, selectImage, pickExample, removeImage,
+  findWatch,
 }) {
   const [dragging, setDragging] = useState(false);
 
@@ -31,19 +31,10 @@ function UploadBox({
   return (
     <div className="upload-box">
       <h1 className="logo">
-    <span>{searchMode !== "rolex" ? "WATCH" : "ROLEX"}</span>
-    Finder
-</h1>
+        <span>ROLEX</span>
+        Finder
+      </h1>
 
-      {canSearchCatalog && (
-        <label className="watch-search-mode">
-          Search catalog
-          <select value={searchMode} disabled={isScanning} onChange={(event) => changeSearchMode(event.target.value)}>
-            <option value="all">Local pilot catalog</option>
-            <option value="rolex">Rolex only</option>
-          </select>
-        </label>
-      )}
       <div
         className={`drop-zone${dragging ? " dragging" : ""}`}
         onDragOver={(e) => {
@@ -123,11 +114,11 @@ function UploadBox({
           {localError}
         </p>
       )}
-      {searchMode === "rolex" && serverState !== "ready" && !isScanning && (
+      {serverState !== "ready" && !isScanning && (
         <p className="server-note">The server is waking up. The first scan can take up to 45 seconds.</p>
       )}
 
-      <ExamplePicker onPick={pickExample} activeId={activeExample} includeCasio={searchMode !== "rolex"} />
+      <ExamplePicker onPick={pickExample} activeId={activeExample} />
     </div>
   );
 }

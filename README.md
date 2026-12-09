@@ -4,8 +4,6 @@ An web-appp to identify Rolex watches for raw user upload of images. The pipelin
 
 I built this project because I love for watches, I built a ML pipeline to detect Rolex elegant timepieces; and my friend created a beautiful web interface for it. 
 
-The local **Watch Finder** pilot searches Rolex, Omega, Seiko, Casio and Citizen photos from the same upload interface. See the [multi-brand implementation plan](docs/research/research_notes/watch-search/PLAN.md) for setup, catalog provenance and evaluation.
-
 ## Authors
 | **Phong Nguyen (Alex)** | **Huy Phan (Hertzy)** |
 |---|---|

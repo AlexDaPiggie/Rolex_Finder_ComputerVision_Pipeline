@@ -9,30 +9,11 @@ function invalidResponse() {
 
 // These kinds are the UI contract. The original payload remains available to
 // the existing result panels, including optional engine-specific fields.
-export function normalizeResult(result, mode) {
-  if (mode === "rolex") {
-    if (!result?.predicted_class || !result?.probabilities) throw invalidResponse();
-    const kind = result.predicted_class === NO_WATCH ? "no_watch"
-      : result.unknown_watch ? "unknown_watch" : "rolex_match";
-    return { kind, data: result };
-  }
-  if (mode === "watchid") {
-    if (result?.provider !== "watchid" || !Array.isArray(result.candidates) || result.candidates.length > 1) {
-      throw invalidResponse();
-    }
-    return { kind: result.candidates.length ? "catalog_match" : "catalog_no_match", data: result };
-  }
-  const states = { match: "catalog_match", candidates: "catalog_candidates", no_match: "catalog_no_match", no_watch: "catalog_no_watch" };
-  if (result?.provider !== "local" || !Object.hasOwn(states, result.status) ||
-      !Object.prototype.hasOwnProperty.call(result, "candidate") ||
-      (result.status === "match" ? !result.candidate : result.candidate !== null)) {
-    throw invalidResponse();
-  }
-  if (result.status === "candidates" &&
-      (!Array.isArray(result.candidates) || result.candidates.length < 1 || result.candidates.length > 3)) {
-    throw invalidResponse();
-  }
-  return { kind: states[result.status], data: result };
+export function normalizeResult(result) {
+  if (!result?.predicted_class || !result?.probabilities) throw invalidResponse();
+  const kind = result.predicted_class === NO_WATCH ? "no_watch"
+    : result.unknown_watch ? "unknown_watch" : "rolex_match";
+  return { kind, data: result };
 }
 
 async function request(url, options = {}, parseJson = false) {
@@ -56,12 +37,11 @@ async function request(url, options = {}, parseJson = false) {
   }
 }
 
-export async function identifyImage(file, mode) {
+export async function identifyImage(file) {
   const body = new FormData();
   body.append("file", file);
-  if (mode === "watchid") body.append("mode", "watchid");
-  const payload = await request(mode === "rolex" ? apiConfig.predict : apiConfig.identify, { method: "POST", body }, true);
-  return normalizeResult(payload, mode);
+  const payload = await request(apiConfig.predict, { method: "POST", body }, true);
+  return normalizeResult(payload);
 }
 
 export async function rolexHealth() {
@@ -71,9 +51,4 @@ export async function rolexHealth() {
   } catch {
     return false;
   }
-}
-
-export async function watchCapabilities() {
-  if (!apiConfig.capabilities) return null;
-  return request(apiConfig.capabilities, {}, true);
 }

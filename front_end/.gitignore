@@ -10,16 +10,14 @@ lerna-debug.log*
 node_modules
 dist
 dist-ssr
-public-demo/
 
-# Copied from ../assets by package_watch_demo.py --sync
+# Copied from ../assets by src/scripts/sync_front_end_assets.py
 src/data/variantPhotos.json
 src/data/referencePhotoMatches.json
 public/variants/
 public/variant_gallery/
 public/reference_gallery/
 public/reference_previews/
-public/watch-catalog/
 *.local
 
 # Editor directories and files

@@ -44,22 +44,3 @@ def test_registry_paths_exist():
 
 def test_experimental_models_are_separated():
     assert not (ROOT / "models/candidate.pt").exists()
-    assert not list((ROOT / "models").glob("watch_search_demo*"))
-
-
-def test_watch_search_is_listed_with_deploy_file():
-    from src.config import get_settings
-
-    engine = ENGINES["watch_search"]
-    settings = get_settings()
-    assert engine.status == "production"
-    assert engine.deploy == "deploy/Dockerfile.watch_search"
-    assert (ROOT / engine.deploy).is_file()
-    assert {settings.watch_index, settings.watch_result_policy, settings.siglip_onnx} <= set(engine.artifacts)
-    assert all(path in ARTIFACT_SOURCES for path in engine.artifacts)
-
-
-def test_watch_dockerfile_never_copies_private_data_into_an_image():
-    text = (ROOT / "deploy/Dockerfile.watch_search").read_text(encoding="utf-8")
-    assert "front_end" not in text
-    assert "data/" not in text

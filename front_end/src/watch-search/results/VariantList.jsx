@@ -2,7 +2,6 @@ import { useState } from "react";
 import "./VariantList.css";
 import variantPhotos from "../../data/variantPhotos.json";
 import referencePhotoMatches from "../../data/referencePhotoMatches.json";
-import { isApprovedDemoPhoto } from "../../utils/demoAssets";
 
 const photoDirectories = { variant: "variant_gallery", variants: "variants", preview: "reference_previews" };
 
@@ -12,14 +11,12 @@ const searchUrl = (model, ref) =>
 // The backend may pick the gallery photo closest to the visitor's watch; otherwise show the fixed one.
 function variantPhoto(id, closest) {
   if (closest) {
-    const src = `/variant_gallery/${closest.file}`;
-    return isApprovedDemoPhoto(src) ? { src, page: closest.page, credit: closest.credit } : null;
+    return { src: `/variant_gallery/${closest.file}`, page: closest.page, credit: closest.credit };
   }
   const photo = variantPhotos[id];
   if (!photo) return null;
   const credit = photo.web ? `Photo: ${photo.author}` : `${photo.author}, ${photo.licence}`;
-  const src = `/variants/${photo.file}`;
-  return isApprovedDemoPhoto(src) ? { src, page: photo.page, credit, reference: photo.reference } : null;
+  return { src: `/variants/${photo.file}`, page: photo.page, credit, reference: photo.reference };
 }
 
 function referencePhotos(match) {
@@ -72,8 +69,7 @@ function Variant({ match, refs, best }) {
   const [failedSrc, setFailedSrc] = useState(null);
   const current = refs.find(({ ref }) => ref === picked) ?? refs[0];
   const exact = current?.photo;
-  const candidateSrc = exact && (exact.src ?? `/${photoDirectories[exact.gallery] ?? "reference_gallery"}/${exact.file}`);
-  const src = isApprovedDemoPhoto(candidateSrc) ? candidateSrc : null;
+  const src = exact && (exact.src ?? `/${photoDirectories[exact.gallery] ?? "reference_gallery"}/${exact.file}`);
   const showingReference = Boolean(src && src !== failedSrc);
   const preview = variantPhoto(match.id, current ? null : match.photo);
   const photo = showingReference ? { ...exact, src } : preview;

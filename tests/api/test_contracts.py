@@ -4,10 +4,9 @@ from io import BytesIO
 from fastapi.testclient import TestClient
 from PIL import Image
 
-from src.api import fast_app as fast, standard_app as main, watch_search_app as watch_search
+from src.api import fast_app as fast, standard_app as main
 from src.api.contracts import (
-    ErrorResponse, FastHealth, FastRolexPrediction, LocalWatchResult,
-    ProviderWatchResult, StandardHealth, StandardRolexPrediction, WatchHealth,
+    ErrorResponse, FastHealth, FastRolexPrediction, StandardHealth, StandardRolexPrediction,
 )
 
 
@@ -37,21 +36,6 @@ def test_rolex_contracts_preserve_optional_and_engine_specific_fields():
     assert_wire(StandardHealth, {"status": "ok", "startup_timings_ms": {}})
     assert_wire(FastHealth, {"status": "ok", "container": "123", "startup_timings_ms": {}})
     assert_wire(ErrorResponse, {"detail": "Upload a readable image"})
-
-
-def test_watch_contracts_cover_local_provider_and_degraded_health():
-    for status, candidate in [("match", {"brand": "Omega", "model": "Seamaster"}),
-                              ("no_match", None), ("no_watch", None)]:
-        assert_wire(LocalWatchResult, {"provider": "local", "status": status, "candidate": candidate})
-    assert_wire(ProviderWatchResult, {"provider": "watchid", "status": "no_confident_match",
-        "detected": {"brand": None, "model": None}, "candidates": [], "experimental": True})
-    assert_wire(WatchHealth, {"status": "degraded", "search_available": False,
-                             "result_policy_ready": False, "encoder": "siglip"})
-
-
-def test_contract_accepts_candidates():
-    assert_wire(LocalWatchResult, {"provider": "local", "status": "candidates", "candidate": None,
-                                   "candidates": [{"brand": "Omega", "model": "Seamaster", "reference": "1"}]})
 
 
 def test_fast_route_no_watch_and_invalid_image_without_model_download(monkeypatch):
@@ -99,22 +83,9 @@ def test_fast_route_identifies_watch_without_model_download(monkeypatch):
     assert_wire(FastRolexPrediction, response.json())
 
 
-def test_watch_search_http_maps_invalid_and_unavailable_inputs(monkeypatch):
-    client = TestClient(watch_search.app)
-    invalid = client.post("/identify", files={"file": ("bad.png", b"bad", "image/png")})
-    assert invalid.status_code == 400
-    assert_wire(ErrorResponse, invalid.json())
-    monkeypatch.setattr(watch_search, "watchid_settings", lambda: None)
-    unavailable = client.post("/identify", data={"mode": "watchid"},
-                              files={"file": ("image.png", image_bytes(), "image/png")})
-    assert unavailable.status_code == 503
-    assert_wire(ErrorResponse, unavailable.json())
-
-
 def test_applications_publish_distinct_contracts_without_initializing_models():
     for app, endpoint, schema in [(main.app, "/predict", "StandardRolexPrediction"),
-                                  (fast.app, "/predict", "FastRolexPrediction"),
-                                  (watch_search.app, "/identify", "LocalWatchResult")]:
+                                  (fast.app, "/predict", "FastRolexPrediction")]:
         spec = app.openapi()
         assert endpoint in spec["paths"]
         assert schema in spec["components"]["schemas"]

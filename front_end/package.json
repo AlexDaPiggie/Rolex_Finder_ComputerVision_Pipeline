@@ -4,8 +4,8 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "prebuild": "python ../src/scripts/package_watch_demo.py --sync --stage public-demo",
-    "predev": "python ../src/scripts/package_watch_demo.py --sync",
+    "prebuild": "python ../src/scripts/sync_front_end_assets.py",
+    "predev": "python ../src/scripts/sync_front_end_assets.py",
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",

@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { identifyImage, normalizeResult } from "../api/client";
-import { apiConfig } from "../api/config";
 
 const MAX_BYTES = 15 * 1024 * 1024;
 const IMAGE_KEY = "rolex_image";
@@ -44,18 +43,11 @@ function restorePrediction() {
   try {
     const saved = JSON.parse(readSession(RESULT_KEY));
     if (!saved || !readSession(IMAGE_KEY)) return null;
-    if (saved.kind && saved.data) return saved;
-    const mode = saved.provider === "watchid" ? "watchid" : saved.provider === "local" ? "all" : "rolex";
-    return normalizeResult(saved, mode);
+    // A saved catalog result from the multi-brand pilot has no Rolex fields and is dropped.
+    return normalizeResult(saved.kind && saved.data ? saved.data : saved);
   } catch {
     return null;
   }
-}
-
-function initialSearchMode(prediction) {
-  const kind = prediction?.kind;
-  const rolexResult = kind?.startsWith("rolex") || kind === "no_watch" || kind === "unknown_watch";
-  return apiConfig.identify && !rolexResult ? "all" : "rolex";
 }
 
 function readImage(file) {
@@ -81,7 +73,6 @@ if (performance.getEntriesByType("navigation")[0]?.type === "reload") {
 export function useWatchScan() {
   const [photo, setPhoto] = useState(restorePhoto);
   const [prediction, setPrediction] = useState(restorePrediction);
-  const [searchMode, setSearchMode] = useState(() => initialSearchMode(prediction));
   const [isScanning, setIsScanning] = useState(false);
   const [error, setError] = useState(null);
   const [localError, setLocalError] = useState("");
@@ -153,11 +144,11 @@ export function useWatchScan() {
   async function pickExample(example) {
     const sample = {
       image: example.image,
-      name: `Sample: ${example.label ?? example.id.replaceAll("_", " ")}`,
+      name: `Sample: ${example.id.replaceAll("_", " ")}`,
       exampleId: example.id,
     };
     const id = startSelection(sample);
-    if (searchMode === "rolex") setPrediction(normalizeResult(example.result, "rolex"));
+    setPrediction(normalizeResult(example.result));
 
     try {
       const response = await fetch(example.image);
@@ -181,7 +172,7 @@ export function useWatchScan() {
     setLocalError("");
 
     try {
-      const result = await identifyImage(photo.file, searchMode);
+      const result = await identifyImage(photo.file);
       if (id !== scanId.current) return;
       setPrediction(result);
       if (!photo.exampleId) writeSession(RESULT_KEY, JSON.stringify(result));
@@ -192,22 +183,16 @@ export function useWatchScan() {
     }
   }
 
-  function changeSearchMode(mode) {
-    setSearchMode(mode);
-    resetScan();
-  }
-
   return {
-    prediction, isScanning, error, searchMode, showAnyway, findWatch,
+    prediction, isScanning, error, showAnyway, findWatch,
     showUnknownResult: () => setShowAnyway(true),
     upload: {
       image: photo?.image,
       fileName: photo?.name,
       activeExample: photo?.exampleId,
-      canScan, localError, isScanning, searchMode, selectImage, pickExample,
+      canScan, localError, isScanning, selectImage, pickExample,
       removeImage: () => startSelection(null),
-      findWatch, changeSearchMode,
-      canSearchCatalog: Boolean(apiConfig.identify),
+      findWatch,
     },
   };
 }
