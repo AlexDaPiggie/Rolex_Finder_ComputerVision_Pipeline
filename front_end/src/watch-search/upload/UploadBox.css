@@ -94,12 +94,19 @@
 
 .browse-btn:hover { background: #DBB255; }
 
+/* one frame, not two: with a photo the dashed-in drop area steps back */
+.drop-zone.has-image { border-color: transparent; background: none; }
+.drop-zone.has-image.dragging { border-color: #DBB255; }
+
 .preview-image {
-    width: min(250px, 72%);
+    width: min(262px, 76%);
     aspect-ratio: 1;
     object-fit: cover;
-    border-radius: 2px;
-    border: 1px solid rgba(219,178,85,.5);
+    padding: 10px;
+    background: #fff;
+    outline: 1px solid rgba(219,178,85,.7);
+    outline-offset: 5px;
+    animation: settle 420ms cubic-bezier(.16,1,.3,1) both;
 }
 
 .filename {
@@ -172,4 +179,14 @@
     .drop-zone { min-height: 220px; }
     .browse-btn, .find-btn { padding: 14px 22px; }
     .image-actions { width: 100%; justify-content: center; flex-wrap: wrap; }
+}
+
+.browse-btn, .find-btn { transition: background .2s ease, transform .12s ease; }
+.browse-btn:active, .find-btn:enabled:active { transform: translateY(1px); }
+.sample img { transition: border-color .2s ease, transform .3s cubic-bezier(.16,1,.3,1); }
+.sample:hover img { transform: translateY(-3px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .preview-image { animation: none; }
+  .sample:hover img { transform: none; }
 }

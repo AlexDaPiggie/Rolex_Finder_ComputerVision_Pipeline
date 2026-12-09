@@ -6,7 +6,7 @@ import VariantList from "./VariantList";
 import ProbabilityTable from "./ProbabilityTable";
 import { displayName, formatPct, confidenceLevel, closeCall, VERDICT } from "../../utils/format";
 
-function PredictionPanel({ prediction }) {
+function PredictionPanel({ prediction, image }) {
   const matches = (prediction.variant_candidates ?? []).map((candidate) => ({
     id: candidate.id,
     model: candidate.display_name,
@@ -22,6 +22,7 @@ function PredictionPanel({ prediction }) {
   const modelName = displayName(prediction.predicted_class);
   const level = confidenceLevel(prediction.confidence);
   const close = closeCall(probabilities);
+  const others = probabilities.filter((item) => item.key !== prediction.predicted_class);
 
   return (
     <div className="prediction-wrapper">
@@ -40,9 +41,9 @@ function PredictionPanel({ prediction }) {
         </p>
       )}
 
-      {matches.length > 0 && <VariantList matches={matches} note={prediction.variant_note} />}
+      {matches.length > 0 && <VariantList matches={matches} note={prediction.variant_note} image={image} />}
 
-      {probabilities.length > 0 && <ProbabilityTable probabilities={probabilities} />}
+      {others.length > 0 && <ProbabilityTable probabilities={others} />}
 
       <p className="disclaimer">
         Unofficial tool, not affiliated with Rolex. It estimates the model from a photo and does not

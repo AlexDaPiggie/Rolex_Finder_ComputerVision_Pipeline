@@ -1,24 +1,30 @@
 .prediction-header {
   display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 16px;
-  padding-bottom: 14px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  padding-bottom: 16px;
   border-bottom: 1px solid #DED8CA;
 }
 
 .prediction-model {
   font-family: "Tienne", serif;
-  font-size: clamp(44px, 5vw, 60px);
+  font-size: clamp(38px, 5vw, 60px);
   font-weight: 400;
   letter-spacing: -0.5px;
   line-height: 1;
   color: #1E1E1E;
 }
 
+/* the verdict is stamped like a certificate line: gold double edge */
 .confidence {
   font-family: "Tienne", serif;
-  font-size: 22px;
+  font-size: 18px;
   color: #0B3A2D;
   white-space: nowrap;
+  padding: 7px 16px;
+  border: 1px solid #B8923A;
+  outline: 1px solid rgba(184, 146, 58, 0.4);
+  outline-offset: 3px;
+  margin-right: 4px;
 }

@@ -36,7 +36,7 @@ function UploadBox({
       </h1>
 
       <div
-        className={`drop-zone${dragging ? " dragging" : ""}`}
+        className={`drop-zone${image ? " has-image" : ""}${dragging ? " dragging" : ""}`}
         onDragOver={(e) => {
           e.preventDefault();
           setDragging(true);

@@ -1,11 +1,17 @@
-.prediction-wrapper{
-    width:100%;
-    max-width:980px;
+.prediction-wrapper {
+  width: 100%;
+  max-width: 980px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
 
-    display:flex;
-    flex-direction:column;
+/* A new result arrives top to bottom: name, then the comparison, then the rest. */
+.prediction-wrapper > * { animation: settle 480ms cubic-bezier(.16,1,.3,1) both; }
+.prediction-wrapper > :nth-child(2) { animation-delay: 70ms; }
+.prediction-wrapper > :nth-child(3) { animation-delay: 140ms; }
+.prediction-wrapper > :nth-child(n + 4) { animation-delay: 200ms; }
 
-    gap:18px;
-
-    padding:0;
+@media (prefers-reduced-motion: reduce) {
+  .prediction-wrapper > * { animation: none; }
 }

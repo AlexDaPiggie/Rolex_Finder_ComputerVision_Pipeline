@@ -1,24 +1,31 @@
-.probability-table { margin-top: 8px; }
+.probability-table { max-width: 520px; margin-top: 8px; }
 
 .probability-table h2 {
   font-family: "Tienne", serif;
-  font-size: 22px;
+  font-size: 18px;
   font-weight: 400;
   color: #1E1E1E;
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 
-.probability-table table { width: 100%; border-collapse: collapse; border-top: 1px solid #DED8CA; }
+.probability-table p { font-size: 15px; color: #4a5750; }
+.probability-table p + ul { margin-top: 8px; }
 
-.probability-table th {
-  padding: 10px 0;
-  text-align: left;
-  font-size: 14px;
-  font-weight: 500;
-  color: #6b7b74;
-  border-bottom: 1px solid #DED8CA;
+.probability-table ul { list-style: none; }
+
+.probability-table li {
+  display: grid;
+  grid-template-columns: 11em minmax(0, 1fr) 3.5em;
+  align-items: center;
+  gap: 14px;
+  padding: 7px 0;
+  font-size: 15px;
 }
 
-.probability-table td { padding: 10px 0; font-size: 16px; border-bottom: 1px solid #ECE8E2; }
-.probability-table td:last-child, .probability-table th:last-child { text-align: right; }
-.probability-table .top-probability td { font-weight: 600; color: #0B2F23; }
+.score-track { height: 4px; background: #E6DFCD; }
+.score-track span { display: block; height: 100%; min-width: 2px; background: #0B2F23; }
+.score-value { text-align: right; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 520px) {
+  .probability-table li { grid-template-columns: 8em minmax(0, 1fr) 3.5em; gap: 10px; }
+}

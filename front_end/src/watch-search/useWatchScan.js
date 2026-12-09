@@ -1,39 +1,45 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { identifyImage, normalizeResult } from "../api/client";
+import { displayName } from "../utils/format";
 
 const MAX_BYTES = 15 * 1024 * 1024;
 const IMAGE_KEY = "rolex_image";
 const NAME_KEY = "rolex_filename";
 const RESULT_KEY = "rolex_prediction";
+const EXAMPLE_KEY = "rolex_example";
+// localStorage holds about 5 MB, so larger photos are saved as a smaller copy.
+const MAX_SAVED_CHARS = 2_000_000;
+const SAVED_EDGE = 1600;
 
-function readSession(key) {
+function readSaved(key) {
   try {
-    return sessionStorage.getItem(key);
+    return localStorage.getItem(key);
   } catch {
     return null;
   }
 }
 
-function writeSession(key, value) {
+function writeSaved(key, value) {
   try {
-    if (value === null) sessionStorage.removeItem(key);
-    else sessionStorage.setItem(key, value);
+    if (value === null) localStorage.removeItem(key);
+    else localStorage.setItem(key, value);
   } catch {
     // The current scan remains usable when storage is blocked or full.
   }
 }
 
 function restorePhoto() {
-  const image = readSession(IMAGE_KEY);
+  const image = readSaved(IMAGE_KEY);
   if (!image) return null;
 
-  const name = readSession(NAME_KEY) || "Pasted image";
+  const name = readSaved(NAME_KEY) || "Pasted image";
   try {
     const [header, encoded] = image.split(",");
     const type = header.match(/^data:(image\/[^;]+);base64$/)?.[1];
     if (!type) return null;
     const bytes = Uint8Array.from(atob(encoded), (character) => character.charCodeAt(0));
-    return { image, name, file: new File([bytes], name, { type }) };
+    const exampleId = readSaved(EXAMPLE_KEY) || undefined;
+    return { image, name, exampleId, file: new File([bytes], name, { type }) };
   } catch {
     return null;
   }
@@ -41,8 +47,8 @@ function restorePhoto() {
 
 function restorePrediction() {
   try {
-    const saved = JSON.parse(readSession(RESULT_KEY));
-    if (!saved || !readSession(IMAGE_KEY)) return null;
+    const saved = JSON.parse(readSaved(RESULT_KEY));
+    if (!saved || !readSaved(IMAGE_KEY)) return null;
     // A saved catalog result from the multi-brand pilot has no Rolex fields and is dropped.
     return normalizeResult(saved.kind && saved.data ? saved.data : saved);
   } catch {
@@ -60,14 +66,27 @@ function readImage(file) {
 }
 
 function clearStoredPhoto() {
-  writeSession(IMAGE_KEY, null);
-  writeSession(NAME_KEY, null);
+  writeSaved(IMAGE_KEY, null);
+  writeSaved(NAME_KEY, null);
+  writeSaved(EXAMPLE_KEY, null);
 }
 
-// Navigation within the app keeps the scan. Reloading starts a fresh session.
-if (performance.getEntriesByType("navigation")[0]?.type === "reload") {
-  clearStoredPhoto();
-  writeSession(RESULT_KEY, null);
+async function shrinkImage(image) {
+  if (image.length <= MAX_SAVED_CHARS) return image;
+
+  const source = new Image();
+  source.src = image;
+  await source.decode();
+
+  const scale = Math.min(1, SAVED_EDGE / Math.max(source.naturalWidth, source.naturalHeight));
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.round(source.naturalWidth * scale);
+  canvas.height = Math.round(source.naturalHeight * scale);
+  const context = canvas.getContext("2d");
+  context.fillStyle = "#fff"; // JPEG has no transparency
+  context.fillRect(0, 0, canvas.width, canvas.height);
+  context.drawImage(source, 0, 0, canvas.width, canvas.height);
+  return canvas.toDataURL("image/jpeg", 0.85);
 }
 
 export function useWatchScan() {
@@ -86,7 +105,7 @@ export function useWatchScan() {
     setError(null);
     setPrediction(null);
     setShowAnyway(false);
-    writeSession(RESULT_KEY, null);
+    writeSaved(RESULT_KEY, null);
   }, []);
 
   const startSelection = useCallback((nextPhoto) => {
@@ -96,6 +115,18 @@ export function useWatchScan() {
     setPhoto(nextPhoto);
     return ++selectionId.current;
   }, [resetScan]);
+
+  const savePhoto = useCallback(async (id, image, name, exampleId = null) => {
+    try {
+      const saved = await shrinkImage(image);
+      if (id !== selectionId.current) return;
+      writeSaved(IMAGE_KEY, saved);
+      writeSaved(NAME_KEY, name);
+      writeSaved(EXAMPLE_KEY, exampleId);
+    } catch {
+      // The current scan remains usable when the copy cannot be made.
+    }
+  }, []);
 
   const selectImage = useCallback(async (file) => {
     if (!file.type.startsWith("image/")) {
@@ -113,14 +144,13 @@ export function useWatchScan() {
       const image = await readImage(file);
       if (id !== selectionId.current) return;
       setPhoto({ image, name, file });
-      writeSession(IMAGE_KEY, image);
-      writeSession(NAME_KEY, name);
+      savePhoto(id, image, name);
     } catch {
       if (id === selectionId.current) {
         setLocalError("That file could not be read. Choose another photo.");
       }
     }
-  }, [startSelection]);
+  }, [startSelection, savePhoto]);
 
   useEffect(() => {
     function handlePaste(event) {
@@ -144,11 +174,13 @@ export function useWatchScan() {
   async function pickExample(example) {
     const sample = {
       image: example.image,
-      name: `Sample: ${example.id.replaceAll("_", " ")}`,
+      name: `Sample: ${displayName(example.id)}`,
       exampleId: example.id,
     };
     const id = startSelection(sample);
-    setPrediction(normalizeResult(example.result));
+    const result = normalizeResult(example.result);
+    setPrediction(result);
+    writeSaved(RESULT_KEY, JSON.stringify(result));
 
     try {
       const response = await fetch(example.image);
@@ -156,6 +188,8 @@ export function useWatchScan() {
       const blob = await response.blob();
       if (id !== selectionId.current) return;
       setPhoto({ ...sample, file: new File([blob], `${example.id}.jpg`, { type: blob.type }) });
+      const image = await readImage(blob);
+      savePhoto(id, image, sample.name, example.id);
     } catch {
       if (id === selectionId.current) setLocalError("That sample could not be loaded.");
     }
@@ -177,7 +211,7 @@ export function useWatchScan() {
       const result = await identifyImage(photo.file);
       if (id !== scanId.current) return;
       setPrediction(result);
-      writeSession(RESULT_KEY, JSON.stringify(result));
+      writeSaved(RESULT_KEY, JSON.stringify(result));
     } catch (err) {
       if (id === scanId.current) setError({ kind: err.kind ?? "server" });
     } finally {

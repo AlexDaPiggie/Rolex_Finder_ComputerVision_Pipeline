@@ -1,7 +1,8 @@
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-ALLOWED = {"src/scripts/sync_front_end_assets.py"}
+# both only write front-end assets; neither is part of the backend
+ALLOWED = {"src/scripts/sync_front_end_assets.py", "src/scripts/make_how_it_works_assets.py"}
 DEPLOY_FILES = ("modal_fast.py", "modal_standard.py", "Dockerfile")
 
 

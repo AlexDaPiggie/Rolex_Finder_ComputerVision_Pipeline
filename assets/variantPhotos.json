@@ -68,9 +68,10 @@
  },
  "gmt_bruce_wayne": {
   "file": "gmt_bruce_wayne.jpg",
-  "author": "gabihil",
-  "licence": "Public domain",
-  "page": "https://commons.wikimedia.org/wiki/File:Rolex_GMT_Master_II_116710BLNR_Batman.jpg"
+  "author": "swisswatchexpo.com",
+  "web": true,
+  "reference": "126713GRNR",
+  "page": "https://cdn.swisswatchexpo.com/productphotos/2/9/rolex-gmt-master-ii-zombie-black-grey-steel-yellow-gold-watch-126713-box-card-77161_416d7_sm.jpg"
  },
  "gmt_pepsi": {
   "file": "gmt_pepsi.jpg",

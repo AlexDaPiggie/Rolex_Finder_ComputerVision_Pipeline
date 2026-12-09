@@ -36,15 +36,23 @@ function referencePhotos(match) {
   }).sort((a, b) => Number(Boolean(b.photo)) - Number(Boolean(a.photo)));
 }
 
-function Photo({ photo, alt, onError }) {
+// Every photo sits in the same mount: white mat, hairline edge, inner keyline.
+function Photo({ photo, alt, label, onError }) {
   if (!photo) return null;
   return (
     <figure className="variant-photo">
-      <img src={photo.src} alt={alt} loading="lazy" referrerPolicy="no-referrer" onError={onError} />
+      <div className="mount">
+        <div className="mount-window">
+          <img src={photo.src} alt={alt} loading="lazy" referrerPolicy="no-referrer" onError={onError} />
+        </div>
+      </div>
       <figcaption>
-        <a href={photo.page} target="_blank" rel="noopener noreferrer">
-          {photo.credit}
-        </a>
+        {label && <span className="mount-label">{label}</span>}
+        {photo.credit && (
+          <a href={photo.page} target="_blank" rel="noopener noreferrer">
+            {photo.credit}
+          </a>
+        )}
       </figcaption>
     </figure>
   );
@@ -64,7 +72,7 @@ function SearchLink({ model, reference, children }) {
 }
 
 // One photo slot per variant. Choosing a reference swaps the photo in that slot; the list arrives closest-looking first.
-function Variant({ match, refs, best }) {
+function Variant({ match, refs, best, image, note }) {
   const [picked, setPicked] = useState(null);
   const [failedSrc, setFailedSrc] = useState(null);
   const current = refs.find(({ ref }) => ref === picked) ?? refs[0];
@@ -74,17 +82,26 @@ function Variant({ match, refs, best }) {
   const preview = variantPhoto(match.id, current ? null : match.photo);
   const photo = showingReference ? { ...exact, src } : preview;
 
+  const picture = (
+    <Photo
+      key={photo?.src}
+      photo={photo}
+      label={best ? "Closest match" : null}
+      alt={showingReference ? `${match.model} ${current.ref}` : match.model}
+      onError={showingReference ? () => setFailedSrc(src) : undefined}
+    />
+  );
+
   return (
     <li className={best ? "variant best" : "variant"}>
-      <Photo
-        key={photo?.src}
-        photo={photo}
-        alt={showingReference ? `${match.model} ${current.ref}` : match.model}
-        onError={showingReference ? () => setFailedSrc(src) : undefined}
-      />
+      {best && image ? (
+        <div className="compare">
+          <Photo photo={{ src: image }} alt="Your watch" label="Your photo" />
+          {picture}
+        </div>
+      ) : picture}
       <div className="variant-text">
         <h3>{match.model}</h3>
-        {best && <p className="variant-tag">Best match</p>}
         {refs.length > 0 && (
           <p className="variant-refs">
             <span>Reference </span>
@@ -109,29 +126,30 @@ function Variant({ match, refs, best }) {
             </SearchLink>
           </p>
         )}
+        {note && <p className="variant-note">{note}</p>}
       </div>
     </li>
   );
 }
 
-// Ranked list: best match large, the rest as hairline rows. No scores, only order.
-function VariantList({ matches, note }) {
+// Ranked list: best match beside the visitor's photo, the rest as rows. No scores, only order.
+function VariantList({ matches, note, image }) {
   const rows = matches.map((match) => ({ match, refs: referencePhotos(match) }));
-  const hasReferences = rows.some(({ refs }) => refs.length);
   return (
     <section className="variants" aria-label="Closest catalog variants">
-      <h2 className="section-title">Closest variants</h2>
-      <p className="plain-note">{note}</p>
-      {hasReferences && (
-        <p className="plain-note">
-          Select a reference to see its photo when available.
-        </p>
-      )}
+      <h2 className="visually-hidden">Closest variants</h2>
 
       <ol className="variant-rows">
         {rows.map(({ match, refs }, i) => (
           // the key changes with the photo set, so a new result starts again at its first reference
-          <Variant key={`${match.id}-${refs[0]?.ref ?? ""}`} match={match} refs={refs} best={i === 0} />
+          <Variant
+            key={`${match.id}-${refs[0]?.ref ?? ""}`}
+            match={match}
+            refs={refs}
+            best={i === 0}
+            image={i === 0 ? image : null}
+            note={i === 0 ? note : null}
+          />
         ))}
       </ol>
     </section>

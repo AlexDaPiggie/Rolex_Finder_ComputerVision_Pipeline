@@ -1,5 +1,5 @@
 import "./Home.css";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import UploadBox from "../watch-search/upload/UploadBox.jsx";
 import PredictionPanel from "../watch-search/results/PredictionPanel.jsx";
 import TutorialPanel from "../watch-search/tutorial/TutorialPanel.jsx";
@@ -15,6 +15,17 @@ function Home({ serverState }) {
   const { prediction, isScanning, error, showAnyway } = scan;
   const inputRef = useRef(null);
   const choosePhoto = () => inputRef.current?.click();
+  const panelRef = useRef(null);
+  const seen = useRef(prediction);
+
+  // On phones the result sits below the upload panel, so bring a new one into view.
+  useEffect(() => {
+    if (seen.current === prediction) return;
+    seen.current = prediction;
+    if (!prediction || !window.matchMedia("(max-width: 900px)").matches) return;
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    panelRef.current?.scrollIntoView({ behavior: calm ? "auto" : "smooth" });
+  }, [prediction]);
 
   let content;
   if (isScanning) {
@@ -26,7 +37,8 @@ function Home({ serverState }) {
   } else if (prediction?.kind === "unknown_watch" && !showAnyway) {
     content = <UnknownWatchPanel onChoose={choosePhoto} onShowAnyway={scan.showUnknownResult} />;
   } else if (prediction) {
-    content = <PredictionPanel prediction={prediction.data} />;
+    // keyed by photo, so each new result plays its entrance again
+    content = <PredictionPanel key={scan.upload.image} prediction={prediction.data} image={scan.upload.image} />;
   } else {
     content = <TutorialPanel />;
   }
@@ -37,7 +49,7 @@ function Home({ serverState }) {
         <UploadBox {...scan.upload} inputRef={inputRef} serverState={serverState} />
       </aside>
 
-      <section className="prediction-panel" aria-live="polite">
+      <section className="prediction-panel" aria-live="polite" ref={panelRef}>
         {content}
       </section>
     </main>

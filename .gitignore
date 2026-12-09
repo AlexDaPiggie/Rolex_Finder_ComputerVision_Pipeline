@@ -27,3 +27,4 @@ experiments/results/new_sheets/
 .superpowers
 .agents
 .claude
+models/siglip_vision.onnx
