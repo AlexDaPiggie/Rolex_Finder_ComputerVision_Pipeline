@@ -29,7 +29,7 @@ al = {Path(f).name: i for i, f in enumerate(d["extra"]["real_files"])}
 row = {Path(f).name: i for i, f in enumerate(d["files"])}
 views = np.stack([d["extra"]["real_full"], d["extra"]["real_centre"]], axis=1)
 t1 = t3 = 0
-for q in json.loads(Path("experiments/results/real_variant_labels.json").read_text(encoding="utf-8")):
+for q in json.loads(Path("assets/training/real_variant_labels.json").read_text(encoding="utf-8")):
     name = Path(q["file"]).name
     v = views[al[name]]
     p = probs[row[name]] if name in row else family_probabilities(v, m.weight, m.bias, m.scale)

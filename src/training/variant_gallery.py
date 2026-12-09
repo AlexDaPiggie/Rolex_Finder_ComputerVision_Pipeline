@@ -10,7 +10,7 @@ Several photos per variant, so the site can show the one that looks most like th
 
 Sources, in this order: the site's photo, retailer photos (swisswatchexpo, labelled by reference number), and for
 variants with few of those the web search candidates in data/variant_web. Photos rejected by eye go in
-experiments/results/gallery_exclude.json. These are other people's photos: each keeps its credit and link.
+assets/training/gallery_exclude.json. These are other people's photos: each keeps its credit and link.
 """
 import csv
 import json
@@ -26,7 +26,7 @@ from PIL import Image, ImageDraw, ImageOps
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "assets/gallery/variant_gallery"
 LIST = ROOT / "experiments/results/variant_gallery.json"
-EXCLUDE = ROOT / "experiments/results/gallery_exclude.json"
+EXCLUDE = ROOT / "assets/training/gallery_exclude.json"
 MAX_RETAILER, FEW, SIDE = 16, 6, 360
 
 # A reference number does not fix the dial colour: where the variant's name does, the file name has to say it too.
@@ -69,7 +69,7 @@ def save(source: Path, variant: str, name: str) -> str:
 
 def collect():
     catalog = json.loads((ROOT / "assets/rolex_variants.json").read_text(encoding="utf-8"))
-    labels = json.loads((ROOT / "experiments/results/variant_labels.json").read_text())
+    labels = json.loads((ROOT / "assets/training/variant_labels.json").read_text())
     rows = {r["image_id"]: r for r in csv.DictReader((ROOT / "data/manifests/images.csv").open(encoding="utf-8"))}
     train = np.load(ROOT / "features_out/enc/siglip2-b16-256_train.npz")
     clean = np.flatnonzero((train["augs"] == 0) & (train["views"] == 0))

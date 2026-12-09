@@ -110,7 +110,7 @@ def cpu_latency(onnx_path: Path, runs_yolo=20, runs_gdino=5):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--features", type=Path, default=ROOT / "features_out")
-    parser.add_argument("--exclude", type=Path, default=ROOT / "experiments/results/real_exclude.json")
+    parser.add_argument("--exclude", type=Path, default=ROOT / "assets/training/real_exclude.json")
     parser.add_argument("--onnx", type=Path, default=ROOT / "features_out/watch_yolo11n.onnx")
     parser.add_argument("--train-info", type=Path, default=ROOT / "experiments/results/detector_train.json")
     parser.add_argument("--gpu-info", type=Path, default=ROOT / "experiments/results/detector_gpu.json")

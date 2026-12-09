@@ -15,4 +15,4 @@ COPY src ./src
 COPY assets/watch_catalog.json ./assets/watch_catalog.json
 
 # docker run -v <host models dir>:/app/models:ro -e WATCH_RESULT_POLICY=/app/models/watch_search_policy.json
-CMD ["sh", "-c", "uvicorn src.api.watch_app:app --host 0.0.0.0 --port ${PORT:-10000}"]
+CMD ["sh", "-c", "uvicorn src.api.watch_search_app:app --host 0.0.0.0 --port ${PORT:-10000}"]

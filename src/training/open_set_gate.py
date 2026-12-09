@@ -42,7 +42,7 @@ def rolex_score(embedding: torch.Tensor, text: torch.Tensor) -> torch.Tensor:
 def main():
     feat = Path("features_out")
     real, other = np.load(feat / "real.npz"), np.load(feat / "other.npz")
-    excluded = set(json.loads(Path("experiments/results/real_exclude.json").read_text()))
+    excluded = set(json.loads(Path("assets/training/real_exclude.json").read_text()))
     keep = np.array([f.replace("\\", "/") not in excluded for f in real["files"]])
     text = text_vectors()
     pos = rolex_score(torch.tensor(real["emb"][keep][:, VIEW], dtype=torch.float32), text).numpy()

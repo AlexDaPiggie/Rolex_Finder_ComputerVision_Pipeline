@@ -33,15 +33,23 @@
 
 .variant-refs { margin: 8px 0 0; font-size: 15px; color: #4a5750; line-height: 1.8; }
 .variant-refs span { color: #6b7b74; }
-.variant-refs a {
+.variant-refs button {
+  font: inherit;
+  line-height: 1.4;
   color: #0B2F23;
-  text-decoration: none;
-  border-bottom: 1px solid #C9A348;
-  margin-right: 12px;
-  white-space: nowrap;
+  background: none;
+  border: 1px solid #DED8CA;
+  border-radius: 2px;
+  padding: 3px 8px;
+  margin: 0 6px 6px 0;
+  cursor: pointer;
 }
-.variant-refs a:hover { color: #8a6d1c; }
-.variant-refs a:focus-visible { outline: 2px solid #C9A348; outline-offset: 3px; }
+.variant-refs button:hover { border-color: #C9A348; }
+.variant-refs button[aria-pressed="true"] { background: #0B2F23; border-color: #0B2F23; color: #F6F2E7; }
+.variant-refs button:focus-visible { outline: 2px solid #C9A348; outline-offset: 2px; }
+
+.variant-shown { margin: 4px 0 0; font-size: 14px; color: #6b7b74; }
+.variant-shown a { color: #0B2F23; }
 
 .variant-photo { flex: 0 0 auto; margin: 0; width: 96px; }
 .variant.best .variant-photo { width: 168px; }
@@ -62,3 +70,9 @@
   .variant.best .variant-photo { width: 120px; }
   .variant.best h3 { font-size: 26px; }
 }
+
+/* numbers wrap onto new lines; long credits stay inside the photo column */
+.variant-text { min-width: 0; }
+.variant-refs { display: flex; flex-wrap: wrap; align-items: baseline; }
+.variant-refs > span { margin-right: 8px; }
+.variant-photo figcaption { overflow-wrap: anywhere; }

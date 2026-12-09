@@ -55,3 +55,13 @@
 }
 .explainer-toggle:hover { color: #8a6d1c; }
 .explainer-toggle:focus-visible { outline: 2px solid #C9A348; outline-offset: 3px; }
+
+.case-study pre {
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.case-study code { overflow-wrap: anywhere; }

@@ -2,13 +2,13 @@ import pytest
 from fastapi import HTTPException
 from fastapi.testclient import TestClient
 
-from src.api import fast_app, standard_app, watch_app
+from src.api import fast_app, standard_app, watch_search_app
 from src.api.shared import MAX_BYTES, read_upload
 
 APPS = [
     pytest.param(standard_app.app, "/predict", id="standard"),
     pytest.param(fast_app.app, "/predict", id="fast"),
-    pytest.param(watch_app.app, "/identify", id="watch"),
+    pytest.param(watch_search_app.app, "/identify", id="watch"),
 ]
 
 

@@ -36,7 +36,7 @@ Rebuilt from plans 1-3 in `docs/superpowers/plans/`. Items 1-13 follow plan 1 nu
 
 - `src/config.py`: one `get_settings()`, paths and env.
 - `src/engines/{standard,fast,watch_search,common}/`: runtime and logic per engine, no cross imports.
-- `src/api/`: thin apps `standard_app.py`, `fast_app.py`, `watch_app.py`, plus `shared.py` and `contracts.py`.
+- `src/api/`: thin apps `standard_app.py`, `fast_app.py`, `watch_search_app.py`, plus `shared.py` and `contracts.py`.
 - `assets/`: shared catalog JSON and `assets/gallery/`, copied into the front end at build.
 - `models/`: production artifacts; `models/experimental/` for the rest.
 - `deploy/`: production deploy files only. `experiments/{scripts,results,modal}/`.

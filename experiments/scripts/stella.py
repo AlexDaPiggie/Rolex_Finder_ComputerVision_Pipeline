@@ -93,7 +93,7 @@ def test():
     print(len(files), "photos from", len(sources), "websites, fold sizes", size)
 
     d = sh.load(Path("features_out/enc"))
-    labels = json.loads(Path("experiments/results/variant_labels.json").read_text())
+    labels = json.loads(Path("assets/training/variant_labels.json").read_text())
     val = d["val"]
     ordinary = np.flatnonzero([a == 0 and labels.get(k, "").startswith("president_") and v == 0
                                for k, a, v in zip(val["keys"], val["augs"], val["views"])])

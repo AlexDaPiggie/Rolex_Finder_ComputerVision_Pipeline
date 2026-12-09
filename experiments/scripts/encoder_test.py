@@ -45,7 +45,7 @@ def class_names(top_label: int) -> list[str]:
 
 def real_photos(features: Path, tag: str):
     data = np.load(features / f"{tag}_real.npz")
-    excluded = set(json.loads((ROOT / "experiments/results/real_exclude.json").read_text()))
+    excluded = set(json.loads((ROOT / "assets/training/real_exclude.json").read_text()))
     keep = np.array([f not in excluded for f in data["files"]])
     return data["files"][keep], data["labels"][keep], data["emb"][keep].astype("float32")
 
@@ -123,7 +123,7 @@ def hits(probs: np.ndarray, labels: np.ndarray, k: int) -> np.ndarray:
 def variant_ranking(tag: str, features: Path) -> dict:
     """Rank every variant at once (no family step) for the hand-labelled real photos."""
     train = np.load(features / f"{tag}_train.npz")
-    labels = json.loads((ROOT / "experiments/results/variant_labels.json").read_text())
+    labels = json.loads((ROOT / "assets/training/variant_labels.json").read_text())
     rows = np.array([a == 0 and k in labels for k, a in zip(train["keys"], train["augs"])])
     gallery = train["feats"][rows].astype("float32")
     gallery /= np.linalg.norm(gallery, axis=1, keepdims=True)
@@ -135,7 +135,7 @@ def variant_ranking(tag: str, features: Path) -> dict:
 
     real = np.load(features / f"{tag}_real.npz")
     by_name = {Path(f).name: i for i, f in enumerate(real["files"])}
-    queries = json.loads((ROOT / "experiments/results/real_variant_labels.json").read_text(encoding="utf-8"))
+    queries = json.loads((ROOT / "assets/training/real_variant_labels.json").read_text(encoding="utf-8"))
     emb = real["emb"][[by_name[Path(q["file"]).name] for q in queries]].astype("float32")
     wanted = [q["variant"] for q in queries]
     in_gallery = [w in set(variants) for w in wanted]

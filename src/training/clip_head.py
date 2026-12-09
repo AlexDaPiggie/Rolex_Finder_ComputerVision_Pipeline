@@ -135,7 +135,7 @@ def main():
     parser.add_argument("--real-weight", type=int, default=0, help="add real photos to the saved head, repeated this many times (0 = off)")
     parser.add_argument("--cv-weights", type=int, nargs="*", default=[], help="report creator-grouped CV with these real-photo weights")
     parser.add_argument("--features", type=Path, default=Path("features_out"))
-    parser.add_argument("--exclude", type=Path, default=Path("experiments/results/real_exclude.json"))
+    parser.add_argument("--exclude", type=Path, default=Path("assets/training/real_exclude.json"))
     parser.add_argument("--out-json", type=Path, default=Path("experiments/results/real_eval.json"))
     parser.add_argument("--out-md", type=Path, default=Path("docs/benchmark_realworld.md"))
     parser.add_argument("--head-out", type=Path, default=Path("experiments/results/clip_head.pt"))

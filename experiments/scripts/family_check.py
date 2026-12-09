@@ -30,7 +30,7 @@ al = {Path(f).name: i for i, f in enumerate(d["extra"]["real_files"])}
 row = {Path(f).name: i for i, f in enumerate(d["files"])}
 views = np.stack([d["extra"]["real_full"], d["extra"]["real_centre"]], axis=1)
 t1 = t3 = 0
-queries = json.loads(Path("experiments/results/real_variant_labels.json").read_text(encoding="utf-8"))
+queries = json.loads(Path("assets/training/real_variant_labels.json").read_text(encoding="utf-8"))
 from src.engines.fast.identify import family_probabilities
 for q in queries:
     name = Path(q["file"]).name

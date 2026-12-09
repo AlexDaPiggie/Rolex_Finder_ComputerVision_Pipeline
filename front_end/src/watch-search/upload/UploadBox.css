@@ -173,3 +173,16 @@
     .browse-btn, .find-btn { padding: 14px 22px; }
     .image-actions { width: 100%; justify-content: center; flex-wrap: wrap; }
 }
+.watch-search-mode {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  flex-wrap: wrap;
+  margin-bottom: .75rem;
+}
+.watch-search-mode select {
+  color: #0b2f23;
+  background: #f4f0e5;
+  font: inherit;
+  padding: .25rem .4rem;
+}

@@ -32,7 +32,7 @@ ENGINES: dict[str, EngineInfo] = {
                    MODELS / "colour_check.npz", ASSETS / "rolex_variants.json", ASSETS / "referencePhotoMatches.json"),
     ),
     "watch_search": EngineInfo(
-        name="watch_search", status="production", app="src/api/watch_app.py", deploy="deploy/Dockerfile.watch",
+        name="watch_search", status="production", app="src/api/watch_search_app.py", deploy="deploy/Dockerfile.watch_search",
         artifacts=(MODELS / "watch_search_index.npz", MODELS / "watch_search_policy.json",
                    MODELS / "siglip_vision.onnx"),
     ),

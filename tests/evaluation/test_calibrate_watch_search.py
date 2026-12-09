@@ -351,7 +351,7 @@ def test_frozen_run_calibration_releases_passing_synthetic_fixture(tmp_path):
     policy, report = calibrate_frozen_runs(dev_path, heldout_path, index_path,
                                           source_access_path=rights_path)
 
-    from src.api.watch_app import validate_result_policy
+    from src.api.watch_search_app import validate_result_policy
     assert report["release_gates"]["release_ready"] is True
     assert "release_evidence" in policy
     assert validate_result_policy(policy, index_hash)["index_sha256"] == index_hash

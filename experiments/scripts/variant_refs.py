@@ -33,7 +33,7 @@ head, scale = sh.fit_head(x, y)
 RULES = {"as now": dict(min_photos=1, site_only=()), "COMEX from site photo": dict(min_photos=1, site_only=("submariner_comex",)),
          "under 5 photos: site photo": dict(min_photos=5, site_only=()),
          "under 10 photos: site photo": dict(min_photos=10, site_only=())}
-val, labels = d["val"], json.loads(Path("experiments/results/variant_labels.json").read_text())
+val, labels = d["val"], json.loads(Path("assets/training/variant_labels.json").read_text())
 rows = np.array([a == 1 and k in labels for k, a in zip(val["keys"], val["augs"])])
 for name, rule in RULES.items():
     ids, protos, source = sh.prototypes(d, catalog, **rule)

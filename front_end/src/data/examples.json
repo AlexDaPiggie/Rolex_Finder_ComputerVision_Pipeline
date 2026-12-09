@@ -4,159 +4,132 @@
     "image": "/examples/daytona.jpg",
     "result": {
       "predicted_class": "daytona",
-      "confidence": 0.9698709845542908,
+      "confidence": 0.9839188680064379,
       "probabilities": {
-        "daytona": 0.9698709845542908,
-        "oysterquartz": 0.006651625968515873,
-        "turn_o_graph": 0.005859280936419964,
-        "yacht_master": 0.002598870312795043,
-        "oyster_perpetual": 0.0024237260222434998,
-        "milgauss": 0.0022688154131174088,
-        "datejust": 0.0020990227349102497,
-        "sea_dweller": 0.0018461045110598207,
-        "gmt_master": 0.0017677017021924257,
-        "cellini": 0.0015080770244821906,
-        "president": 0.0010731657966971397,
-        "airking": 0.0010019722394645214,
-        "submariner": 0.0007908034604042768,
-        "explorer": 0.0002399206132395193
+        "daytona": 0.9839188680064379,
+        "gmt_master": 0.004199545536925034,
+        "milgauss": 0.003588163087596216,
+        "land_dweller": 0.0015230318530029896,
+        "turn_o_graph": 0.001474106964531587,
+        "sky_dweller": 0.001390737742493184,
+        "oyster_perpetual": 0.0007884102932690086,
+        "sea_dweller": 0.0007652721846634272,
+        "yacht_master": 0.0006139926928919936,
+        "submariner": 0.0005002174316184092,
+        "explorer": 0.0004508016835725344,
+        "oysterquartz": 0.0003140716644178348,
+        "cellini": 0.00022190297448849525,
+        "airking": 0.00010483933778474994,
+        "datejust": 0.0001027796678556557,
+        "president": 4.325887845089594e-05
       },
-      "variant_status": "closest_known_matches",
-      "variant_note": "The exact variant may not be in the catalog; these are the closest known matches",
+      "variant_status": "matched_known_variant",
+      "variant_note": "The top result is the strongest match among known catalog variants, not a guaranteed exact reference",
       "variant_candidates": [
-        {
-          "id": "daytona_paul_newman_vintage",
-          "display_name": "Rolex Daytona Paul Newman Style",
-          "score": 0.3439676761627197,
-          "reference_examples": [
-            "6239",
-            "6241",
-            "6262",
-            "6263",
-            "6264",
-            "6265"
-          ]
-        },
-        {
-          "id": "daytona_steel_bezel",
-          "display_name": "Rolex Daytona Steel Bezel",
-          "score": 0.31234830617904663,
-          "reference_examples": [
-            "116520",
-            "116523",
-            "16519"
-          ]
-        },
-        {
-          "id": "daytona_two_tone",
-          "display_name": "Rolex Daytona Two Tone",
-          "score": 0.26016029715538025,
-          "reference_examples": [
-            "116503",
-            "126503"
-          ]
-        }
-      ],
-      "variant_scores": [
-        {
-          "id": "daytona_paul_newman_vintage",
-          "display_name": "Rolex Daytona Paul Newman Style",
-          "score": 0.3439676761627197,
-          "reference_examples": [
-            "6239",
-            "6241",
-            "6262",
-            "6263",
-            "6264",
-            "6265"
-          ],
-          "description": "  Rolex Daytona Paul Newman, vintage exotic dial chronograph from the 1960s, aged cream black or champagne dial, older small case shape, acrylic crystal look, Art Deco numerals inside subdials, square-ended subdial markers, vintage leather strap or old metal bracelet"
-        },
-        {
-          "id": "daytona_steel_bezel",
-          "display_name": "Rolex Daytona Steel Bezel",
-          "score": 0.31234830617904663,
-          "reference_examples": [
-            "116520",
-            "116523",
-            "16519"
-          ],
-          "description": "Rolex Daytona Steel Bezel, Daytona chronograph with fully silver polished metal tachymeter bezel, bright silver outer bezel all around the dial, engraved black numbers directly on steel bezel"
-        },
-        {
-          "id": "daytona_two_tone",
-          "display_name": "Rolex Daytona Two Tone",
-          "score": 0.26016029715538025,
-          "reference_examples": [
-            "116503",
-            "126503"
-          ],
-          "description": "Rolex Daytona Two Tone, two-tone gold and steel Oyster bracelet, shiny gold tachymeter bezel, three subdials with gold rings, gold baton hour markers, screw-down pushers, no green shade, no rainbown gemstones"
-        },
         {
           "id": "daytona_panda",
           "display_name": "Rolex Daytona Panda",
-          "score": 0.0706368088722229,
+          "score": 0.6645219326019287,
           "reference_examples": [
-            "116500LN",
-            "126500LN"
+            "126500LN",
+            "116500LN"
           ],
-          "description": "Rolex Daytona Panda, white dial, black ceramic tachymeter bezel with white numbers, three black-ring subdials, clean modern baton markers, screw-down pushers, steel Oyster bracelet, no polished steel bezel, no vintage exotic dial"
+          "references": [
+            {
+              "ref": "126500LN",
+              "photo": {
+                "file": "2468fa8272654886.jpg",
+                "page": "https://www.swisswatchexpo.com/watches/rolex/daytona/all/6/",
+                "credit": "Photo: swisswatchexpo.com"
+              }
+            },
+            {
+              "ref": "116500LN",
+              "photo": {
+                "file": "085d176cc22c49f8.jpg",
+                "page": "https://www.swisswatchexpo.com/watches/rolex/daytona/all/17/",
+                "credit": "Photo: swisswatchexpo.com"
+              }
+            }
+          ],
+          "photo": {
+            "file": "daytona_panda/w_3.jpg",
+            "page": "https://www.1stdibs.com/jewelry/watches/wrist-watches/rolex-daytona-white-panda-dial-steel-ceramic-automatic-mens-watch-116500ln/id-j_19572662/",
+            "credit": "Photo: 1stdibs.com"
+          }
         },
         {
           "id": "daytona_black_dial",
           "display_name": "Rolex Daytona Black Dial",
-          "score": 0.060949668288230896,
+          "score": 0.13527078926563263,
           "reference_examples": [
-            "116500LN",
-            "126500LN"
+            "126500LN",
+            "116500LN"
           ],
-          "description": "Rolex Daytona Black Dial, black dial chronograph, black ceramic tachymeter bezel with white numbers, glossy black outer bezel, three black subdials with silver rings, steel Oyster bracelet"
+          "references": [
+            {
+              "ref": "126500LN",
+              "photo": {
+                "file": "2468fa8272654886.jpg",
+                "page": "https://www.swisswatchexpo.com/watches/rolex/daytona/all/6/",
+                "credit": "Photo: swisswatchexpo.com"
+              }
+            },
+            {
+              "ref": "116500LN",
+              "photo": {
+                "file": "085d176cc22c49f8.jpg",
+                "page": "https://www.swisswatchexpo.com/watches/rolex/daytona/all/17/",
+                "credit": "Photo: swisswatchexpo.com"
+              }
+            }
+          ],
+          "photo": {
+            "file": "daytona_black_dial/w_0.jpg",
+            "page": "https://www.chrono24.sg/rolex/preowned-rolex-daytona-stainless-steel-black-dial-116500ln--id49803945.htm",
+            "credit": "Photo: "
+          }
         },
         {
-          "id": "daytona_ice_blue",
-          "display_name": "Rolex Daytona Ice Blue",
-          "score": 0.04421570897102356,
+          "id": "daytona_steel_bezel",
+          "display_name": "Rolex Daytona Steel Bezel",
+          "score": 0.07459229230880737,
           "reference_examples": [
-            "116506",
-            "126506"
+            "116520",
+            "116523",
+            "16519"
           ],
-          "description": "Rolex Daytona Ice Blue, pale turquoise ice blue dial chronograph, light blue or mint main dial, matching light tiffany blue subdials, black ceramic tachymeter bezel, black rubber Oysterflex strap or platinum Oyster bracelet, steel  metal case"
-        },
-        {
-          "id": "daytona_rainbow",
-          "display_name": "Rolex Daytona Rainbow",
-          "score": 0.03432616591453552,
-          "reference_examples": [
-            "116595RBOW",
-            "116598RBOW",
-            "116599RBOW"
+          "references": [
+            {
+              "ref": "116520",
+              "photo": {
+                "file": "d1010cc60cc64107.jpg",
+                "page": "https://www.swisswatchexpo.com/watches/rolex/daytona/all/8/",
+                "credit": "Photo: swisswatchexpo.com"
+              }
+            },
+            {
+              "ref": "116523",
+              "photo": {
+                "file": "882de9fb83d7447b.jpg",
+                "page": "https://www.swisswatchexpo.com/watches/rolex/daytona/all/6/",
+                "credit": "Photo: swisswatchexpo.com"
+              }
+            },
+            {
+              "ref": "16519",
+              "photo": {
+                "file": "7e1800b87b6b46b0.jpg",
+                "page": "https://www.swisswatchexpo.com/watches/rolex/daytona/",
+                "credit": "Photo: swisswatchexpo.com"
+              }
+            }
           ],
-          "description": "Rolex Daytona Rainbow Gem-Set, rainbow colored gemstone bezel, multicolor sapphire hour markers, diamond lugs or diamond case, luxury jeweled chronograph, bright gem colors around the bezel, not a plain green dial, not a vintage exotic dial"
-        },
-        {
-          "id": "daytona_john_mayer",
-          "display_name": "Rolex Daytona John Mayer",
-          "score": 0.0271449014544487,
-          "reference_examples": [
-            "116508",
-            "126508"
-          ],
-          "description": "Rolex Daytona John Mayer, green dial chronograph, yellow gold case and yellow gold Oyster bracelet, shiny gold tachymeter bezel, three green subdials with gold rings, gold baton hour markers, screw-down pushers, no rainbow gemstones"
-        },
-        {
-          "id": "daytona_oysterflex_gold",
-          "display_name": "Rolex Daytona Oysterflex Gold",
-          "score": 0.022444037720561028,
-          "reference_examples": [
-            "116515LN",
-            "116518LN",
-            "116519LN",
-            "126515LN",
-            "126518LN",
-            "126519LN"
-          ],
-          "description": "Rolex Daytona Oysterflex Gold, rose gold or yellow gold case, black rubber strap, warm gold case, black ceramic tachymeter bezel, black champagne white or dark dial, three contrasting subdials"
+          "photo": {
+            "file": "daytona_steel_bezel/r_8a9429e57c49.jpg",
+            "page": "https://www.swisswatchexpo.com/watches/rolex/daytona/all/20/",
+            "credit": "Photo: swisswatchexpo.com"
+          }
         }
       ],
       "model_name": "Daytona"
@@ -167,22 +140,24 @@
     "image": "/examples/cellini.jpg",
     "result": {
       "predicted_class": "cellini",
-      "confidence": 0.8987668752670288,
+      "confidence": 0.9839464297378389,
       "probabilities": {
-        "cellini": 0.8987668752670288,
-        "milgauss": 0.02599193900823593,
-        "datejust": 0.02117024175822735,
-        "president": 0.016340021044015884,
-        "daytona": 0.01169966347515583,
-        "turn_o_graph": 0.010726947337388992,
-        "explorer": 0.00626492640003562,
-        "oyster_perpetual": 0.002421247074380517,
-        "gmt_master": 0.00203492003493011,
-        "oysterquartz": 0.0016469740075990558,
-        "submariner": 0.001508569112047553,
-        "yacht_master": 0.0006481950986199081,
-        "airking": 0.00041019479976966977,
-        "sea_dweller": 0.000369280984159559
+        "cellini": 0.9839464297378389,
+        "land_dweller": 0.005229811146283156,
+        "sky_dweller": 0.003172344336998389,
+        "oyster_perpetual": 0.0029215828061149676,
+        "milgauss": 0.0007007480011800353,
+        "gmt_master": 0.0006252783887008631,
+        "oysterquartz": 0.0006092843096746453,
+        "president": 0.0005105603026569262,
+        "yacht_master": 0.0005018662834942206,
+        "daytona": 0.00047555456836495026,
+        "sea_dweller": 0.0003876280659080365,
+        "turn_o_graph": 0.00025592827614631815,
+        "datejust": 0.0002120205597132492,
+        "submariner": 0.00018060530457122994,
+        "airking": 0.00016437463961663617,
+        "explorer": 0.00010598327273750161
       },
       "variant_status": "matched_known_variant",
       "variant_note": "The top result is the strongest match among known catalog variants, not a guaranteed exact reference",
@@ -190,151 +165,107 @@
         {
           "id": "cellini_moonphase_modern",
           "display_name": "Rolex Cellini Moonphase",
-          "score": 0.8351316452026367,
+          "score": 0.9527426958084106,
           "reference_examples": [
             "50535",
-            "50515",
-            "50519"
-          ]
-        },
-        {
-          "id": "cellini_date_modern_subdial",
-          "display_name": "Rolex Cellini Date",
-          "score": 0.16775812208652496,
-          "reference_examples": [
-            "50515",
-            "50519"
-          ]
-        },
-        {
-          "id": "cellini_classic_round",
-          "display_name": "Rolex Cellini Classic Round",
-          "score": 0.030983038246631622,
-          "reference_examples": [
-            "4112",
-            "6623"
-          ]
-        }
-      ],
-      "variant_scores": [
-        {
-          "id": "cellini_moonphase_modern",
-          "display_name": "Rolex Cellini Moonphase",
-          "score": 0.8351316452026367,
-          "reference_examples": [
-            "50535",
-            "50515",
-            "50519"
+            "50519",
+            "50515"
           ],
-          "description": "Rolex Cellini Moonphase, modern round dress watch, white dial, moonphase display at bottom at 6 o'clock with blue enamel disc, pointer date around outer edge, rose gold case, polished double bezel, brown leather strap"
-        },
-        {
-          "id": "cellini_date_modern_subdial",
-          "display_name": "Rolex Cellini Date",
-          "score": 0.16775812208652496,
-          "reference_examples": [
-            "50515",
-            "50519"
+          "references": [
+            {
+              "ref": "50535",
+              "photo": {
+                "file": "9dc13c8592d8405e.jpg",
+                "page": "https://www.swisswatchexpo.com/watches/rolex/cellini/all/9/",
+                "credit": "Photo: swisswatchexpo.com"
+              }
+            },
+            {
+              "ref": "50519",
+              "photo": {
+                "file": "b6012f35d1e34b5d.jpg",
+                "page": "https://www.swisswatchexpo.com/watches/rolex/cellini/all/6/",
+                "credit": "Photo: swisswatchexpo.com"
+              }
+            },
+            {
+              "ref": "50515",
+              "photo": {
+                "file": "0c8753b62c764c6c.jpg",
+                "page": "https://www.swisswatchexpo.com/watches/rolex/cellini/all/9/",
+                "credit": "Photo: swisswatchexpo.com"
+              }
+            }
           ],
-          "description": "Rolex Cellini Date, have sub-dial, round date indicator at 3 o'clock, Everose gold or white gold case, pointer hand, baton markers, domed and fluted double bezel, leather strap"
-        },
-        {
-          "id": "cellini_classic_round",
-          "display_name": "Rolex Cellini Classic Round",
-          "score": 0.030983038246631622,
-          "reference_examples": [
-            "4112",
-            "6623"
-          ],
-          "description": " Rolex Cellini Round, ultra-minimal round dress watch, completely plain dial, no date window, no small circle, no second clock face, no moonphase, no extra scale, only two or three central hands, thin stick or Roman hour markers, plain smooth bezel, leather strap or fine gold bracelet"
-        },
-        {
-          "id": "cellini_octagon",
-          "display_name": "Rolex Cellini Octagon",
-          "score": 0.029506316408514977,
-          "reference_examples": [
-            "4350",
-            "4355"
-          ],
-          "description": "Rolex Cellini Octagon, slim dress watch with eight-sided octagonal case, angular case shape, minimalist dial, sparse hour markers, slim hands, simple applied crown logo, integrated bracelet or leather strap"
+          "photo": {
+            "file": "cellini_moonphase_modern/site.jpg",
+            "page": "https://commons.wikimedia.org/wiki/File:Rolex_Cellini_Moonphase_ref._50535.jpg",
+            "credit": "EMore98, CC BY-SA 4.0"
+          }
         },
         {
           "id": "cellini_dual_time_modern",
           "display_name": "Rolex Cellini Dual Time",
-          "score": 0.02880118042230606,
+          "score": 0.024140702560544014,
           "reference_examples": [
             "50525",
             "50529"
           ],
-          "description": "Rolex Cellini Dual Time, must have sub-dial sub-dial at the bottom at 6 o'clock, Everose or white gold case, pointer hands, baton markers, fluted double bezel, leather strap"
+          "references": [
+            {
+              "ref": "50525",
+              "photo": {
+                "file": "a9a8f7b08a26459d.jpg",
+                "page": "https://www.swisswatchexpo.com/watches/rolex/cellini/",
+                "credit": "Photo: swisswatchexpo.com"
+              }
+            },
+            {
+              "ref": "50529",
+              "photo": {
+                "file": "11715249f7714ad9.jpg",
+                "page": "https://www.swisswatchexpo.com/watches/rolex/cellini/all/6/",
+                "credit": "Photo: swisswatchexpo.com"
+              }
+            }
+          ],
+          "photo": {
+            "file": "cellini_dual_time_modern/r_3ce987fd841e.jpg",
+            "page": "https://www.swisswatchexpo.com/watches/rolex/cellini/all/2/",
+            "credit": "Photo: swisswatchexpo.com"
+          }
         },
         {
-          "id": "cellini_time_modern_round",
-          "display_name": "Rolex Cellini Time",
-          "score": 0.014737898483872414,
+          "id": "cellini_date_modern_subdial",
+          "display_name": "Rolex Cellini Date",
+          "score": 0.017231928184628487,
           "reference_examples": [
-            "50505",
-            "50509",
-            "50605"
+            "50519",
+            "50515"
           ],
-          "description": "Rolex Cellini Time, no date indicator, no bottom sub-dial, Everose gold or white gold case, pointer hand, baton markers or diamond markers or Roman markers, domed and fluted double bezel or diamond-set outer edge, leather strap"
-        },
-        {
-          "id": "cellini_cestello",
-          "display_name": "Rolex Cellini Cestello",
-          "score": 0.010256575420498848,
-          "reference_examples": [
-            "5310",
-            "5320",
-            "5330",
-            "6311",
-            "6321"
+          "references": [
+            {
+              "ref": "50519",
+              "photo": {
+                "file": "b6012f35d1e34b5d.jpg",
+                "page": "https://www.swisswatchexpo.com/watches/rolex/cellini/all/6/",
+                "credit": "Photo: swisswatchexpo.com"
+              }
+            },
+            {
+              "ref": "50515",
+              "photo": {
+                "file": "0c8753b62c764c6c.jpg",
+                "page": "https://www.swisswatchexpo.com/watches/rolex/cellini/all/9/",
+                "credit": "Photo: swisswatchexpo.com"
+              }
+            }
           ],
-          "description": "Rolex Cellini Cestello, no sub-dial, plantinum or reose gold case, smooth domed and rounded bezel, flat polished bezel, extended lugs, minimalist dial, leather strap"
-        },
-        {
-          "id": "cellini_danaos",
-          "display_name": "Rolex Cellini Danaos",
-          "score": 0.005918301176279783,
-          "reference_examples": [
-            "4233",
-            "4243",
-            "6229"
-          ],
-          "description": "Rolex Cellini Danaos, cushion-shaped dress watch like rounded rectangular, wide polished and domed bezel, minimalist dial, Arabic numerals or baton markers, leather strap"
-        },
-        {
-          "id": "cellini_prince",
-          "display_name": "Rolex Cellini Prince",
-          "score": 0.0019767549820244312,
-          "reference_examples": [
-            "5440",
-            "5441",
-            "5442",
-            "5443"
-          ],
-          "description": "Rolex Cellini Prince, rectangular doctor's watch case, long vertical dial, separate small seconds subdial at 6 o'clock, Art Deco layout, precious metal case, leather strap, strong rectangular dress watch shape"
-        },
-        {
-          "id": "cellini_cellinium",
-          "display_name": "Rolex Cellini Cellinium",
-          "score": 0.0006938323494978249,
-          "reference_examples": [
-            "5240",
-            "5241"
-          ],
-          "description": "Rolex Cellini Cellinium, platinum round dress watch, pale blue silver or black dial, small date circle at 6 o'clock, pointer hand in lower circle, slim baton markers, smooth polished bezel, black leather strap"
-        },
-        {
-          "id": "cellini_king_midas",
-          "display_name": "Rolex Cellini King Midas",
-          "score": 0.00012832031643483788,
-          "reference_examples": [
-            "9630",
-            "3580",
-            "4315"
-          ],
-          "description": "Rolex Cellini King Midas, bold angular precious metal dress watch, asymmetrical case shape, integrated bracelet, flat geometric case, minimalist dial, sculptural 1970s luxury design"
+          "photo": {
+            "file": "cellini_date_modern_subdial/w_2.jpg",
+            "page": "https://www.ebay.com/itm/900096989942",
+            "credit": "Photo: ebay.com"
+          }
         }
       ],
       "model_name": "Cellini"
@@ -345,22 +276,24 @@
     "image": "/examples/datejust.jpg",
     "result": {
       "predicted_class": "datejust",
-      "confidence": 0.8541640639305115,
+      "confidence": 0.943778259479124,
       "probabilities": {
-        "datejust": 0.8541640639305115,
-        "turn_o_graph": 0.04317199066281319,
-        "explorer": 0.035733792930841446,
-        "oysterquartz": 0.0164431594312191,
-        "president": 0.012686713598668575,
-        "daytona": 0.010676837526261806,
-        "sea_dweller": 0.01044195331633091,
-        "oyster_perpetual": 0.007123615592718124,
-        "milgauss": 0.0038024242967367172,
-        "airking": 0.002171034924685955,
-        "gmt_master": 0.0018771818140521646,
-        "cellini": 0.0008088324102573097,
-        "submariner": 0.0005266867810860276,
-        "yacht_master": 0.00037168498965911567
+        "datejust": 0.943778259479124,
+        "land_dweller": 0.016711633706735632,
+        "sky_dweller": 0.010502025268450252,
+        "turn_o_graph": 0.004477561767024832,
+        "milgauss": 0.0040853419545297245,
+        "gmt_master": 0.0037277459384778234,
+        "sea_dweller": 0.0032690683759056716,
+        "explorer": 0.00253913378645855,
+        "yacht_master": 0.0022365512002610393,
+        "oyster_perpetual": 0.002226783811226927,
+        "oysterquartz": 0.002132335001982393,
+        "submariner": 0.001372503741603746,
+        "daytona": 0.0010893117500812813,
+        "president": 0.0007821493906674674,
+        "cellini": 0.0007397345571478557,
+        "airking": 0.00032986027032290443
       },
       "variant_status": "matched_known_variant",
       "variant_note": "The top result is the strongest match among known catalog variants, not a guaranteed exact reference",
@@ -368,116 +301,152 @@
         {
           "id": "datejust_fluted",
           "display_name": "Rolex Datejust Fluted Bezel",
-          "score": 0.7137588262557983,
+          "score": 0.4789453446865082,
           "reference_examples": [
             "126234",
-            "126334",
-            "126233",
+            "1601",
             "16234",
-            "1601"
-          ]
+            "126233",
+            "126334"
+          ],
+          "references": [
+            {
+              "ref": "126234",
+              "photo": {
+                "file": "datejust_fluted/site.jpg",
+                "page": "https://commons.wikimedia.org/wiki/File:Rolex_Datejust_126234.jpg",
+                "credit": "ajay_suresh, CC BY 2.0",
+                "gallery": "variant"
+              }
+            },
+            {
+              "ref": "1601",
+              "photo": {
+                "file": "5b935db98c0140ba.jpg",
+                "page": "https://www.swisswatchexpo.com/watches/rolex/datejust/all/148/",
+                "credit": "Photo: swisswatchexpo.com"
+              }
+            },
+            {
+              "ref": "16234",
+              "photo": {
+                "file": "fb47b9280b9f480a.jpg",
+                "page": "https://www.swisswatchexpo.com/watches/rolex/datejust/all/91/",
+                "credit": "Photo: swisswatchexpo.com"
+              }
+            },
+            {
+              "ref": "126233",
+              "photo": {
+                "file": "d2a571a0b09944b1.jpg",
+                "page": "https://www.swisswatchexpo.com/watches/rolex/datejust/all/62/",
+                "credit": "Photo: swisswatchexpo.com"
+              }
+            },
+            {
+              "ref": "126334",
+              "photo": {
+                "src": "https://tigerriverwatches.com/cdn/shop/files/Rolex_Datejust_41_Black_Index_Oystersteel_White_Gold_Jubilee_126334.webp?v=1749675950&width=2000",
+                "page": "https://tigerriverwatches.com/products/rolex-datejust-41-black-index-oystersteel-white-gold-jubilee-126334",
+                "credit": "Photo: tigerriverwatches.com"
+              }
+            }
+          ],
+          "photo": {
+            "file": "datejust_fluted/site.jpg",
+            "page": "https://commons.wikimedia.org/wiki/File:Rolex_Datejust_126234.jpg",
+            "credit": "ajay_suresh, CC BY 2.0"
+          }
+        },
+        {
+          "id": "datejust_smooth",
+          "display_name": "Rolex Datejust Smooth Bezel",
+          "score": 0.2362978607416153,
+          "reference_examples": [
+            "126200",
+            "116200",
+            "1600",
+            "126300",
+            "116300"
+          ],
+          "references": [
+            {
+              "ref": "126200",
+              "photo": {
+                "file": "ece5accc9dcc4173.jpg",
+                "page": "https://www.swisswatchexpo.com/watches/rolex/datejust/all/21/",
+                "credit": "Photo: swisswatchexpo.com"
+              }
+            },
+            {
+              "ref": "116200",
+              "photo": {
+                "file": "abab5dda97f8464e.jpg",
+                "page": "https://www.swisswatchexpo.com/watches/rolex/datejust/all/5/",
+                "credit": "Photo: swisswatchexpo.com"
+              }
+            },
+            {
+              "ref": "1600",
+              "photo": {
+                "file": "33a5e100eccf4545.jpg",
+                "page": "https://www.swisswatchexpo.com/watches/rolex/datejust/all/22/",
+                "credit": "Photo: swisswatchexpo.com"
+              }
+            },
+            {
+              "ref": "126300",
+              "photo": null
+            },
+            {
+              "ref": "116300",
+              "photo": null
+            }
+          ],
+          "photo": {
+            "file": "datejust_smooth/site.jpg",
+            "page": "https://www.themarinvault.com/store/Rolex-Datejust-36mm-Silver-Dial-Oyster-Bracelet-Smooth-Bezel-Steel-126200-p591398269",
+            "credit": "Photo: themarinvault.com"
+          }
         },
         {
           "id": "datejust_wimbledon",
           "display_name": "Rolex Datejust Wimbledon Dial",
-          "score": 0.10847951471805573,
+          "score": 0.14061470329761505,
           "reference_examples": [
             "126334",
             "126333",
             "126331",
             "126300",
             "116333"
-          ]
-        },
-        {
-          "id": "datejust_smooth",
-          "display_name": "Rolex Datejust Smooth Bezel",
-          "score": 0.08135618269443512,
-          "reference_examples": [
-            "126200",
-            "126300",
-            "116200",
-            "116300",
-            "1600"
-          ]
-        }
-      ],
-      "variant_scores": [
-        {
-          "id": "datejust_fluted",
-          "display_name": "Rolex Datejust Fluted Bezel",
-          "score": 0.7137588262557983,
-          "reference_examples": [
-            "126234",
-            "126334",
-            "126233",
-            "16234",
-            "1601"
           ],
-          "description": "Rolex Datejust Fluted, sharp ridged bezel, faceted polished cuts around the dial, scalloped tooth-like metal edge reflecting light, no gem or diamond, no mother-of-pearl, date window with cyclops magnifier at 3 o'clock, Jubilee or Oyster bracelet, baton or baguette diamond hour markers"
-        },
-        {
-          "id": "datejust_wimbledon",
-          "display_name": "Rolex Datejust Wimbledon Dial",
-          "score": 0.10847951471805573,
-          "reference_examples": [
-            "126334",
-            "126333",
-            "126331",
-            "126300",
-            "116333"
+          "references": [
+            {
+              "ref": "126334",
+              "photo": null
+            },
+            {
+              "ref": "126333",
+              "photo": null
+            },
+            {
+              "ref": "126331",
+              "photo": null
+            },
+            {
+              "ref": "126300",
+              "photo": null
+            },
+            {
+              "ref": "116333",
+              "photo": null
+            }
           ],
-          "description": "Rolex Datejust Wimbledon, grey slate dial with green Roman numerals, single baton marker at 9 o'clock, date window with cyclops magnifier at 3 o'clock, fluted or smooth bezel, Oyster or Jubilee bracelet"
-        },
-        {
-          "id": "datejust_smooth",
-          "display_name": "Rolex Datejust Smooth Bezel",
-          "score": 0.08135618269443512,
-          "reference_examples": [
-            "126200",
-            "126300",
-            "116200",
-            "116300",
-            "1600"
-          ],
-          "description": "Rolex Datejust Smooth, plain polished flat bezel, metallic sunburst dial such as blue black silver cream or white, date window with cyclops magnifier at 3 o'clock, Oyster or Jubilee bracelet, baguette diamond or wide baton hour markers"
-        },
-        {
-          "id": "datejust_palm",
-          "display_name": "Rolex Datejust Palm Dial",
-          "score": 0.05317012965679169,
-          "reference_examples": [
-            "126200",
-            "126234",
-            "278273",
-            "278274"
-          ],
-          "description": "Rolex Datejust, palm leaf patterned dial, tropical leaf texture across the dial, green olive silver or champagne dial color, date window with cyclops magnifier at 3 o'clock, smooth or fluted bezel, Oyster or Jubilee bracelet"
-        },
-        {
-          "id": "datejust_champagne",
-          "display_name": "Rolex Datejust Champagne Dial",
-          "score": 0.026184681802988052,
-          "reference_examples": [
-            "126233",
-            "126333",
-            "116233",
-            "16233",
-            "16013"
-          ],
-          "description": "Rolex Datejust Champagne, warm champagne gold dial, yellow gold and steel two-tone case or bracelet, gold baton markers or gold Roman numerals, date cyclops at 3 o'clock, fluted or smooth bezel, no grey slate dial, no green Roman numerals"
-        },
-        {
-          "id": "datejust_mop",
-          "display_name": "Rolex Datejust Mother-of-Pearl Dial",
-          "score": 0.017050661146640778,
-          "reference_examples": [
-            "126283RBR",
-            "278383RBR",
-            "116233",
-            "179173"
-          ],
-          "description": "Rolex Datejust Mother-of-Pearl, pearly iridescent mother-of-pearl dial, cloudy rainbow texture pearl-like white or pastel dial texture, diamond hour markers, possible diamond-set bezel, date window with cyclops magnifier at 3 o'clock, Jubilee or Oyster bracelet"
+          "photo": {
+            "file": "datejust_wimbledon/site.jpg",
+            "page": "https://www.chrono24.co.uk/rolex/rolex-2023-datejust-41mm-126334-jubilee-wimbledon-dial--id49664593.htm",
+            "credit": "Photo: chrono24.co.uk"
+          }
         }
       ],
       "model_name": "Datejust"
@@ -488,144 +457,148 @@
     "image": "/examples/submariner.jpg",
     "result": {
       "predicted_class": "submariner",
-      "confidence": 0.6662197709083557,
+      "confidence": 0.986822054135241,
       "probabilities": {
-        "submariner": 0.6662197709083557,
-        "sea_dweller": 0.2804180979728699,
-        "datejust": 0.009948178194463253,
-        "oysterquartz": 0.008160173892974854,
-        "turn_o_graph": 0.006880444008857012,
-        "milgauss": 0.0052198865450918674,
-        "oyster_perpetual": 0.004562395624816418,
-        "airking": 0.004017709754407406,
-        "daytona": 0.003919695038348436,
-        "yacht_master": 0.0032837502658367157,
-        "gmt_master": 0.0030594610143452883,
-        "explorer": 0.0026520087849348783,
-        "cellini": 0.0009725747513584793,
-        "president": 0.0006858139531686902
+        "submariner": 0.986822054135241,
+        "oysterquartz": 0.0018378258316903658,
+        "gmt_master": 0.0015131562954999607,
+        "milgauss": 0.0014893764146305536,
+        "explorer": 0.0012860088277102258,
+        "turn_o_graph": 0.0012272555153888924,
+        "land_dweller": 0.0011994650600377472,
+        "yacht_master": 0.0011410384214060158,
+        "sea_dweller": 0.000859403455311836,
+        "daytona": 0.0008591177387539466,
+        "sky_dweller": 0.0005931851062020092,
+        "datejust": 0.0005248086601679708,
+        "airking": 0.00025547227699465586,
+        "cellini": 0.00017075564331993189,
+        "oyster_perpetual": 0.0001338753667566371,
+        "president": 8.720125088832291e-05
       },
       "variant_status": "closest_known_matches",
       "variant_note": "The exact variant may not be in the catalog; these are the closest known matches",
       "variant_candidates": [
         {
-          "id": "submariner_two_tone",
-          "display_name": "Rolex Submariner Two-Tone",
-          "score": 0.25369319319725037,
-          "reference_examples": [
-            "16613LN",
-            "116613LN",
-            "126613LN"
-          ]
-        },
-        {
           "id": "submariner_black_date",
           "display_name": "Rolex Submariner Black Dial",
-          "score": 0.20105041563510895,
+          "score": 0.24790062010288239,
           "reference_examples": [
             "16610",
-            "116610LN",
-            "126610LN",
             "14060",
             "114060",
-            "124060"
-          ]
+            "124060",
+            "116610LN",
+            "126610LN"
+          ],
+          "references": [
+            {
+              "ref": "16610",
+              "photo": {
+                "file": "510bbd1312ca49f7.jpg",
+                "page": "https://www.swisswatchexpo.com/watches/rolex/submariner/all/18/",
+                "credit": "Photo: swisswatchexpo.com"
+              }
+            },
+            {
+              "ref": "14060",
+              "photo": {
+                "file": "f96c468b875b43db.jpg",
+                "page": "https://www.swisswatchexpo.com/watches/rolex/submariner/all/11/",
+                "credit": "Photo: swisswatchexpo.com"
+              }
+            },
+            {
+              "ref": "114060",
+              "photo": {
+                "file": "b301c16858344a96.jpg",
+                "page": "https://www.swisswatchexpo.com/watches/rolex/submariner/all/39/",
+                "credit": "Photo: swisswatchexpo.com"
+              }
+            },
+            {
+              "ref": "124060",
+              "photo": {
+                "file": "5fa816eeca404705.jpg",
+                "page": "https://www.swisswatchexpo.com/watches/rolex/submariner/all/29/",
+                "credit": "Photo: swisswatchexpo.com"
+              }
+            },
+            {
+              "ref": "116610LN",
+              "photo": null
+            },
+            {
+              "ref": "126610LN",
+              "photo": null
+            }
+          ],
+          "photo": {
+            "file": "submariner_black_date/r_647260ee25c9.jpg",
+            "page": "https://www.swisswatchexpo.com/watches/rolex/submariner/all/54/",
+            "credit": "Photo: swisswatchexpo.com"
+          }
         },
         {
           "id": "submariner_comex",
           "display_name": "Rolex Submariner COMEX",
-          "score": 0.1743772178888321,
-          "reference_examples": [
-            "5513",
-            "5514",
-            "16610"
-          ]
-        }
-      ],
-      "variant_scores": [
-        {
-          "id": "submariner_two_tone",
-          "display_name": "Rolex Submariner Two-Tone",
-          "score": 0.25369319319725037,
-          "reference_examples": [
-            "16613LN",
-            "116613LN",
-            "126613LN"
-          ],
-          "description": "Rolex Submariner Two Tone, black dial and bezel, two-tone steel and yellow gold case and bracelet, yellow gold crown, yellow gold bezel markings, warm gold accents around hour markers, date cyclops"
-        },
-        {
-          "id": "submariner_black_date",
-          "display_name": "Rolex Submariner Black Dial",
-          "score": 0.20105041563510895,
-          "reference_examples": [
-            "16610",
-            "116610LN",
-            "126610LN",
-            "14060",
-            "114060",
-            "124060"
-          ],
-          "description": "Rolex Submariner Black Date, black dive bezel with white numbers,  black Submariner dial, black dive bezel, Mercedes hands"
-        },
-        {
-          "id": "submariner_comex",
-          "display_name": "Rolex Submariner COMEX",
-          "score": 0.1743772178888321,
+          "score": 0.48938918113708496,
           "reference_examples": [
             "5513",
             "5514",
             "16610"
           ],
-          "description": "Rolex Submariner COMEX, black dial dive watch with COMEX logo text on dial, black 'COMEX' word on white background,  black rotating dive bezel, vintage or professional diver watch, Oyster bracelet"
-        },
-        {
-          "id": "submariner_cookie_monster",
-          "display_name": "Rolex Submariner Cookie Monster",
-          "score": 0.1251651644706726,
-          "reference_examples": [
-            "126619LB"
+          "references": [
+            {
+              "ref": "5513",
+              "photo": null
+            },
+            {
+              "ref": "5514",
+              "photo": null
+            },
+            {
+              "ref": "16610",
+              "photo": null
+            }
           ],
-          "description": "Rolex Submariner Smurf, blue or dark blue bezel, black dial,  full steel case and bracelet, steel bezel markings, steel silver accents around hour markers, all silver-white metal case and bracelet, silver crown, silver bracelet links, cool monochrome metal look, date cyclops"
-        },
-        {
-          "id": "submariner_smurf",
-          "display_name": "Rolex Submariner Smurf",
-          "score": 0.10387229174375534,
-          "reference_examples": [
-            "116619LB"
-          ],
-          "description": "Rolex Submariner Smurf, dark blue or blue dial, blue bezel, full steel case and bracelet, steel bezel markings, steel silver accents around hour markers, all silver-white metal case and bracelet, silver crown, silver bracelet links, cool monochrome metal look, date cyclops"
-        },
-        {
-          "id": "submariner_hulk",
-          "display_name": "Rolex Submariner Hulk",
-          "score": 0.06948521733283997,
-          "reference_examples": [
-            "116610LV"
-          ],
-          "description": "Rolex Submariner Hulk, green sunburst dial, green rotating dive bezel, matching green dial and green bezel, all-green Submariner look, date cyclops at 3 o'clock, steel Oyster bracelet"
+          "photo": {
+            "file": "submariner_comex/site.jpg",
+            "page": "https://www.sothebys.com/en/buy/auction/2026/important-watches-ge2601/submariner-comex-reference-5513-a-stainless-steel",
+            "credit": "Photo: sothebys.com"
+          }
         },
         {
           "id": "submariner_kermit_starbucks",
           "display_name": "Rolex Submariner Kermit / Starbucks",
-          "score": 0.059732116758823395,
+          "score": 0.10567162185907364,
           "reference_examples": [
             "16610LV",
             "126610LV"
           ],
-          "description": "Rolex Submariner Kermit Starbucks, green rotating dive bezel, black dial, green bezel with black dial contrast, date cyclops at 3 o'clock, steel Oyster bracelet"
-        },
-        {
-          "id": "submariner_bluesy",
-          "display_name": "Rolex Submariner Bluesy",
-          "score": 0.03376932069659233,
-          "reference_examples": [
-            "16613LB",
-            "116613LB",
-            "126613LB"
+          "references": [
+            {
+              "ref": "16610LV",
+              "photo": {
+                "file": "599c9d8a0560439e.jpg",
+                "page": "https://www.swisswatchexpo.com/watches/rolex/submariner/all/43/",
+                "credit": "Photo: swisswatchexpo.com"
+              }
+            },
+            {
+              "ref": "126610LV",
+              "photo": {
+                "file": "78791b04768c4f2f.jpg",
+                "page": "https://www.swisswatchexpo.com/watches/rolex/submariner/all/37/",
+                "credit": "Photo: swisswatchexpo.com"
+              }
+            }
           ],
-          "description": "Rolex Submariner Bluesy, blue dial and bezel, two-tone steel and yellow gold case and bracelet, yellow gold crown, yellow gold bezel markings, warm gold accents around hour markers, date cyclops"
+          "photo": {
+            "file": "submariner_kermit_starbucks/r_6fdb4ae51f62.jpg",
+            "page": "https://www.swisswatchexpo.com/watches/rolex/submariner/all/40/",
+            "credit": "Photo: swisswatchexpo.com"
+          }
         }
       ],
       "model_name": "Submariner"
@@ -636,22 +609,24 @@
     "image": "/examples/airking.jpg",
     "result": {
       "predicted_class": "airking",
-      "confidence": 0.8605629205703735,
+      "confidence": 0.9845028881413413,
       "probabilities": {
-        "airking": 0.8605629205703735,
-        "explorer": 0.10448769479990005,
-        "gmt_master": 0.008219806477427483,
-        "submariner": 0.007329615298658609,
-        "turn_o_graph": 0.006381114479154348,
-        "daytona": 0.0030814690981060266,
-        "milgauss": 0.0023511226754635572,
-        "oysterquartz": 0.0017075801733881235,
-        "sea_dweller": 0.0016011635307222605,
-        "cellini": 0.001267001498490572,
-        "oyster_perpetual": 0.000991048407740891,
-        "president": 0.0008761933422647417,
-        "yacht_master": 0.0008353577577508986,
-        "datejust": 0.00030795359634794295
+        "airking": 0.9845028881413413,
+        "explorer": 0.0028607845417994294,
+        "milgauss": 0.002811460395133073,
+        "submariner": 0.0020145224557989966,
+        "oyster_perpetual": 0.0019308583527875107,
+        "land_dweller": 0.0015864606235020157,
+        "oysterquartz": 0.0007562532659862217,
+        "sky_dweller": 0.0007532637263416822,
+        "yacht_master": 0.0006736676977591875,
+        "gmt_master": 0.000657833385718786,
+        "sea_dweller": 0.0006207044969001398,
+        "daytona": 0.0004203227798331473,
+        "cellini": 0.00016275273264666114,
+        "turn_o_graph": 0.0001334582027404119,
+        "president": 8.74273663767818e-05,
+        "datejust": 2.7341835334619226e-05
       },
       "variant_status": "matched_known_variant",
       "variant_note": "The top result is the strongest match among known catalog variants, not a guaranteed exact reference",
@@ -659,84 +634,144 @@
         {
           "id": "airking_modern",
           "display_name": "Rolex Air-King Modern",
-          "score": 0.9473401308059692,
-          "reference_examples": [
-            "126900",
-            "116900"
-          ]
-        },
-        {
-          "id": "airking_classing_fluted",
-          "display_name": "Rolex Air-King Classic Fluted",
-          "score": 0.021616972982883453,
-          "reference_examples": [
-            "5501",
-            "5701",
-            "14010",
-            "14010M",
-            "114234"
-          ]
-        },
-        {
-          "id": "airking_classic_smooth",
-          "display_name": "Rolex Air-King Classic Smooth",
-          "score": 0.014842571690678596,
-          "reference_examples": [
-            "5500",
-            "5700",
-            "14000",
-            "14000M",
-            "114200"
-          ]
-        }
-      ],
-      "variant_scores": [
-        {
-          "id": "airking_modern",
-          "display_name": "Rolex Air-King Modern",
-          "score": 0.9473401308059692,
+          "score": 0.9929003715515137,
           "reference_examples": [
             "126900",
             "116900"
           ],
-          "description": "Modern Rolex Air-King 126900 or 116900 with 40mm Oyster case, black dial, crown guards, large 3 6 9 numerals, minute scale with 05 marker, green Rolex logo, yellow crown logo, Oyster bracelet"
-        },
-        {
-          "id": "airking_classing_fluted",
-          "display_name": "Rolex Air-King Classic Fluted",
-          "score": 0.021616972982883453,
-          "reference_examples": [
-            "5501",
-            "5701",
-            "14010",
-            "14010M",
-            "114234"
+          "references": [
+            {
+              "ref": "126900",
+              "photo": {
+                "file": "cd33cdbc23094947.jpg",
+                "page": "https://www.swisswatchexpo.com/watches/rolex/air-king/all/3/",
+                "credit": "Photo: swisswatchexpo.com"
+              }
+            },
+            {
+              "ref": "116900",
+              "photo": {
+                "file": "a6b5e84494954d79.jpg",
+                "page": "https://www.swisswatchexpo.com/watches/rolex/air-king/all/5/",
+                "credit": "Photo: swisswatchexpo.com"
+              }
+            }
           ],
-          "description": "Classic Rolex Air-King, shiny ridged metal bezel with repeated vertical grooves around the dial, 34mm steel Oyster case, simple clean dial, three-hand layout, no date window, Oyster bracelet,  stamped with 'Precision' or 'Super Precision'"
+          "photo": {
+            "file": "airking_modern/r_61ab90c4111b.jpg",
+            "page": "https://www.swisswatchexpo.com/watches/rolex/air-king/all/2/",
+            "credit": "Photo: swisswatchexpo.com"
+          }
         },
         {
           "id": "airking_classic_smooth",
           "display_name": "Rolex Air-King Classic Smooth",
-          "score": 0.014842571690678596,
+          "score": 0.004635677207261324,
           "reference_examples": [
-            "5500",
-            "5700",
+            "114200",
             "14000",
             "14000M",
-            "114200"
+            "5500",
+            "5700"
           ],
-          "description": "Classic Rolex Air-King, plain smooth polished metal bezel with no grooves or ridges, 34mm steel Oyster case, simple clean dial, three-hand layout, no date window, Oyster bracelet, stamped with 'Precision' or 'Super Precision'"
+          "references": [
+            {
+              "ref": "114200",
+              "photo": {
+                "file": "ee04e7d8b74d4245.jpg",
+                "page": "https://www.swisswatchexpo.com/watches/rolex/air-king/all/17/",
+                "credit": "Photo: swisswatchexpo.com"
+              }
+            },
+            {
+              "ref": "14000",
+              "photo": {
+                "file": "e8fa2be35c0d4b87.jpg",
+                "page": "https://www.swisswatchexpo.com/watches/rolex/air-king/all/12/",
+                "credit": "Photo: swisswatchexpo.com"
+              }
+            },
+            {
+              "ref": "14000M",
+              "photo": {
+                "file": "a2e3d30f5ac5497f.jpg",
+                "page": "https://www.swisswatchexpo.com/watches/rolex/air-king/",
+                "credit": "Photo: swisswatchexpo.com"
+              }
+            },
+            {
+              "ref": "5500",
+              "photo": {
+                "file": "5fe1c7ad97a44125.jpg",
+                "page": "https://www.swisswatchexpo.com/watches/rolex/air-king/all/11/",
+                "credit": "Photo: swisswatchexpo.com"
+              }
+            },
+            {
+              "ref": "5700",
+              "photo": {
+                "file": "f30d422504b347d0.jpg",
+                "page": "https://www.swisswatchexpo.com/watches/rolex/air-king/all/11/",
+                "credit": "Photo: swisswatchexpo.com"
+              }
+            }
+          ],
+          "photo": {
+            "file": "airking_classic_smooth/r_6fdbf7cbd1e3.jpg",
+            "page": "https://www.swisswatchexpo.com/watches/rolex/air-king/all/11/",
+            "credit": "Photo: swisswatchexpo.com"
+          }
         },
         {
-          "id": "airking_vintage",
-          "display_name": "Rolex Air-King Vintage",
-          "score": 0.0004119782242923975,
+          "id": "airking_classing_fluted",
+          "display_name": "Rolex Air-King Classic Fluted",
+          "score": 0.002401208272203803,
           "reference_examples": [
-            "4925",
-            "4365",
-            "4499"
+            "114234",
+            "14010",
+            "14010M",
+            "5501",
+            "5701"
           ],
-          "description": "Vintage Rolex Air-King vintage small dress watch, simple silver cream or dark dial, no date window, printed Air-King script text, acrylic crystal look, Oyster bracelet or leather strap"
+          "references": [
+            {
+              "ref": "114234",
+              "photo": {
+                "file": "71a57a6f9b7a4d24.jpg",
+                "page": "https://www.swisswatchexpo.com/watches/rolex/air-king/all/16/",
+                "credit": "Photo: swisswatchexpo.com"
+              }
+            },
+            {
+              "ref": "14010",
+              "photo": {
+                "file": "bd54148d06744ff9.jpg",
+                "page": "https://www.swisswatchexpo.com/watches/rolex/air-king/all/9/",
+                "credit": "Photo: swisswatchexpo.com"
+              }
+            },
+            {
+              "ref": "14010M",
+              "photo": {
+                "file": "f49b4935c5e44252.jpg",
+                "page": "https://www.swisswatchexpo.com/watches/rolex/air-king/all/3/",
+                "credit": "Photo: swisswatchexpo.com"
+              }
+            },
+            {
+              "ref": "5501",
+              "photo": null
+            },
+            {
+              "ref": "5701",
+              "photo": null
+            }
+          ],
+          "photo": {
+            "file": "airking_classing_fluted/r_49ed8cf5f5e1.jpg",
+            "page": "https://www.swisswatchexpo.com/watches/rolex/air-king/all/24/",
+            "credit": "Photo: swisswatchexpo.com"
+          }
         }
       ],
       "model_name": "Airking"

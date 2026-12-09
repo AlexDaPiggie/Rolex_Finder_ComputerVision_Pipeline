@@ -14,7 +14,7 @@ def tf(texts):
     return (f / f.norm(dim=-1, keepdim=True)).numpy()
 
 real = np.load(FEAT / "real.npz"); other = np.load(FEAT / "other.npz")
-ex = set(json.loads(Path("experiments/results/real_exclude.json").read_text()))
+ex = set(json.loads(Path("assets/training/real_exclude.json").read_text()))
 keep = np.array([f.replace("\\", "/") not in ex for f in real["files"]])
 pe = real["emb"][keep].astype("float32"); oe = other["emb"].astype("float32")
 brand = np.array([f.replace("\\", "/").split("/")[-2] for f in other["files"]])

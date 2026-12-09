@@ -56,7 +56,7 @@ def main():
     tr = np.load(FEAT / "train.npz")
     real = np.load(FEAT / "real.npz", allow_pickle=False)
     other = np.load(FEAT / "other.npz", allow_pickle=False)
-    excluded = set(json.loads(Path("experiments/results/real_exclude.json").read_text()))
+    excluded = set(json.loads(Path("assets/training/real_exclude.json").read_text()))
     keep = np.array([f.replace("\\", "/") not in excluded for f in real["files"]])
     emb, labels = real["emb"][keep].astype("float32"), real["labels"][keep]
     groups = creator_groups(real["files"][keep])

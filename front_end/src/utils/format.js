@@ -12,6 +12,7 @@ const NAMES = {
   oyster_perpetual: "Oyster Perpetual",
   oysterquartz: "Oysterquartz",
   president: "President",
+  sky_dweller: "Sky-Dweller",
   sea_dweller: "Sea-Dweller",
   submariner: "Submariner",
   turn_o_graph: "Turn-O-Graph",
@@ -53,6 +54,8 @@ const HINTS = {
   "sea_dweller|submariner": "the Sea-Dweller has SEA-DWELLER text on the dial and a thicker case",
   "datejust|president": "the President (Day-Date) shows the day of the week and comes only in precious metal",
   "datejust|land_dweller": "the Land-Dweller says LAND-DWELLER on the dial, which has a honeycomb pattern, and has flat links on the bracelet",
+  "datejust|sky_dweller": "the Sky-Dweller has an off-center disc for a second time zone and small month windows around the dial",
+  "sea_dweller|sky_dweller": "the Sky-Dweller has an off-center second time zone disc and a fluted bezel; the Sea-Dweller has a dive bezel",
   "datejust|oyster_perpetual": "the Oyster Perpetual has no date window",
 };
 

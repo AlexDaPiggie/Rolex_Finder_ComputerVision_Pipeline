@@ -80,7 +80,7 @@ views = np.stack([d["extra"]["real_full"], d["extra"]["real_centre"]], axis=1)
 at = {Path(f).name: i for i, f in enumerate(d["extra"]["real_files"])}
 row = {Path(f).name: i for i, f in enumerate(d["files"])}
 real31 = []
-for q in json.loads(Path("experiments/results/real_variant_labels.json").read_text(encoding="utf-8")):
+for q in json.loads(Path("assets/training/real_variant_labels.json").read_text(encoding="utf-8")):
     name = Path(q["file"]).name
     v = views[at[name]]
     p = cv[row[name]] if name in row else family_probabilities(v, m.weight, m.bias, m.scale)
@@ -89,7 +89,7 @@ for q in json.loads(Path("experiments/results/real_variant_labels.json").read_te
 web = [(G[i], G[i], head_probs(G[i]), str(gallery["variant"][i])) for i in range(len(G))
        if str(gallery["path"][i]).split("/")[-1].startswith("w_") and str(gallery["variant"][i]) in site_only]
 
-labels = json.loads(Path("experiments/results/variant_labels.json").read_text())
+labels = json.loads(Path("assets/training/variant_labels.json").read_text())
 val = d["val"]
 rows = np.flatnonzero([a == 1 and k in labels for k, a in zip(val["keys"], val["augs"])])
 xv = val["feats"][rows].astype("float32")

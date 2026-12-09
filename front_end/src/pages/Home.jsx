@@ -1,56 +1,43 @@
 import "./Home.css";
-import { useRef, useState } from "react";
-import UploadBox from "../components/Upload/UploadBox.jsx";
-import PredictionPanel from "../components/Prediction/PredictionPanel.jsx";
-import TutorialPanel from "../components/Tutorial/TutorialPanel.jsx";
-import LoadingPanel from "../components/States/LoadingPanel.jsx";
-import ErrorPanel from "../components/States/ErrorPanel.jsx";
-import NoWatchPanel from "../components/States/NoWatchPanel.jsx";
-import UnknownWatchPanel from "../components/States/UnknownWatchPanel.jsx";
-import { NO_WATCH } from "../utils/format";
+import { useRef } from "react";
+import UploadBox from "../watch-search/upload/UploadBox.jsx";
+import PredictionPanel from "../watch-search/results/PredictionPanel.jsx";
+import WatchMatches from "../watch-search/results/WatchMatches.jsx";
+import TutorialPanel from "../watch-search/tutorial/TutorialPanel.jsx";
+import LoadingPanel from "../watch-search/status/LoadingPanel.jsx";
+import ErrorPanel from "../watch-search/status/ErrorPanel.jsx";
+import NoWatchPanel from "../watch-search/status/NoWatchPanel.jsx";
+import UnknownWatchPanel from "../watch-search/status/UnknownWatchPanel.jsx";
+import { useWatchScan } from "../watch-search/useWatchScan";
 import "./Fit.css";
 
 function Home({ serverState }) {
-  const [prediction, setPrediction] = useState(() => {
-    try {
-      const saved = sessionStorage.getItem("rolex_prediction");
-      return saved ? JSON.parse(saved) : null;
-    } catch {
-      return null;
-    }
-  });
-  const [isScanning, setIsScanning] = useState(false);
-  const [error, setError] = useState(null);
-  const [showAnyway, setShowAnyway] = useState(false);
-  const controlsRef = useRef(null);
-
-  // persist=false for samples: their image is not saved, so a saved result would come back without a photo
-  const handlePrediction = (newPred, persist = true) => {
-    setPrediction(newPred);
-    setShowAnyway(false);
-    setError(null);
-    try {
-      if (newPred && persist) {
-        sessionStorage.setItem("rolex_prediction", JSON.stringify(newPred));
-      } else if (!newPred) {
-        sessionStorage.removeItem("rolex_prediction");
-      } else {
-        sessionStorage.removeItem("rolex_prediction");
-      }
-    } catch {}
-  };
+  const scan = useWatchScan();
+  const { prediction, isScanning, error, searchMode, showAnyway } = scan;
+  const inputRef = useRef(null);
+  const choosePhoto = () => inputRef.current?.click();
 
   let content;
   if (isScanning) {
-    content = <LoadingPanel serverState={serverState} />;
+    content = <LoadingPanel serverState={serverState} searchingCatalog={searchMode !== "rolex"} />;
   } else if (error) {
-    content = <ErrorPanel kind={error.kind} onRetry={() => controlsRef.current?.find()} onChoose={() => controlsRef.current?.choose()} />;
-  } else if (prediction?.predicted_class === NO_WATCH) {
-    content = <NoWatchPanel onChoose={() => controlsRef.current?.choose()} />;
-  } else if (prediction?.unknown_watch && !showAnyway) {
-    content = <UnknownWatchPanel onChoose={() => controlsRef.current?.choose()} onShowAnyway={() => setShowAnyway(true)} />;
+    content = <ErrorPanel kind={error.kind} onRetry={scan.findWatch} onChoose={choosePhoto} />;
+  } else if (prediction?.kind === "no_watch") {
+    content = <NoWatchPanel onChoose={choosePhoto} />;
+  } else if (prediction?.kind?.startsWith("catalog_")) {
+    content = <WatchMatches result={prediction.data} kind={prediction.kind} />;
+  } else if (prediction?.kind === "unknown_watch" && !showAnyway) {
+    content = <UnknownWatchPanel onChoose={choosePhoto} onShowAnyway={scan.showUnknownResult} />;
   } else if (prediction) {
-    content = <PredictionPanel prediction={prediction} />;
+    content = <PredictionPanel prediction={prediction.data} />;
+  } else if (searchMode !== "rolex") {
+    content = (
+      <section className="watch-matches">
+        <h2>Find a watch from a photo</h2>
+        <p>Paste or upload a clear photo, then select Find to compare it with catalog watches.</p>
+        <p>The local pilot includes Rolex, Omega, Seiko, Casio and Citizen.</p>
+      </section>
+    );
   } else {
     content = <TutorialPanel />;
   }
@@ -58,13 +45,7 @@ function Home({ serverState }) {
   return (
     <main className="home">
       <aside className="upload-panel">
-        <UploadBox
-          onPrediction={handlePrediction}
-          onError={setError}
-          onScanChange={setIsScanning}
-          serverState={serverState}
-          controlsRef={controlsRef}
-        />
+        <UploadBox {...scan.upload} inputRef={inputRef} serverState={serverState} />
       </aside>
 
       <section className="prediction-panel" aria-live="polite">

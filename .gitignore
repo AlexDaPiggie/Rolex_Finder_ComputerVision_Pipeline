@@ -25,3 +25,7 @@ models/experimental/
 experiments/results/*.log
 experiments/results/*.jpg
 experiments/results/new_sheets/
+
+.superpowers
+.agents
+.claude

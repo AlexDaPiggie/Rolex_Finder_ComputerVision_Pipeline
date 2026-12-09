@@ -1,6 +1,6 @@
 [
   {
-    "path": "benchmarks/watch_search_queries/citizen-diver.jpg",
+    "path": "assets/evaluation/watch_search_queries/citizen-diver.jpg",
     "source_url": "https://commons.wikimedia.org/wiki/File:Diverswatch2.jpg",
     "credit": "svefo",
     "license": "Public domain",
@@ -10,7 +10,7 @@
     "kind": "indexed"
   },
   {
-    "path": "benchmarks/watch_search_queries/omega-flightmaster.jpg",
+    "path": "assets/evaluation/watch_search_queries/omega-flightmaster.jpg",
     "source_url": "https://commons.wikimedia.org/wiki/File:Omega_Flightmaster_(55877420).jpeg",
     "credit": "Hugh Nelson",
     "license": "CC BY 3.0",
@@ -20,7 +20,7 @@
     "kind": "unindexed"
   },
   {
-    "path": "benchmarks/watch_search_queries/station-clock.jpg",
+    "path": "assets/evaluation/watch_search_queries/station-clock.jpg",
     "source_url": "https://commons.wikimedia.org/wiki/File:Melbourne_Central_clock.jpg",
     "credit": "User:Orderinchaos",
     "license": "CC BY-SA 3.0",

@@ -1,5 +1,7 @@
 # Multi-brand Watch Finder implementation plan
 
+The [retail brand recognition plan](BRAND_COVERAGE_PLAN.md) replaces the fixed photo quotas with a cross-retailer brand accuracy target. Earlier milestones record the original reference-search work.
+
 ## Approved direction and proposed roadmap
 
 On November 29, 2026, the user approved the retailer set and scorecard with a single-candidate result, directed collection from accessible shop pages, and authorized continuing through the agreed scope. Follow the [approved brief](../../docs/SPEC.md). Earlier P-series plans below are historical evidence.

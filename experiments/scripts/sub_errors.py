@@ -4,7 +4,7 @@ from src.training.clip_head import *
 from src.training.names import load_family_names
 names=load_family_names(Path("data/processed"))
 tr=np.load("features_out/train.npz"); real=np.load("features_out/real.npz")
-ex=set(json.loads(Path("experiments/results/real_exclude.json").read_text()))
+ex=set(json.loads(Path("assets/training/real_exclude.json").read_text()))
 keep=np.array([f.replace("\\","/") not in ex for f in real["files"]])
 lab=real["labels"][keep]; emb=real["emb"][keep].astype("float32")
 xtr,ytr=tr["feats"].astype("float32"),tr["labels"]

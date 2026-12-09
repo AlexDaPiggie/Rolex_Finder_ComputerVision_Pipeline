@@ -54,7 +54,7 @@ def load(features: Path) -> dict:
     bench = np.load(features / f"{TAG}_real.npz")
     extra = np.load(features / "extra.npz")
     assert (bench["files"] == extra["real_files"]).all()
-    excluded = json.loads(Path("experiments/results/real_exclude.json").read_text())
+    excluded = json.loads(Path("assets/training/real_exclude.json").read_text())
     keep = np.array([f not in excluded for f in bench["files"]])
     non_watch = np.array([excluded.get(f) == "non-watch or unclear" for f in bench["files"]])
 
@@ -124,7 +124,7 @@ def accuracy(probs: np.ndarray, labels: np.ndarray, mask: np.ndarray, k: int) ->
 def prototypes(d: dict, catalog: dict, min_photos: int = 1, site_only: tuple = ()):
     """One reference vector per variant: mean of its clean retailer photos, else the site's photo.
     Variants with fewer than min_photos, or listed in site_only, use the site photo when there is one."""
-    labels = json.loads(Path("experiments/results/variant_labels.json").read_text())
+    labels = json.loads(Path("assets/training/variant_labels.json").read_text())
     train = d["train"]
     rows = np.array([a == 0 and k in labels for k, a in zip(train["keys"], train["augs"])])
     feats = train["feats"][rows].astype("float32")
@@ -161,7 +161,7 @@ def variant_test(d: dict, catalog: dict, ids, protos, source, probs: np.ndarray,
     """Pick the family weight on retailer validation photos, report every weight on the hand-labelled real photos."""
     family_of = {v["id"]: family for family, items in catalog.items() for v in items}
     prototype_family = np.array([d["names"].index(family_of[i]) for i in ids])
-    labels = json.loads(Path("experiments/results/variant_labels.json").read_text())
+    labels = json.loads(Path("assets/training/variant_labels.json").read_text())
 
     val = d["val"]
     rows = np.array([a == 1 and k in labels for k, a in zip(val["keys"], val["augs"])])
@@ -176,7 +176,7 @@ def variant_test(d: dict, catalog: dict, ids, protos, source, probs: np.ndarray,
                              "top3": float(np.mean([r is not None and r <= 3 for r in ranks]))}
     chosen = max(FAMILY_WEIGHTS, key=lambda w: sum(selection[str(w)].values()))
 
-    queries = json.loads(Path("experiments/results/real_variant_labels.json").read_text(encoding="utf-8"))
+    queries = json.loads(Path("assets/training/real_variant_labels.json").read_text(encoding="utf-8"))
     row_of = {Path(f).name: i for i, f in enumerate(d["files"])}
     extra = d["extra"]
     all_real = {Path(f).name: i for i, f in enumerate(extra["real_files"])}

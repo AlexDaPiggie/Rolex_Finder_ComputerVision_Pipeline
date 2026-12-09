@@ -16,7 +16,7 @@ from src.training.variant_gallery import file_references, matches, normalise
 
 m = Identifier("models/siglip_head.npz", "assets/rolex_variants.json",
                "models/variant_gallery.npz", "models/reference_gallery.npz")
-labels = json.loads(Path("experiments/results/variant_labels.json").read_text())
+labels = json.loads(Path("assets/training/variant_labels.json").read_text())
 rows = {r["image_id"]: r for r in csv.DictReader(Path("data/manifests/images.csv").open(encoding="utf-8"))}
 family_refs = {}
 for v in m.variants.values():

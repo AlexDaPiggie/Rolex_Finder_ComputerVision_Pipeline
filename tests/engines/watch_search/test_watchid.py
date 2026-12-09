@@ -4,7 +4,7 @@ import pytest
 from fastapi import HTTPException, UploadFile
 from PIL import Image
 
-from src.api import watch_app as watch_search
+from src.api import watch_search_app as watch_search
 from src.engines.watch_search.watchid import WatchIDError, normalize_scan
 from src.evaluation.evaluate_broad_watch_search import evaluate
 

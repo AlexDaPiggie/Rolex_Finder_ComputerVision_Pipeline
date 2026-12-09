@@ -1,5 +1,5 @@
 import "./PredictionPanel.css";
-import "../States/States.css";
+import "../status/States.css";
 
 import Header from "./Header";
 import VariantList from "./VariantList";
@@ -11,6 +11,8 @@ function PredictionPanel({ prediction }) {
     id: candidate.id,
     model: candidate.display_name,
     references: candidate.reference_examples ?? [],
+    photo: candidate.photo,
+    refPhotos: candidate.references,
   }));
 
   const probabilities = Object.entries(prediction.probabilities ?? {})

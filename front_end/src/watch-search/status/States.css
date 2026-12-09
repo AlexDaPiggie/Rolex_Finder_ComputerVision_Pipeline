@@ -127,6 +127,8 @@
   gap: 8px;
 }
 
+.sample-row-wide { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+
 .sample {
   padding: 0 0 5px;
   background: none;

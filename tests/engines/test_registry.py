@@ -53,13 +53,13 @@ def test_watch_search_is_listed_with_deploy_file():
     engine = ENGINES["watch_search"]
     settings = get_settings()
     assert engine.status == "production"
-    assert engine.deploy == "deploy/Dockerfile.watch"
+    assert engine.deploy == "deploy/Dockerfile.watch_search"
     assert (ROOT / engine.deploy).is_file()
     assert {settings.watch_index, settings.watch_result_policy, settings.siglip_onnx} <= set(engine.artifacts)
     assert all(path in ARTIFACT_SOURCES for path in engine.artifacts)
 
 
 def test_watch_dockerfile_never_copies_private_data_into_an_image():
-    text = (ROOT / "deploy/Dockerfile.watch").read_text(encoding="utf-8")
+    text = (ROOT / "deploy/Dockerfile.watch_search").read_text(encoding="utf-8")
     assert "front_end" not in text
     assert "data/" not in text

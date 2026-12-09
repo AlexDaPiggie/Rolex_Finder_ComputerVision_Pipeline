@@ -54,7 +54,7 @@ row = {Path(f).name: i for i, f in enumerate(d["files"])}
 views_all = np.stack([d["extra"]["real_full"], d["extra"]["real_centre"]], axis=1)
 for name, m in (("before", before), ("after", after)):
     t1 = t3 = 0
-    for q in json.loads(Path("experiments/results/real_variant_labels.json").read_text(encoding="utf-8")):
+    for q in json.loads(Path("assets/training/real_variant_labels.json").read_text(encoding="utf-8")):
         f = Path(q["file"]).name
         v = views_all[al[f]]
         p = probs[row[f]] if f in row else family_probabilities(v, m.weight, m.bias, m.scale)

@@ -1,4 +1,4 @@
-"""Multi-brand watch search API. Run with uvicorn src.api.watch_app:app."""
+"""Multi-brand watch search API. Run with uvicorn src.api.watch_search_app:app."""
 import logging
 import json
 from io import BytesIO
