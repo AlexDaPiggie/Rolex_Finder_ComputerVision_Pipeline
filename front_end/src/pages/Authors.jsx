@@ -2,9 +2,9 @@ import "./Authors.css";
 
 const AUTHORS_DATA = [
   {
-    name: "Phong Nguyen",
-    role: "Deep Learning / Backend",
-    desc: "Built the Rolex classification model, web-scraping pipeline, recognition pipeline, backend API, model integration, and Modal deployment setup.",
+    name: "Phong Nguyen (Alex)",
+    role: "Machine Learning & Backend",
+    desc: "Scraped the Rolex photo dataset, trained the family classifier, built the recognition pipeline down to the exact variant, FastAPI backend, made Figma design and used coding agents to refine UI/UX, and deployed on Modal and Render.",
     image: "images/phong.jpg",
     contacts: [
       { label: "Github", url: "https://github.com/AlexDaPiggie" },
@@ -16,9 +16,24 @@ const AUTHORS_DATA = [
     donation_caption: "Support project maintenance :cursed_tears: Spent money on AI models, now I'm broke"
   },
   {
-    name: "Huy Phan",
-    role: "Web Developing / UI-UX Design",
-    desc: "Developed the website from Figma design, Creating interactions, visual effects, UI & UX refinement, and Vercel deployment.",
+    name: "Huy Phan (Hertzy)",
+    role: "Frontend Development & UI/UX Design",
+    desc: (
+      <>
+        Built the website in React from{" "}
+        <a
+          href="https://www.figma.com/design/JvzpwAEPhSpTFqzpf72Ezh/Rolex_Recog_UI?node-id=0-1&t=oeYxbgn8zixFBz3F-0"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="github-link"
+        >
+          Figma design
+        </a>
+        : photo upload, result cards, probability table and tutorial page. Added
+        interactions and visual effects, integrated FastAPI backend to website,
+        and deployed it on Vercel.
+      </>
+    ),
     image: "images/huy.jpg",
     contacts: [
       { label: "Github", url: "https://github.com/hertzy-da-poet" },
