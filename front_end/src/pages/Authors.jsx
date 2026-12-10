@@ -65,11 +65,11 @@ function Authors() {
 
   return (
     <div className="authors-view">
-      <section className="simple-page-card">
-        <h2 className="authors-title-gradient">Authors</h2>
+      <section className="authors-page">
+        <h1 className="authors-title">Authors</h1>
         <div className="authors-grid">
           {AUTHORS_DATA.map((author, index) => (
-            <div className="author-card" key={index}>
+            <article className="author" key={index}>
               <div className="author-photo-wrapper">
                 <img
                   className="author-photo"
@@ -87,8 +87,10 @@ function Authors() {
                   </span>
                 </div>
               </div>
-              <h3>{author.name}</h3>
-              <p className="author-role">{author.role}</p>
+              <div className="author-id">
+                <h2>{author.name}</h2>
+                <p className="author-role">{author.role}</p>
+              </div>
               <p className="author-desc">{author.desc}</p>
               <div className="author-contacts">
                 {author.contacts.map((c, i) => (
@@ -121,7 +123,7 @@ function Authors() {
                   />
                 </a>
               </div>
-            </div>
+            </article>
           ))}
         </div>
 
