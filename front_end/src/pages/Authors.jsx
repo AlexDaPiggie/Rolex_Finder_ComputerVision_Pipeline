@@ -17,10 +17,10 @@ const AUTHORS_DATA = [
   },
   {
     name: "Huy Phan (Hertzy)",
-    role: "Developing the website from [Figma design](https://www.figma.com/design/JvzpwAEPhSpTFqzpf72Ezh/Rolex_Recog_UI?node-id=0-1&t=oeYxbgn8zixFBz3F-0): Creating interactions, visual effects, UI&UX refinement, and Vercel deployment.",
+    role: "Frontend Development & UI/UX Design",
     desc: (
       <>
-        Built the website in React from{" "}
+        Developing the website from{" "}
         <a
           href="https://www.figma.com/design/JvzpwAEPhSpTFqzpf72Ezh/Rolex_Recog_UI?node-id=0-1&t=oeYxbgn8zixFBz3F-0"
           target="_blank"
@@ -29,9 +29,7 @@ const AUTHORS_DATA = [
         >
           Figma design
         </a>
-        : photo upload, result cards, probability table and tutorial page. Added
-        interactions and visual effects, integrated FastAPI backend to website,
-        and deployed it on Vercel.
+      .Creating interactions, visual effects, UI&UX refinement, and Vercel deployment.
       </>
     ),
     image: "images/huy.jpg",
