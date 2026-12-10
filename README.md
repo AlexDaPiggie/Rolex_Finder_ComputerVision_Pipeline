@@ -13,9 +13,9 @@
 
 ## Demo ([try the website](https://rolexfinder.onrender.com/))
 
-https://github.com/user-attachments/assets/c259cc90-9b5c-4703-8c6e-d76e60442c81
+![Demo: copy a Rolex photo from Google Images, paste it into Rolex Finder, press Find, then check the matching reference on Google](docs/readme/demo.gif)
 
-Copy a Rolex photo from Google Images, paste it into Rolex Finder, press Find, then check the matching reference on Google.
+[Watch in full quality (MP4)](front_end/public/demo/rolex-demo.mp4)
 
 ## Why I built this
 
@@ -178,7 +178,7 @@ A test that shares its source with the training data doesn't measure what you th
 
 ## Chapter 3: Fix the data
 
-I split by listing instead of by photo, removed the near-duplicates (leak: 13% → 0.3%), audited labels, balanced the classes, and fixed some embarrassing preprocessing bugs (ignored phone rotation, watches flipped upside down). Then I added augmentation that makes studio shots look like phone photos: blur, glare, JPEG noise, swapped backgrounds.
+I split by listing instead of by photo, removed the near-duplicates (leak: 13% -> 0.3%), audited labels, balanced the classes, and fixed some embarrassing preprocessing bugs (ignored phone rotation, watches flipped upside down). Then I added augmentation that makes studio shots look like phone photos: blur, glare, JPEG noise, swapped backgrounds.
 
 Real-photo accuracy went from **38% to 54%**. Real progress, still bad. The full log is in [`docs/data_quality_log.md`](docs/data_quality_log.md).
 
@@ -204,7 +204,7 @@ Then I started adding real photos to the training data, and testing only on phot
 72% was a ceiling, and the reasons were built into the design:
 
 1. **One early mistake was final.** If the family was wrong, the right variant could never appear, because I only searched inside that family.
-2. **Every preprocessing step could break.** A watch seen at an angle isn't a circle, so the dial crop fails. I measured it: my rotation step actually made accuracy *worse* (62% → 59%).
+2. **Every preprocessing step could break.** A watch seen at an angle isn't a circle, so the dial crop fails. I measured it: my rotation step actually made accuracy *worse* (62% -> 59%).
 3. **It was slow.** Three models on a GPU meant about 40 seconds of staring at a spinner after any quiet period.
 4. **It couldn't show its work.**
 
