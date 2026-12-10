@@ -8,7 +8,7 @@
 | **Phong Nguyen (Alex)** | **Huy Phan (Hertzy)** |
 |---|---|
 | **Machine Learning & Backend** | **Frontend Development & UI/UX Design** |
-| Scraped the Rolex photo dataset, trained the family classifier, built the recognition pipeline down to the exact variant, FastAPI backend, used coding agents to refine the UI/UX design, and deployed the entire project on Modal and Render. | Built the website in React from his [Figma design](https://www.figma.com/design/JvzpwAEPhSpTFqzpf72Ezh/Rolex_Recog_UI?node-id=0-1&t=oeYxbgn8zixFBz3F-0): photo upload, result cards, probability table and tutorial page. Added interactions and visual effects, integrated FastAPI backend to website, and deployed it on Vercel. |
+| Scraped the Rolex photo dataset, trained the family classifier, built the recognition pipeline down to the exact variant, FastAPI backend, used coding agents to refine the UI/UX design, and deployed on Modal and Render. | Built the website in React from his [Figma design](https://www.figma.com/design/JvzpwAEPhSpTFqzpf72Ezh/Rolex_Recog_UI?node-id=0-1&t=oeYxbgn8zixFBz3F-0): photo upload, result cards, probability table and tutorial page. Added interactions and visual effects, integrated FastAPI backend to website, and deployed it on Vercel. |
 | GitHub: [@AlexDaPiggie](https://github.com/AlexDaPiggie)<br>LinkedIn: [Hoai Phong Nguyen](https://www.linkedin.com/in/hoai-phong-nguyen-9367a4384/)<br>Portfolio: [Phong Nguyen](https://phongnguyen.vercel.app/) | GitHub: [@hertzy-da-poet](https://github.com/hertzy-da-poet)<br>LinkedIn: [Huy Phan](https://linkedin.com/in/huy-linkedin) |
 
 ## Demo ([try the website](https://rolexfinder.onrender.com/))
