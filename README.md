@@ -1,8 +1,8 @@
-# [Rolex Finder(Click to see the website)](https://rolexfinder.onrender.com/)
-# [Youtube Demo (Click to see)](https://www.youtube.com/watch?v=IgFWka6LJgQ)
-An web-appp to identify Rolex watches for raw user upload of images. The pipeline used in this project can detect the specific variant with reference ID of the Rolex model using a combination of Deep Learning + Classical Computer Vision + Zero-Shot Foundation Model.
+# [Rolex Finder](https://rolexfinder.onrender.com/)
 
-I built this project because I love for watches, I built a ML pipeline to detect Rolex elegant timepieces; and my friend created a beautiful web interface for it. 
+**Upload a photo of a Rolex. Get back the family, the variant, the reference number, and a real photo to compare it with.**
+
+[Try the website](https://rolexfinder.onrender.com/) · [How it works](#how-it-works) · [How I got here](#how-i-got-here) · [Run it locally](#run-it-locally)
 
 ## Authors
 | **Phong Nguyen (Alex)** | **Huy Phan (Hertzy)** |
@@ -11,74 +11,266 @@ I built this project because I love for watches, I built a ML pipeline to detect
 | Built the Rolex classification model, web-scraping pipeline, recognition pipeline, backend API, model integration, and Modal deployment setup. | Developing the website from [Figma design](https://www.figma.com/design/JvzpwAEPhSpTFqzpf72Ezh/Rolex_Recog_UI?node-id=0-1&t=oeYxbgn8zixFBz3F-0): Creating interactions, visual effects, UI&UX refinement, and Vercel deployment. |
 | GitHub: [@AlexDaPiggie](https://github.com/AlexDaPiggie)<br>LinkedIn: [Hoai Phong Nguyen](https://www.linkedin.com/in/hoai-phong-nguyen-9367a4384/)<br>Portfolio: [Phong Nguyen](https://phongnguyen.vercel.app/) | GitHub: [@hertzy-da-poet](https://github.com/hertzy-da-poet)<br>LinkedIn: [Huy Phan](https://linkedin.com/in/huy-linkedin) |
 
+## Demo
+
+<!-- Replace this image with the demo GIF: ![Rolex Finder demo](docs/readme/demo.gif) -->
+![Demo video placeholder](docs/readme/demo-placeholder.png)
+
+## Why I built this
+
+I love watches. A lot. And one day, while looking at them, I started wondering: how would I build a model that can search for a watch?
+
+Sure, Google can do reverse image search. But how would *I* do it, on my own? How much data does it actually take to recognise any Rolex I can think of? And what should the pipeline look like so that it takes as little effort as possible? I did not want to collect and train on every single variant. So the trick this whole project is built around is: **train only on the families (Submariner, Daytona, Datejust...), and let a pretrained model fill the gap down to the exact variant.**
+
+Why Rolex? Simply because I'm into them: cool brand, cool history, cool designs.
+
+I designed the website in Figma, Huy built the first version of it from that design and wired in the FastAPI backend, and I have kept refining it since. The machine learning is the part I'm telling you about below.
+
+## The short version
+
+| | Today's pipeline |
+|---|---|
+| Names the right family on real-world photos | **91%** first guess, **98%** in the top 3 (294 photos) |
+| Names the exact variant, out of 99 | **25 of 31** first guess, 27 of 31 in the top 3 |
+| Neural networks it runs | **1** (SigLIP2, pretrained, never fine-tuned) |
+| What I trained | one linear layer, about 12,000 numbers |
+| Hardware | CPU only |
+| Answer time | about 0.4 s warm, about 6 s from a cold start |
+
+Version 1 used three neural networks and a GPU, took about 40 s to wake up, and got **38%** on real photos. [Here is how it went from there to here.](#how-i-got-here)
+
+> The numbers and diagrams here describe the new pipeline (the [`fast` engine](src/engines/fast)). The public website is still being moved over to it.
 
 ---
 
-# Primary Features
-## Frontend
--   **Intuitive Image Upload:** Supports pasting from the clipboard (Ctrl+V), browsing local files, and drag-and-drop functionality.
--   **AI-Powered Model Prediction:** Displays the most likely Rolex model with the % of confidence.
--   **Variant Candidate Analysis:** Shows a list of the closest known model variants, each with a match score and reference IDs.
--   **Quick Reference Search:** Provides one-click links to Google Images for each reference ID to aid in visual comparison and confirmation.
--   **Detailed Probability Breakdown:** Presents a table with the model's confidence scores across various Rolex families (e.g., Cellini, Daytona, Submariner).
--   **Responsive Design:** Features a clean, two-panel layout that adapts seamlessly to both desktop and mobile devices.
--   **Built-in Tutorial:** An interactive guide on the homepage helps first-time users get started quickly.
+# How it works
 
-## Backend
-- **Open-Vocubulary Object Detection**: Locates the watch in user's upload photos using Grounding DINO (Zero-shot object detection model). No mannual cropping needed.
-- **Rotation Alignment**: Uses "Canny Edge Detection" to detect the edge of the bracelet, and uses "PCA" to align the watch vertically (12 o'clock facing up).
-- **Contour Dial Isolation**: Filters the 78% center (78% of the width & height), scores contour roundess, aspect & fill ratio, and center distance to crop the dial face.
-- **2-Stage Classification**:
-    - **Stage 1**: Fine-tuned **EfficientNet-B0** classifies watch into 14 Rolex families (models), including Submariner, Daytona, Datejust, GMT-Master,... (See child-folders in ./data)
-    - **Stage 2**: Zero-shot CLIP (openai/clip-vit-base-patch16) ranks specific reference variants (dial color, bezel type, material,...)
-- **Direct Reference Links**: Generates one-click Google Images queries for the predicted reference IDs (e.g. `116610LN`, `126610LV`).
-- **Serverless Cloud API**: Hosted on Modal (NVIDIA L4 GPU) with pre-baked Hugging Face cache layers and auto scale-down to disconnect when not in use (scaledown_window = 1200s).
- 
+![The pipeline, step by step](docs/readme/pipeline.png)
 
-## Architecture Pipeline
-![Architecture Pipeline](front_end/public/images/Workflow.drawio.png)
+The whole idea fits in one sentence: **turn the photo into a list of numbers, then see which Rolex has the most similar numbers.** Everything else is detail. Let's follow one photo through.
 
-1. **Detect the Watch (`Grounding Dino` model)**: Scans the uploaded image for the watch and crop it out of the background.
-2. **Straighten the Angle (`OpenCV + PCA`)**: Rotates the image's direction so that the watch is aligned vertically (12 o'clock facing up).
-3. **Zoom into the Dial (`Contour Detection`)**: Detects the watch's dial (a round circle) and crop it out. 
-4. **Identify the Rolex family (`EfficientNet-B0`)**: Classifies the watch into 1 of 14 known Rolex models (Submariner, Daytona, Datejust,...)
-5. **Match the Exact Variant (`OpenAI CLIP`)**: Compares with the descriptions (e.g. bezel, dial color, material,...)for each family's variant in the catalog. 
-6. **Returns the Confidence score & Ids**: Outputs the confidence score of the predictions, and the top-3 specific reference IDs (e.g., `115510LN`) with Google search link for images of that watch. 
+## Step 1: Make two views of the photo
 
----
-## How to Run this on Local?
-### Prerequisites
-- Python 3.11+
-- Node.js 18+
-- Hugging Face Access Token (`HF_TOKEN`)
+Phone photos often store their rotation as a hidden tag, so first the photo is turned upright. Then it is copied into two views: the whole thing, and the centre 70%.
 
-### 1. Backend Setup
+![Two views and a heatmap of what the model reacts to](docs/readme/views.png)
 
-```bash
-# Clone repository
-git clone https://github.com/AlexDaPiggie/Rolex_Finder_DeepLearning_Model.git
-cd rolex_models_recognition
+There is no step that "finds the watch" first. Version 1 had one, and it was the heaviest part of the system. It turned out that a good enough image model doesn't need it: people point their camera *at* the watch, so a centre crop does the job for free.
 
-# Create virtual environment
-python -m venv venv
-venv\Scripts\activate      # Windows
-# source venv/bin/activate # Linux/macOS
+The heatmap on the right is my sanity check. I cover one small square of the photo, run the model again, and measure how much its output changed. It reacts most to the dial, not to the green cloth.
 
-# Install dependencies
-pip install -r requirements.txt
+## Step 2: Turn each view into 768 numbers
 
-# Export Hugging Face token
-$env:HF_TOKEN="your_hf_token"     # Windows PowerShell
-# export HF_TOKEN="your_hf_token" # Linux/macOS
+Both views go through **[SigLIP2](https://huggingface.co/google/siglip2-base-patch16-256)** (base size, 256 px input). It's a vision transformer from Google that was trained on an enormous number of image and text pairs. It chops the image into a 16 × 16 grid of patches and boils the whole thing down to 768 numbers, called an *embedding*.
 
-# Run FastAPI dev server
-uvicorn src.api.standard_app:app --host 0.0.0.0 --port 8000 --reload
+Think of it as coordinates. Two photos of the same watch land close together. A Submariner and a Sea-Dweller land near each other. A Submariner and a banana land far apart.
+
+I never fine-tune this model. It's frozen, exactly as downloaded. All the Rolex knowledge lives in the cheap layers that sit on top of it.
+
+<details>
+<summary><b>Why SigLIP2? The bake-off between six image models</b></summary>
+
+I didn't want to pick a model because it was trendy, so I ran the same test on six of them: embed the same photos, train the same linear classifier on top, score on the same real photos. I also wrote down the rule *before* running it: a new model has to beat my old one (CLIP) by at least 5 points to be worth switching.
+
+![Comparison of six image models](docs/readme/encoders.png)
+
+- **SigLIP2 base at 256 px** won on value: 24 points better than CLIP, at about the same speed.
+- The 384 px version was basically tied and more than twice as slow.
+- The big one (so400m) was the most accurate, but 5.6 s per photo on a CPU is too slow for a website.
+- **DINOv2** surprised me by gaining only 4 points, so it failed the rule.
+
+The whole experiment cost about $2 of cloud time. Code: [`experiments/scripts/encoder_test.py`](experiments/scripts/encoder_test.py).
+
+One caveat: choosing the winner on the same photos you report flatters the winner a little.
+</details>
+
+## Step 3: Check there's actually a watch
+
+People will upload anything. SigLIP2 was trained on images *and* text, so it can score a photo against a plain English sentence. The photo has to be closer to a sentence about a watch than to any sentence about something else.
+
+![The watch check on a watch photo and on a photo of Jensen Huang](docs/readme/watch-check.png)
+
+No second model, no extra training, basically free. In testing it let through all 925 watch photos and caught 35 of 38 non-watch ones. (The cut-off was checked on those same photos, so read that as slightly optimistic.)
+
+## Step 4: Guess the family
+
+This is the only part I trained: a single linear layer that takes the 768 numbers and outputs a probability for each of **16 families**. It runs on both views and the two answers are averaged.
+
+It learned from about 19,000 cleaned retailer photos, plus a few hundred real-world photos that are repeated several times in training so the clean studio shots don't drown them out. Training a layer this small takes minutes, which means adding a new family is cheap. That's how the Land-Dweller (released in 2025, after my first version) got added.
+
+## Step 5: Find the exact variant
+
+A family isn't an answer. "Daytona" covers watches that differ by dial colour, bezel and metal, and by a lot of money. Training a classifier on every variant would need hundreds of labelled photos of each, which don't exist for the rare ones.
+
+So instead of *classifying* variants, I *match* them. Each of the 99 variants has a reference vector (the average embedding of its photos) and a small gallery of real photos, about 1,000 in total. Your photo is compared against all 99 at once, and the family guess from step 4 is added as a vote:
+
+![Scoring table for four candidate variants](docs/readme/scoring.png)
+
+Look at the last row. That GMT-Master looks a fair bit like the photo, but the family classifier is almost sure this isn't a GMT-Master, so it gets pushed far down.
+
+The family shown on the website is simply the family of the winning variant. That way the headline and the list below it can never disagree.
+
+<details>
+<summary><b>The exact formula, and a few hand-made fixes</b></summary>
+
+For each variant *v*:
+
+```
+similarity(v) = 0.75 × cos(photo, reference vector of v)
+              + 0.25 × mean cos(photo, 3 nearest gallery photos of v)
+
+score(v)      = 50 × similarity(v) + 6 × ln P(family of v)
 ```
 
-- API Base URL: `http://localhost:8000`
-- Swagger Docs: `http://localhost:8000/docs`
+The reference vector is stable but blurry. The nearest gallery photos help variants that are only known from a few pictures. A bigger gallery weight made things worse.
 
-### 2. Frontend Setup
+Real data needed some special cases:
+
+- **Sky-Dweller** has no photos sorted by variant, so the family gets one shared reference vector, and written descriptions decide the order inside it.
+- **Bright "Stella" dials** have their own gallery photos, which only count when your photo passes a dial-colour check. Otherwise they stole matches from ordinary watches.
+- **Submariner COMEX** differs from a normal black Submariner only in tiny print the model can't read. Worse, every retailer photo labelled "COMEX" turned out to be an ordinary Submariner. So it can appear in the list but is never put first.
+
+Code: [`src/engines/fast/identify.py`](src/engines/fast/identify.py).
+</details>
+
+## Step 6: Show the evidence
+
+The answer is the top 3 variants, each with its reference numbers and a real photo, picked to look as much like yours as possible. If the top two are too close to call, the site says "closest known matches" instead of pretending to be sure.
+
+This matters more than it sounds. Version 1 gave you a name and a Google Images link and told you to check yourself. Now the proof is right next to your photo.
+
+## A harder example
+
+Clean photos are easy. Here's Kevin O'Leary holding a very loud watch in a very busy room:
+
+![The pipeline on a photo of Kevin O'Leary holding a Rainbow Daytona](docs/readme/busy-photo.png)
+
+The family classifier is only 39% sure it's a Daytona. The variant matching sees the rainbow bezel, and together they get it right.
+
+---
+
+# How I got here
+
+The pipeline above is not what I built first.
+
+## Chapter 1: Chain everything together
+
+My first design was the obvious one: find the watch, straighten it, crop the dial, classify it.
+
+![Version 1 pipeline](docs/readme/version-1.png)
+
+**Grounding DINO** (a detector you can prompt with words) found the watch. Classic **OpenCV** code rotated it upright and cut out the dial. An **EfficientNet-B0** that I fine-tuned named the family. **CLIP** picked the variant by comparing the photo with text like "black dial, ceramic bezel".
+
+It worked, and the test score was fantastic: **99.2% accuracy**.
+
+## Chapter 2: The 99% was a lie
+
+Then I tried it on photos from actual people: wrists, shop windows, events. It got 24 out of 73 right. **33%.** On a larger set of 133 real photos, **38%**.
+
+The reasons, once I went looking:
+
+- **Every training photo came from one retailer.** Same white background, same lighting, same angle. The model learned what *that shop's photos* look like.
+- **The test set leaked.** I had split the data photo by photo, so different shots of the same watch landed in both training and testing. 13% of test photos had a near-twin in training.
+- **Some labels were wrong**, and the classes were lopsided: about 6,000 Datejust photos against about 150 Milgauss.
+
+A test that shares its source with the training data doesn't measure what you think it measures. This was the most useful thing the project taught me.
+
+## Chapter 3: Fix the data
+
+I split by listing instead of by photo, removed the near-duplicates (leak: 13% → 0.3%), audited labels, balanced the classes, and fixed some embarrassing preprocessing bugs (ignored phone rotation, watches flipped upside down). Then I added augmentation that makes studio shots look like phone photos: blur, glare, JPEG noise, swapped backgrounds.
+
+Real-photo accuracy went from **38% to 54%**. Real progress, still bad. The full log is in [`docs/data_quality_log.md`](docs/data_quality_log.md).
+
+## Chapter 4: Swap the brain
+
+The website was already loading CLIP for the variant step, and CLIP was pretrained on every kind of photo imaginable. So: what if I throw away my fine-tuned CNN, keep CLIP frozen, and train one linear layer on top?
+
+**66%** on the same real photos. A model I barely trained crushed the one I spent hours training, because it had already seen the real world.
+
+Then I started adding real photos to the training data, and testing only on photographers the model had never seen:
+
+| On the same 133 real photos | Accuracy |
+|---|---|
+| EfficientNet, retailer photos only | 38% |
+| EfficientNet, cleaned data + augmentation | 54% |
+| CLIP + linear layer | 66% |
+| CLIP + linear layer, trained with some real photos* | 79% |
+
+<sub>*Measured by cross-validation, where the same setup without real photos scored 70%. As I collected more photos from more families, the score on the bigger, harder set settled around 72%.</sub>
+
+## Chapter 5: Tear down the chain
+
+72% was a ceiling, and the reasons were built into the design:
+
+1. **One early mistake was final.** If the family was wrong, the right variant could never appear, because I only searched inside that family.
+2. **Every preprocessing step could break.** A watch seen at an angle isn't a circle, so the dial crop fails. I measured it: my rotation step actually made accuracy *worse* (62% → 59%).
+3. **It was slow.** Three models on a GPU meant about 40 seconds of staring at a spinner after any quiet period.
+4. **It couldn't show its work.**
+
+The first fix I tried was a dead end. I replaced the huge detector with a tiny YOLO model trained on its boxes. It was 270 times faster on CPU, but it was far worse at saying "that's not a watch" (it caught 1 of 38, against 14), so it failed the bar I had set.
+
+The real fix came from the bake-off above. With SigLIP2, the plain uncropped photo scored **89%**, and all that careful dial cropping added only about a point. With CLIP it had been worth eleven. The better model had made most of my pipeline unnecessary.
+
+So I deleted it. No detector, no rotation, no dial crop, no CNN. One model, a CPU, and variants matched against photos instead of descriptions.
+
+| | Before | After |
+|---|---|---|
+| Neural networks | 3 | 1 |
+| Hardware | GPU | CPU |
+| Cold start | about 40 s | about 6 s |
+| Right family, real photos | about 70% | 91% |
+| Right variant, same 31 real photos | 15 | 25 |
+
+<sub>The two family numbers come from different photo sets, so treat the gap as a rough guide. In the bake-off, on identical photos, it was 68% for CLIP against 92% for SigLIP2.</sub>
+
+---
+
+# Where it still struggles
+
+![Accuracy per family](docs/readme/per-family.png)
+
+- **Lookalikes.** The Datejust is the hardest big family. It comes in endless dials and bezels and borrows the looks of its siblings.
+- **Rare watches.** Some families have only a handful of real test photos, so I can't honestly say how good the model is on them.
+- **Tiny details.** At 256 px, the model can't read the small print that separates some variants.
+- **Other brands.** It checks that there's a watch, not that it's a Rolex. Show it a Tudor and it will confidently name the closest Rolex.
+- **Small test sets.** 294 photos for families and 31 for variants, with some labels taken from photo titles. Good enough to compare designs, not good enough to quote to the decimal.
+
+<details>
+<summary><b>How I test it</b></summary>
+
+- 5-fold cross-validation on real photos, split by photographer or website, so the model is never tested on someone whose photos it trained on.
+- Reference photos that are near-duplicates of a test photo (cosine similarity above 0.95) are hidden for that photo.
+- The 294-photo number leaves out Land-Dweller (159 of 160) and Sky-Dweller (470 of 471), because those are mostly shop photos and would inflate it.
+
+Code: [`src/evaluation/fast_served.py`](src/evaluation/fast_served.py). Raw results: [`experiments/results/fast_served.json`](experiments/results/fast_served.json).
+</details>
+
+---
+
+# Run it locally
+
+You need Python 3.11+ and Node.js 18+.
+
+```bash
+git clone https://github.com/AlexDaPiggie/Rolex_Finder_DeepLearning_Model.git
+cd Rolex_Finder_DeepLearning_Model
+pip install -r requirements.txt
+```
+
+**Backend.** The new `fast` engine needs the SigLIP2 image model exported to ONNX (about 370 MB, too big for git). The export code is in [`experiments/modal/modal_siglip.py`](experiments/modal/modal_siglip.py). Save the file as `models/siglip_vision.onnx`, then:
+
+```bash
+pip install onnxruntime
+uvicorn src.api.fast_app:app --port 8000
+```
+
+No export? The older `standard` engine (detector + CLIP) runs straight from a clone and downloads its weights on first start:
+
+```bash
+uvicorn src.api.standard_app:app --port 8000
+```
+
+**Website**, in a second terminal. Put `VITE_API_URL=http://localhost:8000` in `front_end/.env.development.local`, then:
 
 ```bash
 cd front_end
@@ -86,293 +278,10 @@ npm install
 npm run dev
 ```
 
-- UI URL: `http://localhost:5173`
-
-### 3. Training & Evaluation (Optional)
-
-#### Prepare Dataset
-Organize data inside `data/processed/` with class folders:
-```
-data/processed/
-├── train/
-│   ├── submariner/
-│   ├── daytona/
-│   └── ...
-├── val/
-└── test/
-```
-
-#### Train Model
-Fine-tune EfficientNet-B0 on the 14 Rolex families:
-```bash
-python -m src.training.train --epochs 5 --batch-size 16 --learning-rate 1e-4
-```
-- Automatically saves the best checkpoint to `models/rolex_classifier_model.pt`.
-
-#### Evaluate Model
-Evaluate the trained checkpoint on the test set:
-```bash
-python -m src.training.evaluate
-```
+It opens at `http://localhost:5173`.
 
 ---
 
-## Benchmark
+<sub>**Photo credits.** Sample Daytona: Shuntfield, CC BY-SA 4.0. [Jensen Huang at Stanford](https://commons.wikimedia.org/wiki/File:Jensen_huang_stanford_2026-04-30_011.jpg): Anders Eidesvik, CC BY 4.0. Kevin O'Leary: video frame. Variant photos: 1stdibs.com, swisswatchexpo.com, materialgood.com, chrono24.co.uk, Matt C (CC BY 2.0). Diagrams are generated by [`src/scripts/make_readme_figures.py`](src/scripts/make_readme_figures.py).</sub>
 
-Run `python -m src.training.benchmark --check-leakage` to measure the family classifier on the held-out test split.  The command prints per-class scores, confusion pairs and calibration, and writes a markdown summary to the `docs` folder.
-
-| Metric (14 families, 3,731 test images) | Value |
-|---|---|
-| Top-1 accuracy | 99.2% |
-| Top-3 accuracy | 99.9% |
-| Macro F1 | 0.985 |
-
-**Read this carefully:** this is an optimistic upper bound. The test images come from the same retailer as the training images, about 13% of them have a near-duplicate in the training set, and it measures the classifier only (not detection, alignment or variant matching) and not real phone photos.
-
-Each `/predict` response includes `timings_ms` (decode, preprocess, classify, variant_match, total), and `/health` reports `startup_timings_ms` for model loading, so the cold start can be measured. Add `?include_steps=true` to `/predict` to get the preprocessing step images (debug only).
-
-## Land-Dweller (family 15, added after the first release)
-
-The Rolex Land-Dweller (2025) did not exist in the original training data, so the model could not name it.
-It is now a 15th family, added without retraining the EfficientNet (the CLIP head is the live family model).
-
-- Photos: 160 shop and hands-on photos from 127 sites, found by web image search, titles required to say Land-Dweller, curated by eye (movements, bracelets, side views and group shots removed, at most 5 per site).
-- Training: the same CLIP head, with the Land-Dweller photos repeated 4 times (the other families use 10).
-- Result (creator-grouped 5-fold CV, `experiments/scripts/ld_weight.py`): Land-Dweller 98% right family. The photos are mostly shop shots, so real-world recall will be lower.
-- Cost: the other 14 families drop from 72.2% to 70.1% on real photos, mainly Datejust photos guessed as Land-Dweller. Retailer test set: 97.0% (was about 97%).
-- Variants: 4 (Steel and White Gold, Everose Gold, Platinum, Diamond-Set Bezel) with text prompts only, no trained variant head yet.
-- Not covered: the Sky-Dweller and other models still missing from the 15 families.
-- `data/processed/class_mapping.json` is git-ignored: add `"land_dweller": 14` there before running the Modal scripts.
-
-## Unknown-watch handling ("not a Rolex I know")
-
-The family model always names the closest Rolex family, so a photo of an Omega would come back as a Rolex guess.
-A gate now rejects photos that look like another brand. It is built but **off by default** (`OPEN_SET=on` turns it on).
-
-- Score: CLIP zero-shot on the cropped watch. A softmax between "a photo of a Rolex watch" and 25 other-brand
-  prompts (20 brands plus generic ones). Reject when the Rolex probability is below 0.0196.
-- Threshold chosen so 5% of real Rolex photos are wrongly rejected (294 real photos, `experiments/results/open_set_gate.json`).
-- Test set: 357 non-Rolex photos from 22 brand groups (open-licence and web search, curated by eye).
-- Result: 84% of other-brand photos rejected, AUROC 0.97. Brands with no prompt of their own: about 77-80%.
-- Weak spot: look-alikes. Tudor 8%, Omega 48%, Seiko 75% (Black Bay, Seamaster and diver styles resemble a Rolex).
-- Family confidence alone is almost useless for this (AUROC 0.61), and distance to Rolex training photos is weak (0.79).
-- Both numbers use the same photos that set the threshold, so treat them as slightly optimistic.
-- The UI shows "Not a Rolex I know", a Google Lens link (opens Lens, no photo is sent by this site) and a
-  "Show the closest Rolex anyway" option.
-
-Files: `src/training/open_set_gate.py`, `models/open_set.pt`, `experiments/scripts/open_set.py`, `experiments/scripts/open_set_unseen.py`,
-`src/collection/other_brands_web.py`.
-
-## Serverless Cloud Deployment (Modal)
-
-[`deploy/modal_standard.py`](deploy/modal_standard.py) configures serverless GPU execution:
-
-- **Build-Time Model Pre-baking**: Hugging Face models (`grounding-dino-base`, `clip-vit-base-patch16`) are downloaded during container build via `.run_function()`, eliminating cold-start download latency.
-- **Auto Scale-Down**: Shuts down GPU after 20 minutes idle (`scaledown_window = 1200s`). `min_containers` defaults to 0; set `ROLEX_MIN_CONTAINERS=1` when deploying to keep one GPU warm (about $0.80/hour on an L4) before showing the site to someone. Up to 3 containers run in parallel so visitors do not queue.
-
-```bash
-modal secret create rolex-huggingface HF_TOKEN=your_token
-modal deploy deploy/modal_standard.py
-```
-
----
-
-## Repository Structure
-
-```
-Rolex_Finder_DeepLearning_Model/
-├── data/                       # Scraped dataset & processed class mappings
-├── front_end/                  # React + Vite frontend source
-├── models/                     # PyTorch model weights (.pt)
-├── src/
-│   ├── api/
-│   │   └── main.py             # FastAPI router, CORS, and inference endpoint
-│   ├── collection/             # Web scraping scripts
-│   ├── detection/
-│   │   └── watch_cropper.py    # Grounding DINO detection, PCA alignment, contour dial extraction
-│   ├── identify/
-│   │   ├── clip_matcher.py     # Zero-shot CLIP ranking pipeline
-│   │   ├── rolex_variants.json # Variant reference IDs and prompt catalog
-│   │   ├── summary.py          # Output formatting utilities
-│   │   └── variants.py         # Catalog lookup helpers
-│   ├── inference/
-│   │   ├── device.py           # Device resolver (CUDA / CPU fallback)
-│   │   └── warmup.py           # Pre-warm model cache in memory
-│   └── training/
-│       ├── dataset.py          # PyTorch Dataset and augmentations
-│       ├── evaluate.py         # Evaluation and validation metrics
-│       └── train.py            # Training loop
-├── deploy/                     # Modal apps and the Dockerfile
-├── experiments/modal/          # Modal training and feature jobs
-├── requirements.txt            # Python dependencies
-└── README.md                   # Project documentation
-```
-
----
-
-## What are the Limitations of this Project ?
-- **False Positives on images containing no watch**
-    - The pipeline relies entirely on Grounding Dino with the prompt `"watch. wristwatch"` to detect whether a watch appears in the image or not. Consequently, if there's an object that looks like a watch/wristwatch, or in shape round, clocks, having bracelets,...; they would be mistaken for a watch. 
-    - This problem could be addressed in the future by adding a particular watch classification model or a stricter bounding box.
-
-- **Closed Catalog Constraints**
-    - The model can only classify the 14 trained Rolex families in the catalog and could only detect among the variants for each family in [`rolex_variants.json`](assets/rolex_variants.json). Rolex pieces that don't appear in the catalog couldn't be recognized. 
-    - This is a trivial problem because the catalog for Rolex families almost cover all common/uncommon Rolex watches found on the Internet. Only rare/vintange/unique off-catalog watches could run into this problem. 
-
-- **Severless cold-start latency (~40s)**
-    - Modal platform scales down to 0 CPU instances when idel to elimate hosting costs. When cold start, it takes roughly 40 seconds to spin up the container and load models into GPU memory.
-    - Because this project is maintained by one person with insufficient funding, running GPU 24/7 is impossible. The website employs a simple solution for this by implementing a lightweight CPU-based warm-up ping (Loading the Modal platform right at the moment someone opens up the website). 
-
-- **Limited model architecture exploration**
-    - The classifier currently only uses fine-tuned EfficientNet-B0 without benchmarking against other modern computer vision architectures. The reason is because training and benchmarking cost a huge amount of time (training EffNet-B0 takes ~5 hours), which would expand the time cost for this project significantly, not to mention that EfficientNet-B0 has already been an outstanding architecture for this project.
-    - In the future, it's worth experimenting with ConvNeXt, Swin Transformers, or deeper EfficientNet variants (B4/B7) to compare the accuracy - latency trade-offs.
-
-- **Ambiguity in CLIP**
-    - The reason why CLIP is used in the first place is because training EfficientNet-B0 on every single Rolex variant would be an incredibly tedious task, requiring huge amount of data and time training, leaving alone the size of the model and latency for loading it on Modal. Hence, CLIP emerges as the best alternative for this problem. 
-    - However, because CLIP embeddings rely entirely on text description, variants with similar description (metals, style, dial,...) could easily be mistaken for one another.
-
-
----
-
-## Data Quality Improvements
-
-Short log of what was wrong with the data and what was done.
-
-### Problems found
-- **One source only.** All training photos come from one retailer (swisswatchexpo). Clean studio shots. Real phone photos look different.
-- **Train and inference did not match.** Training used full photos. The website feeds tight dial crops.
-- **Test set leaked.** Split was random per photo. Other photos of the same watch sat in train and test. First check: 13% of test images had a near-duplicate in train.
-- **Some wrong labels.** Retailer category pages are not always right (for example a Datejust listed under Oyster Perpetual).
-- **Very uneven classes.** Datejust about 6,000 train images. Milgauss about 150.
-
-### What was done
-1. **Benchmark first.** `python -m src.training.benchmark --check-leakage` gives top-1, top-3, per-class scores, calibration and a leak check.
-2. **Group split.** `src/training/group_split.py`. All photos of one listing go to the same split. Output: `data/grouped`.
-3. **Label audit with two independent signals.** `src/training/audit_labels.py`.
-   - Signal 1: family named in the image file name.
-   - Signal 2: what the current model predicts.
-   - Both agree on another family: relabel. Signals conflict with the label and each other: remove. Model sides with the label: keep (families overlap, for example a Datejust on a President bracelet).
-   - Result: 74 images relabelled from a first review page (model confident), then 17 relabelled and 10 removed by the audit. About 0.4% of the data.
-4. **Removed leaked images.** `src/training/dedupe_splits.py`. 659 val/test images that copy a train image were moved to `data/grouped/_removed/leak`. Hash: 256-bit difference hash, distance 6 or less. (A first 64-bit hash flagged 96% of images. Too coarse, replaced.)
-5. **Crop like the website.** `src/training/prepare_crops.py` runs detect, align, dial crop on every training image. Images where no watch is found are dropped, because the website would reject them too. Runs on a Modal GPU (`modal_train.py`).
-6. **Class balance.** Loss weights by inverse class frequency (`--balance loss`).
-7. **Phone-photo augmentation.** Blur, JPEG compression and glare added to training (`src/training/dataset.py`). No horizontal flips (they break dials and crown side).
-8. **Open-licence real photos.** `src/collection/commons.py` collects Wikimedia Commons photos (CC0, public domain, CC BY, CC BY-SA only) with author and licence in `data/commons/manifest.csv`. Meant for a real-world test set, not mixed into training. Yield is small (few photos for rare families) and Commons rate-limits scripts hard.
-9. **Preprocessing bugs fixed.** EXIF rotation, wrong dial box height, watch turned upside down by 180 degrees, black corners after rotation.
-
-### Not done, and why
-- **More retailer scraping.** Checked a few retailers. Listing pages are rendered by JavaScript, some robots.txt files set slow crawl delays for AI crawlers, and terms of use are unclear. Low gain for the risk. Better source: your own photos and consented user uploads.
-- **Offline synthetic copies.** On-the-fly augmentation does the same job without storing more files.
-
-### Still open
-- A bigger, hand-checked real-world test set (20-30 photos per family, not from the retailer). It is the number that matters. Started with 73 photos, see Results.
-- "Not a Rolex" negative images, to train and test out-of-scope rejection.
-- Reference-level labels (for example 116508) to replace CLIP text prompts with photo retrieval.
-
-### Results
-Cleaned data: 18,826 train / 2,076 val / 2,006 test images (14 families). Leak rate of the test set: 13% before, 0.3% after (6 images).
-
-Modal GPU run (crop, train 10 epochs with class-balanced loss, benchmark), same test split for both models:
-
-| Model | Top-1 | Top-3 | Macro F1 | Calibration error (lower is better) |
-|---|---|---|---|---|
-| New model (`models/experimental/candidate.pt`, trained on cleaned, cropped data) | 99.45% | 99.90% | 0.992 | 0.003 |
-| Current live model | 99.45% | 99.95% | 0.994 | 0.006 |
-
-What this means:
-- **No measurable gain on this test set.** Both score the same. The live model was trained on images that overlap this test set (old random split), so its number is inflated. The new model never saw these images, so its number is the honest one. The new model is better calibrated.
-- **This test set is too easy.** Same retailer, same clean photos. It cannot show whether the new model works better on phone photos. The real-world test set (see "Still open") is needed for that.
-- The crop step found a watch in all but 1 of 23,000 images, so almost nothing was dropped.
-- The live model was not replaced. Compare both on real photos first.
-
-**First real-world check.** 73 open-licence photos (Wikimedia Commons and Flickr via Openverse: wrists, shop windows, events), full pipeline through the live API: 24 of 73 correct (33%). The labels come from titles and categories, so some are wrong, and the set is small. Do not trust the exact number. It does show that the 99% above does not carry over to real photos. Collector: `src/collection/openverse.py` (rate-limited, so growth is slow). Images are private (not in the repo) because some licences forbid redistribution.
-
-Full tables are written by `experiments/modal/modal_train.py` (see its docstring).
-
----
-
-## Methods (for the project documentation)
-
-Plain summary of how the model is trained, how the data is cleaned, and how images are preprocessed.
-
-### 1. Image preprocessing (runs on every upload)
-Code: `src/api/standard_app.py`, `src/detection/watch_cropper.py`.
-
-1. **Decode and fix rotation.** Read EXIF orientation so sideways phone photos stand up.
-2. **Find the watch.** Grounding DINO with the prompt `"watch. wristwatch."`. Best box, 12% padding. No box means "No watch found".
-3. **Align.** Find the bracelet direction from edge pixels (PCA). Rotate by the shortest turn (never more than 90 degrees, so the watch is not flipped upside down). Fill rotated corners with the border colour.
-4. **Dial crop.** Pick the round contour nearest the centre and crop it with 40% padding. If none is found, keep the aligned image.
-5. **Classify** the family, then rank the variants (see below).
-
-Tested on 133 real photos, accuracy by preprocessing variant (CLIP head):
-
-| Variant | Accuracy |
-|---|---|
-| Whole photo | 48% |
-| Detector crop only | 62% |
-| Crop + align | 59% |
-| Crop + align + dial crop (used) | 66% |
-
-Alignment alone did not help. The dial crop helped most. Old bugs fixed: dial box used width instead of height, 180-degree flips, black corners, no EXIF rotation.
-
-### 2. Model training
-Code: `src/training/`.
-
-- **Family classifier, version 1:** EfficientNet-B0 fine-tuned on retailer dial crops. `python -m src.training.train`.
-- **Class balance:** loss weighted by inverse class frequency (`--balance loss`).
-- **Augmentation:** `--real-aug` makes studio photos look real (`src/training/real_aug.py`): white background swapped for wood, skin, cloth, leather or dark textures with a soft shadow; close-up crops; tilt; perspective; colour; glare; blur; JPEG compression. No horizontal flips (they break dials and the crown side).
-- **Two views:** train on both full studio photos and dial crops (`--data-root crops originals`), so the model copes with different crops.
-- **Family classifier, version 2 (CLIP head):** the site already loads CLIP B/16 for variant matching. Its image embeddings (512 numbers) go into a linear layer trained on about 113,000 augmented samples (`experiments/modal/modal_improve.py` makes the embeddings, `src/training/clip_head.py` trains the head). CLIP was pretrained on varied web photos, so it copes with real photos better than a CNN trained on one retailer. Extra cost at inference: one small matrix multiply.
-- **Variants (version 1):** CLIP zero-shot text prompts per family (`assets/rolex_variants.json`). On retailer test photos with the family given: top-1 58%, top-3 86%. Weak: Submariner (top-3 48%), Cellini, GMT-Master.
-- **Variants (version 2, live):** a trained head on CLIP embeddings. Labels come for free: retailer file names contain reference numbers (for example `126303`), and each reference belongs to one catalog variant (`src/evaluation/benchmark_variants.py`). About 6,200 labelled train photos, 53 of 95 variants have 5+ photos. Final score = 30% text prompts + 70% head (variants with no photos keep the text score only). Retailer test: top-1 97.8%, top-3 99.6%. On 17 real photos with a reference in the title: top-1 59% (10 of 17) against 35% (6 of 17) for text prompts only. Re-measured on 31 real photos: top-1 48% (15 of 31), top-3 87% (27 of 31), most misses are near-twin variants. Train: `python -m src.training.variant_head` (features from `modal run experiments/modal/modal_improve.py::variants`). Set `VARIANT_MODEL=zero_shot` to turn the head off.
-- **Where it runs:** training and feature extraction on Modal L4 GPUs (`experiments/modal/modal_train.py`, `experiments/modal/modal_improve.py`). Heads and comparisons run on a laptop CPU.
-
-### 3. Data quality (details in the section above)
-Group split by listing, label audit (file name text plus model), leak removal, cropping like the site, class weights, real-photo augmentation, open-licence real photos for testing.
-
-**Real-photo test set.** 133 photos after removing race cars, non-watch images and duplicates (196 collected). Sources: Wikimedia Commons and Flickr through Openverse. Labels come from titles, so some are wrong. Never train on it. Many are NC or ND licensed, so the photos are private and not in the repo. Some licences are CC BY-NC-ND. Training on them is the owner's decision.
-
-### 4. Results
-
-| Model | Real photos (133) | 95% interval | Retailer test, clean |
-|---|---|---|---|
-| Live model (EfficientNet, retailer photos only) | 38.3% | 30-47% | 99.45% (inflated, see above) |
-| EfficientNet retrained on cleaned data | 51.1% | 43-60% | 99.45% |
-| EfficientNet with real-photo augmentation + two views | 54.1% | 46-62% | not yet measured |
-| CLIP embeddings + linear head | 66.2% | 58-74% | 97.1% |
-
-**Adding real photos to training (2026-11-16).** The 133 real photos were added to the head's training data (full, crop and dial views, repeated 10 times). Held-out check: 5-fold cross-validation split by photographer (`--cv-weights 0 10`), so no creator is in both train and test:
-
-| Head | Held-out real-photo accuracy | 95% interval |
-|---|---|---|
-| Retailer + augmentation only | 69.9% | 62-77% |
-| Plus real photos in training | 78.9% | 71-85% |
-
-Datejust went from 48% to 67% held out. The retailer test stayed the same (97.0%). The live head is trained on all 133 photos, so it no longer has a clean real-photo test. New photos are needed for the next honest number (the collectors keep running: `src/collection/openverse.py`, `src/collection/commons.py`).
-
-**Second round (2026-11-16): more families, fresh photos.** 140 new photos were curated (282 collected, 142 removed: race cars, pouches, straps, movements, duplicates, wrong labels) and cover all 14 families. Before training on them, the live head was scored on them through the API: **57.1% (80 of 140)**. It was weakest on Sea-Dweller (read as Submariner, 11 of 27 right), Oyster Perpetual (0 of 15) and President (4 of 12, read as Datejust). Then all 273 real photos were used with creator-grouped cross-validation: **65.6% without real photos in training, 71.4% with them** (95% interval 66-77%; weights 2 to 20 all give 70-71%). Per family it helps Sea-Dweller (41% to 70%), GMT-Master (71% to 94%) and Datejust (52% to 67%). It hurts Submariner (82% to 46%, now confused with Sea-Dweller). Oyster Perpetual (13%) and President (33%) stay weak: they look like Datejust, and the photos are vintage or ladies models. Oysterquartz has no real photos. The retailer test went from 97.1% to 96.4%. The head trained on all 273 photos is live. Yacht-Master (6), Turn-O-Graph (5) and Oysterquartz (0) are too small to trust.
-
-**Third round (2026-11-17): 21 more photos, no redeploy.** A second Openverse run (with an API token) found 38 new photos, 21 usable (17 Submariner, 4 Sea-Dweller), so 357 real photos in total. Creator-grouped cross-validation: 65.6% without real photos in training, 72.1% with them (95% interval 67-77%), against 71.4% on 273 photos. Submariner 62%, Sea-Dweller 74% (different photo sets, so not directly comparable with the round before). The gain from 21 photos is under 1 point, below the 5-point rule, so the live head was not retrained. Rare families (Yacht-Master 6, Turn-O-Graph 5, Oysterquartz 0) still need more photos.
-
-**Deployed:** the CLIP head is the live family classifier since 2026-11-16 (rule: clearly better on real photos; the retailer drop of 2.4 points was accepted because the old 99.45% is inflated). Roll back with `FAMILY_MODEL=effnet` and `modal deploy deploy/modal_standard.py`.
-
-Lessons:
-- A 99% score on retailer photos says little about real photos. Real photos need a real test set.
-- Datejust photos are often called President (similar looking, overlapping labels). Explorer and Air-King are weak. Cellini acts as a catch-all for dark or odd backgrounds.
-- Ensembling the CLIP head with the CNN did not beat the head alone.
-
-### 5. Reproduce
-```
-python -m src.training.group_split
-python -m src.training.audit_labels --apply
-python -m src.training.dedupe_splits
-modal run experiments/modal/modal_improve.py::features      # CLIP features (needs data on the Modal volume, see modal_improve.py)
-modal run experiments/modal/modal_improve.py::real          # real photos through detection
-python -m src.training.clip_head          # trains the head and writes a report to docs/
-python -m src.training.clip_head --cv-weights 0 10 --real-weight 10   # the live head: adds real photos, prints grouped CV
-```
-The API uses `models/clip_head.pt` when it exists. Set `FAMILY_MODEL=effnet` to use the EfficientNet instead.
-
-**Front end (2026-11-17).** Flat shape system (2px corners, no shadows, no gradients), results as a ranked list (best match large, no scores), an intro with "how it works" and honest accuracy, and a close-call note when two families look alike (for example Submariner and Sea-Dweller). 23 of the 95 variants show an example photo from Wikimedia Commons (CC0, public domain, CC BY, CC BY-SA, credit under each photo). The other variants show no photo. Design research notes: `design-refs/references.md`.
-
-**How it works page.** Diagrams drawn in the browser (`front_end/src/how-it-works`) from one real run of the fast pipeline. Refresh the numbers with `python -m src.evaluation.fast_served`, then `python src/scripts/make_how_it_works_assets.py`.
+<sub>This is a personal project and is not affiliated with Rolex.</sub>
