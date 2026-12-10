@@ -4,7 +4,7 @@ const AUTHORS_DATA = [
   {
     name: "Phong Nguyen (Alex)",
     role: "Machine Learning & Backend",
-    desc: "Scraped the Rolex photo dataset, trained the family classifier, built the recognition pipeline down to the exact variant, FastAPI backend, made Figma design and used coding agents to refine UI/UX, and deployed on Modal and Render.",
+    desc: "Built the Rolex photo dataset & FastAPI backend, designed machine learning pipeline, trained the models, and deployed on Modal and Render.",
     image: "images/phong.jpg",
     contacts: [
       { label: "Github", url: "https://github.com/AlexDaPiggie" },
@@ -17,7 +17,7 @@ const AUTHORS_DATA = [
   },
   {
     name: "Huy Phan (Hertzy)",
-    role: "Frontend Development & UI/UX Design",
+    role: "Developing the website from [Figma design](https://www.figma.com/design/JvzpwAEPhSpTFqzpf72Ezh/Rolex_Recog_UI?node-id=0-1&t=oeYxbgn8zixFBz3F-0): Creating interactions, visual effects, UI&UX refinement, and Vercel deployment.",
     desc: (
       <>
         Built the website in React from{" "}
