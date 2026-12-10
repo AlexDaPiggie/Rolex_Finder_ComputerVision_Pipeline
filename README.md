@@ -252,8 +252,8 @@ Code: [`src/evaluation/fast_served.py`](src/evaluation/fast_served.py). Raw resu
 You need Python 3.11+ and Node.js 18+.
 
 ```bash
-git clone https://github.com/AlexDaPiggie/Rolex_Finder_DeepLearning_Model.git
-cd Rolex_Finder_DeepLearning_Model
+git clone https://github.com/AlexDaPiggie/Rolex_Finder_ComputerVision_Pipeline.git
+cd Rolex_Finder_ComputerVision_Pipeline
 pip install -r requirements.txt
 ```
 
