@@ -8,7 +8,7 @@
 | **Phong Nguyen (Alex)** | **Huy Phan (Hertzy)** |
 |---|---|
 | **Machine Learning & Backend** | **Frontend Development / UI-UX Design** |
-| Built the Rolex photo dataset & FastAPI backend, designed machine learning pipeline, trained the models, and deployed on Modal and Render. | Developing the website from [Figma design](https://www.figma.com/design/JvzpwAEPhSpTFqzpf72Ezh/Rolex_Recog_UI?node-id=0-1&t=oeYxbgn8zixFBz3F-0): Creating interactions, visual effects, UI&UX refinement, and Vercel deployment. |
+| Built the Rolex photo dataset & FastAPI backend, designed & trained machine learning pipeline, refined UI/UX design using coding agents, handled Render & Modal deployment. | Developing the website from [Figma design](https://www.figma.com/design/JvzpwAEPhSpTFqzpf72Ezh/Rolex_Recog_UI?node-id=0-1&t=oeYxbgn8zixFBz3F-0): Creating interactions, visual effects, developing UI&UX layout, testing features going live, and Vercel deployment. |
 | GitHub: [@AlexDaPiggie](https://github.com/AlexDaPiggie)<br>LinkedIn: [Hoai Phong Nguyen](https://www.linkedin.com/in/hoai-phong-nguyen-9367a4384/)<br>Portfolio: [Phong Nguyen](https://phongnguyen.vercel.app/) | GitHub: [@hertzy-da-poet](https://github.com/hertzy-da-poet)<br>LinkedIn: [Huy Phan](https://linkedin.com/in/huy-linkedin) |
 
 ## Demo ([try the website](https://rolexfinder.onrender.com/))

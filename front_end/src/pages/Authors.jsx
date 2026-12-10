@@ -4,7 +4,7 @@ const AUTHORS_DATA = [
   {
     name: "Phong Nguyen (Alex)",
     role: "Machine Learning & Backend",
-    desc: "Built the Rolex photo dataset & FastAPI backend, designed machine learning pipeline, trained the models, and deployed on Modal and Render.",
+    desc: "Built the Rolex photo dataset & FastAPI backend, designed & trained machine learning pipeline, refined UI/UX design using coding agents, handled Render & Modal deployment.",
     image: "images/phong.jpg",
     contacts: [
       { label: "Github", url: "https://github.com/AlexDaPiggie" },
@@ -29,7 +29,7 @@ const AUTHORS_DATA = [
         >
           Figma design
         </a>
-      .Creating interactions, visual effects, UI&UX refinement, and Vercel deployment.
+      . Creating interactions, visual effects, developing UI&UX layout, testing features going live, and Vercel deployment.
       </>
     ),
     image: "images/huy.jpg",
