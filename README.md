@@ -13,7 +13,7 @@ Rolex Finder is a Python computer vision project for watch identification and vi
 | Built the Rolex photo dataset & FastAPI backend, designed & trained machine learning pipeline, refined UI/UX design using coding agents, handled Render & Modal deployment. | Developing the website from [Figma design](https://www.figma.com/design/JvzpwAEPhSpTFqzpf72Ezh/Rolex_Recog_UI?node-id=0-1&t=oeYxbgn8zixFBz3F-0): Creating interactions, visual effects, developing UI&UX layout, testing features going live, and Vercel deployment. |
 | GitHub: [@AlexDaPiggie](https://github.com/AlexDaPiggie)<br>LinkedIn: [Hoai Phong Nguyen](https://www.linkedin.com/in/hoai-phong-nguyen-9367a4384/)<br>Portfolio: [Phong Nguyen](https://phongnguyen.vercel.app/) | GitHub: [@hertzy-da-poet](https://github.com/hertzy-da-poet)<br>LinkedIn: [Huy Phan](https://linkedin.com/in/huy-linkedin) |
 
-## Demo ([try the website](https://rolexfinder.onrender.com/))
+## Watch Finder Demo
 
 ![Demo: copy a Rolex photo from Google Images, paste it into Rolex Finder, press Find, then check the matching reference on Google](docs/readme/demo.gif)
 
@@ -29,7 +29,7 @@ Why Rolex? Simply because I'm into them: cool brand, cool history, cool designs.
 
 I designed the website in Figma, Huy built the first version of it from that design and wired in the FastAPI backend, and I have kept refining it since. The machine learning is the part I'm telling you about below.
 
-## The short version
+## Accuracy and Speed
 
 | | Today's pipeline |
 |---|---|
@@ -52,7 +52,7 @@ Version 1 used three neural networks and a GPU, took about 40 s to wake up, and 
 
 The whole idea fits in one sentence: **turn the photo into a list of numbers, then see which Rolex has the most similar numbers.** Everything else is detail. Let's follow one photo through.
 
-## Step 1: Make two views of the photo
+## Prepare the Photo and Crop the Center
 
 Phone photos often store their rotation as a hidden tag, so first the photo is turned upright. Then it is copied into two views: the whole thing, and the centre 70%.
 
@@ -62,7 +62,7 @@ There is no step that "finds the watch" first. Version 1 had one, and it was the
 
 The heatmap on the right is my sanity check. I cover one small square of the photo, run the model again, and measure how much its output changed. It reacts most to the dial, not to the green cloth.
 
-## Step 2: Turn each view into 768 numbers
+## Turn Photos Into Numbers for Comparison
 
 Both views go through **[SigLIP2](https://huggingface.co/google/siglip2-base-patch16-256)** (base size, 256 px input). It's a vision transformer from Google that was trained on an enormous number of image and text pairs. It chops the image into a 16 × 16 grid of patches and boils the whole thing down to 768 numbers, called an *embedding*.
 
@@ -71,7 +71,7 @@ Think of it as coordinates. Two photos of the same watch land close together. A 
 I never fine-tune this model. It's frozen, exactly as downloaded. All the Rolex knowledge lives in the cheap layers that sit on top of it.
 
 <details>
-<summary><b>Why SigLIP2? The bake-off between six image models</b></summary>
+<summary><b>How Six Image Models Compared</b></summary>
 
 I didn't want to pick a model because it was trendy, so I ran the same test on six of them: embed the same photos, train the same linear classifier on top, score on the same real photos. I also wrote down the rule *before* running it: a new model has to beat my old one (CLIP) by at least 5 points to be worth switching.
 
@@ -87,7 +87,7 @@ The whole experiment cost about $2 of cloud time. Code: [`experiments/scripts/en
 One caveat: choosing the winner on the same photos you report flatters the winner a little.
 </details>
 
-## Step 3: Check there's actually a watch
+## Check Whether the Photo Shows a Watch
 
 People will upload anything. SigLIP2 was trained on images *and* text, so it can score a photo against a plain English sentence. The photo has to be closer to a sentence about a watch than to any sentence about something else.
 
@@ -95,13 +95,13 @@ People will upload anything. SigLIP2 was trained on images *and* text, so it can
 
 No second model, no extra training, basically free. In testing it let through all 925 watch photos and caught 35 of 38 non-watch ones. (The cut-off was checked on those same photos, so read that as slightly optimistic.)
 
-## Step 4: Guess the family
+## Identify the Rolex Model Family
 
 This is the only part I trained: a single linear layer that takes the 768 numbers and outputs a probability for each of **16 families**. It runs on both views and the two answers are averaged.
 
 It learned from about 19,000 cleaned retailer photos, plus a few hundred real-world photos that are repeated several times in training so the clean studio shots don't drown them out. Training a layer this small takes minutes, which means adding a new family is cheap. That's how the Land-Dweller (released in 2025, after my first version) got added.
 
-## Step 5: Find the exact variant
+## Find the Closest Rolex Variants
 
 A family isn't an answer. "Daytona" covers watches that differ by dial colour, bezel and metal, and by a lot of money. Training a classifier on every variant would need hundreds of labelled photos of each, which don't exist for the rare ones.
 
@@ -114,7 +114,7 @@ Look at the last row. That GMT-Master looks a fair bit like the photo, but the f
 The family shown on the website is simply the family of the winning variant. That way the headline and the list below it can never disagree.
 
 <details>
-<summary><b>The exact formula, and a few hand-made fixes</b></summary>
+<summary><b>How Match Scores Are Calculated</b></summary>
 
 For each variant *v*:
 
@@ -136,13 +136,13 @@ Real data needed some special cases:
 Code: [`src/engines/fast/identify.py`](src/engines/fast/identify.py).
 </details>
 
-## Step 6: Show the evidence
+## Show Reference Numbers and Matching Photos
 
 The answer is the top 3 variants, each with its reference numbers and a real photo, picked to look as much like yours as possible. If the top two are too close to call, the site says "closest known matches" instead of pretending to be sure.
 
 This matters more than it sounds. Version 1 gave you a name and a Google Images link and told you to check yourself. Now the proof is right next to your photo.
 
-## A harder example
+## Identifying a Daytona in a Busy Photo
 
 Clean photos are easy. Here's Kevin O'Leary holding a very loud watch in a very busy room:
 
@@ -156,7 +156,7 @@ The family classifier is only 39% sure it's a Daytona. The variant matching sees
 
 The pipeline above is not what I built first.
 
-## Chapter 1: Chain everything together
+## How the First Version Identified Watches
 
 My first design was the obvious one: find the watch, straighten it, crop the dial, classify it.
 
@@ -166,7 +166,7 @@ My first design was the obvious one: find the watch, straighten it, crop the dia
 
 It worked, and the test score was fantastic: **99.2% accuracy**.
 
-## Chapter 2: The 99% was a lie
+## Why Accuracy Dropped on Real Photos
 
 Then I tried it on photos from actual people: wrists, shop windows, events. It got 24 out of 73 right. **33%.** On a larger set of 133 real photos, **38%**.
 
@@ -178,13 +178,13 @@ The reasons, once I went looking:
 
 A test that shares its source with the training data doesn't measure what you think it measures. This was the most useful thing the project taught me.
 
-## Chapter 3: Fix the data
+## Clean Up the Training and Test Photos
 
 I split by listing instead of by photo, removed the near-duplicates (leak: 13% -> 0.3%), audited labels, balanced the classes, and fixed some embarrassing preprocessing bugs (ignored phone rotation, watches flipped upside down). Then I added augmentation that makes studio shots look like phone photos: blur, glare, JPEG noise, swapped backgrounds.
 
 Real-photo accuracy went from **38% to 54%**. Real progress, still bad. The full log is in [`docs/data_quality_log.md`](docs/data_quality_log.md).
 
-## Chapter 4: Swap the brain
+## Switch to CLIP and Train on Real Photos
 
 The website was already loading CLIP for the variant step, and CLIP was pretrained on every kind of photo imaginable. So: what if I throw away my fine-tuned CNN, keep CLIP frozen, and train one linear layer on top?
 
@@ -201,7 +201,7 @@ Then I started adding real photos to the training data, and testing only on phot
 
 <sub>*Measured by cross-validation, where the same setup without real photos scored 70%. As I collected more photos from more families, the score on the bigger, harder set settled around 72%.</sub>
 
-## Chapter 5: Tear down the chain
+## Simplify Watch Matching with SigLIP2
 
 72% was a ceiling, and the reasons were built into the design:
 
