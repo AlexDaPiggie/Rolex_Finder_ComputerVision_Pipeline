@@ -1,8 +1,10 @@
-# [Rolex Finder](https://rolexfinder.onrender.com/)
+# [Rolex Finder - Rolex Watch Identification by Photo](https://rolexfinder.onrender.com/)
 
-**Upload a photo of a Rolex. Get back the family, the variant, the reference number, and a real photo to compare it with.**
+**Identify a Rolex from a photo.** Upload or paste a watch photo to find its model family, likely variant, and reference number, with a matching photo to compare. Rolex Finder covers families such as the Submariner, Daytona, Datejust, and GMT-Master.
 
 [Try the website](https://rolexfinder.onrender.com/) · [How it works](#how-it-works) · [How I got here](#how-i-got-here) · [Run it locally](#run-it-locally)
+
+Rolex Finder is a Python computer vision project for watch identification and visual search. Its CPU-only `fast` engine uses SigLIP2 image embeddings, ONNX Runtime, and a linear classifier to identify the family, then ranks variants by image similarity. The web app serves predictions through a FastAPI backend.
 
 ## Authors
 | **Phong Nguyen (Alex)** | **Huy Phan (Hertzy)** |
