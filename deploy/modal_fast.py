@@ -1,10 +1,11 @@
 """
-TEST deployment of the fast pipeline (src/api/fast_app.py) on a Modal CPU container. Separate app: the live
-`rolex-watch-recognizer` is not touched.
+Deployment of the fast pipeline (src/api/fast_app.py) on a Modal CPU container. By default it goes to the test app
+`rolex-fast-test`. With ROLEX_LIVE=on it replaces the live `rolex-watch-recognizer`, the address the website calls.
 
     modal run experiments/modal/modal_siglip.py          # once: puts vision.onnx on the volume
     python -m src.training.siglip_head # writes models/siglip_head.npz
-    modal deploy deploy/modal_fast.py
+    modal deploy deploy/modal_fast.py  # test app
+    ROLEX_LIVE=on modal deploy deploy/modal_fast.py  # live app
     modal app stop rolex-fast-test     # remove it again
 
 No GPU, no torch. Memory snapshots are off: in tests they did not shorten the typical cold start and gave the slowest run
@@ -16,7 +17,8 @@ from pathlib import Path
 import modal
 
 APP_ROOT = Path(__file__).resolve().parent.parent
-app = modal.App("rolex-fast-test")
+LIVE = os.getenv("ROLEX_LIVE", "off") == "on"
+app = modal.App("rolex-watch-recognizer" if LIVE else "rolex-fast-test")
 volume = modal.Volume.from_name("rolex-training-data")
 
 
@@ -59,7 +61,7 @@ SNAPSHOT = os.getenv("ROLEX_SNAPSHOT", "off") == "on"
     timeout=120,
     enable_memory_snapshot=SNAPSHOT,
 )
-class FastAPIApp:
+class RolexWatchAPI:  # the class name is part of the live URL
     @modal.enter(snap=SNAPSHOT)
     def load(self):
         from src.engines.fast.runtime import load_models

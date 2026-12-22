@@ -42,7 +42,7 @@ I designed the website in Figma, Huy built the first version of it from that des
 
 Version 1 used three neural networks and a GPU, took about 40 s to wake up, and got **38%** on real photos. [Here is how it went from there to here.](#how-i-got-here)
 
-> The numbers and diagrams here describe the new pipeline (the [`fast` engine](src/engines/fast)). The public website is still being moved over to it.
+> The numbers and diagrams here describe the new pipeline (the [`fast` engine](src/engines/fast)). The public website runs on it.
 
 ---
 
