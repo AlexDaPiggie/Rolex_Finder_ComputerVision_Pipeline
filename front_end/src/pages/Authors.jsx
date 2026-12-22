@@ -35,6 +35,7 @@ const AUTHORS_DATA = [
     image: "images/huy.jpg",
     contacts: [
       { label: "Github", url: "https://github.com/hertzy-da-poet" },
+      { label: "LinkedIn", url: "https://www.linkedin.com/in/hertzy-da-poet" },
       { label: "Portfolio Website", url: "https://hertzy-da-poet.github.io/Hugo-Portfolio/" }
     ],
     donation_qr: "images/huy_donor.png",
