@@ -44,6 +44,7 @@ image = (
     .add_local_file(APP_ROOT / "models/variant_gallery.npz", remote_path="/app/models/variant_gallery.npz", copy=True)
     .add_local_file(APP_ROOT / "models/reference_gallery.npz", remote_path="/app/models/reference_gallery.npz", copy=True)
     .add_local_file(APP_ROOT / "models/colour_check.npz", remote_path="/app/models/colour_check.npz", copy=True)
+    .add_local_file(APP_ROOT / "models/reference_search.npz", remote_path="/app/models/reference_search.npz", copy=True)
     .workdir("/app")
 )
 

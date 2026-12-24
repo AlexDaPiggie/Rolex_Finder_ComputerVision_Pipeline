@@ -33,6 +33,20 @@ class VariantCandidate(WireModel):
     photo: dict[str, Any] | None = None
 
 
+class LikelyReference(WireModel):
+    ref: str
+    family: str
+    photo: dict[str, Any] | None = None
+
+
+class LikelyWatch(WireModel):
+    """The fast engine's best guess at the exact watch; references are closest first."""
+    family: str
+    nickname: str | None = None
+    dial_color: str
+    references: list[LikelyReference]
+
+
 class RolexPrediction(WireModel):
     predicted_class: str
     confidence: float
@@ -56,6 +70,7 @@ class StandardRolexPrediction(RolexPrediction):
 class FastRolexPrediction(RolexPrediction):
     """SigLIP engine; includes timings even for no-watch responses."""
     timings_ms: dict[str, float]
+    likely: LikelyWatch | None = None
 
 
 class StandardHealth(WireModel):

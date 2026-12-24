@@ -15,6 +15,7 @@ CATALOG_PATH = PROJECT_ROOT / "assets/rolex_variants.json"
 GALLERY_PATH = PROJECT_ROOT / "models/variant_gallery.npz"
 REFERENCE_PATH = PROJECT_ROOT / "models/reference_gallery.npz"
 COLOUR_PATH = PROJECT_ROOT / "models/colour_check.npz"
+SEARCH_PATH = PROJECT_ROOT / "models/reference_search.npz"
 
 
 _models = None
@@ -44,7 +45,8 @@ def load_models():
             settings = get_settings()
             encoder = ImageEncoder(str(settings.siglip_onnx), settings.ort_threads)
         with timed("load_head", STARTUP):
-            identifier = Identifier(HEAD_PATH, CATALOG_PATH, GALLERY_PATH, REFERENCE_PATH, COLOUR_PATH)
+            identifier = Identifier(HEAD_PATH, CATALOG_PATH, GALLERY_PATH, REFERENCE_PATH, COLOUR_PATH,
+                                    SEARCH_PATH)
         with timed("dummy_pass", STARTUP):
             encoder.embed([Image.new("RGB", (640, 480), "white")] * 2)
         _models = encoder, identifier

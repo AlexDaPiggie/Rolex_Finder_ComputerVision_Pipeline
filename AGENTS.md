@@ -14,7 +14,7 @@ Source of truth: `src/engines/registry.py`. `tests/test_repo_paths.py` fails if 
 | Engine | Status | App | Deploy | Artifacts |
 |---|---|---|---|---|
 | `standard` | production | src/api/standard_app.py | deploy/modal_standard.py, deploy/Dockerfile | models/rolex_classifier_model.pt, models/clip_head.pt, models/variant_head.pt, models/open_set.pt, assets/rolex_variants.json |
-| `fast` | production | src/api/fast_app.py | deploy/modal_fast.py | models/siglip_vision.onnx, models/siglip_head.npz, models/variant_gallery.npz, models/reference_gallery.npz, models/colour_check.npz, assets/rolex_variants.json, assets/referencePhotoMatches.json |
+| `fast` | production | src/api/fast_app.py | deploy/modal_fast.py | models/siglip_vision.onnx, models/siglip_head.npz, models/variant_gallery.npz, models/reference_gallery.npz, models/colour_check.npz, models/reference_search.npz, assets/rolex_variants.json, assets/referencePhotoMatches.json |
 
 Each engine lives in `src/engines/<name>/`; shared code is in `src/engines/common/`. Engines must not import each other (`tests/test_module_layout.py`); `fast` imports no torch.
 

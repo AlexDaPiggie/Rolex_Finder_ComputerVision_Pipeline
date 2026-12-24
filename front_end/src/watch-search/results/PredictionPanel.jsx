@@ -2,6 +2,7 @@ import "./PredictionPanel.css";
 import "../status/States.css";
 
 import Header from "./Header";
+import LikelyWatch from "./LikelyWatch";
 import VariantList from "./VariantList";
 import ProbabilityTable from "./ProbabilityTable";
 import { displayName, formatPct, confidenceLevel, closeCall, VERDICT } from "../../utils/format";
@@ -19,14 +20,17 @@ function PredictionPanel({ prediction, image }) {
     .sort((a, b) => b[1] - a[1])
     .map(([key, value]) => ({ key, name: displayName(key), value: formatPct(value), raw: value }));
 
-  const modelName = displayName(prediction.predicted_class);
+  // Saved results and the older engine have no exact guess; they keep the variant comparison.
+  const likely = prediction.likely?.references?.length ? prediction.likely : null;
+  const familyName = displayName(likely?.family ?? prediction.predicted_class);
+  const modelName = likely?.nickname ? `${familyName} "${likely.nickname}"` : familyName;
   const level = confidenceLevel(prediction.confidence);
   const close = closeCall(probabilities);
   const others = probabilities.filter((item) => item.key !== prediction.predicted_class);
 
   return (
     <div className="prediction-wrapper">
-      <Header prediction={{ model: modelName, verdict: VERDICT[level] }} />
+      <Header prediction={{ model: modelName, verdict: likely ? `Family: ${VERDICT[level].toLowerCase()}` : VERDICT[level] }} />
 
       {level === "low" && (
         <p className="plain-note" role="status">
@@ -41,7 +45,11 @@ function PredictionPanel({ prediction, image }) {
         </p>
       )}
 
-      {matches.length > 0 && <VariantList matches={matches} note={prediction.variant_note} image={image} />}
+      {likely && <LikelyWatch likely={likely} image={image} />}
+
+      {matches.length > 0 && (likely
+        ? <VariantList matches={matches} title="Similar catalog models" />
+        : <VariantList matches={matches} note={prediction.variant_note} image={image} />)}
 
       {others.length > 0 && <ProbabilityTable probabilities={others} />}
 

@@ -7,6 +7,7 @@ Family and variant answers from SigLIP2 image embeddings. numpy only.
 - Family = the family of the best-scoring variant, so the headline and the variants listed under it cannot disagree.
   A family with no variant photos (Sky-Dweller) has one family reference vector instead.
 - Reference photos match the named dial where specified, then rank by similarity to the visitor's photo.
+- Likely references, dial color and nickname come from a search over all retailer photos (references.py).
 - Watch check: the photo must be closer to a "watch" sentence than to a "not a watch" sentence.
 
 The numbers come from models/siglip_head.npz (src/training/siglip_head.py).
@@ -18,6 +19,7 @@ import numpy as np
 
 from src.config import get_settings
 from src.engines.common.summary import CLOSEST_NOTE, variant_status
+from src.engines.fast.references import SHOWN_REFERENCES, ReferenceSearch, nickname
 
 TOP_VARIANTS = 3
 LISTED_VARIANTS = 10
@@ -70,7 +72,8 @@ def watch_margin(query: np.ndarray, watch_text: np.ndarray, other_text: np.ndarr
 class Identifier:
     def __init__(self, head_path: Path, catalog_path: Path, gallery_path: Path | None = None,
                  reference_path: Path | None = None,
-                 colour_path: Path | None = None):
+                 colour_path: Path | None = None,
+                 search_path: Path | None = None):
         data = np.load(head_path, allow_pickle=False)
         self.names = [str(n) for n in data["names"]]
         self.weight, self.bias, self.scale = data["weight"], data["bias"], float(data["scale"])
@@ -83,6 +86,7 @@ class Identifier:
         self.temperature = float(data["temperature"])
         self.extra_families = [str(n) for n in data["family_reference_names"]]
         self.extra_vectors = data["family_references"]
+        self.search = ReferenceSearch(search_path) if search_path and Path(search_path).exists() else None
         self.gallery = {}
         if gallery_path and Path(gallery_path).exists():
             with np.load(gallery_path, allow_pickle=False) as file:
@@ -223,6 +227,22 @@ class Identifier:
             entry["photo"] = photos[int((vectors @ query).argmax())]
         return entry
 
+    def likely_references(self, query: np.ndarray, probs: np.ndarray, hidden: np.ndarray | None = None) -> dict:
+        """Closest references of the winning family, dial color and nickname. hidden: search photos to leave out."""
+        family, _, ranked, _, _ = self.rank(query, probs)
+        if self.search.covers(family):
+            references = self.search.rank(query, family, hidden)
+        else:  # no labelled photos (Sky-Dweller, Land-Dweller): the catalog's references, best variant first
+            unique = {}
+            for item in (item for variant in ranked for item in self.order_references(variant, query)):
+                unique.setdefault(item["ref"], dict(item, family=family))
+            references = list(unique.values())
+        color = self.search.dial_color(query)
+        ids, scores, _ = self._scores(query, probs)
+        name = nickname(references[0]["ref"], ids, scores, self.variants, color) if references else None
+        return {"family": references[0]["family"] if references else family, "nickname": name,
+                "dial_color": color, "references": references}
+
     def identify(self, embeddings: np.ndarray) -> dict:
         """embeddings (views, dim) of one photo, whole photo first. Same fields as the old /predict answer."""
         probs = family_probabilities(embeddings, self.weight, self.bias, self.scale)
@@ -234,7 +254,7 @@ class Identifier:
         status, note = variant_status(p[0], p[1] if len(p) > 1 else 0.0)
         if demoted:
             status, note = "closest_known_matches", CLOSEST_NOTE
-        return {
+        result = {
             "predicted_class": predicted,
             "confidence": float(family_probs[order[0]]),
             "probabilities": {self.names[i]: float(family_probs[i]) for i in order},
@@ -244,6 +264,10 @@ class Identifier:
             "variant_scores": [dict(self._entry(i, s, query), description=str(self.variants[i]["clip_text"]))
                                for i, s in zip(ids[:LISTED_VARIANTS], p)],
         }
+        if self.search:
+            likely = self.likely_references(query, probs)
+            result["likely"] = dict(likely, references=likely["references"][:SHOWN_REFERENCES])
+        return result
 
     def no_watch(self) -> dict:
         blank = {"id": "None", "display_name": "None", "score": 0.0, "reference_examples": None}

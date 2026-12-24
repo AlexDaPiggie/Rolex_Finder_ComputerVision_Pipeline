@@ -132,7 +132,41 @@
           }
         }
       ],
-      "model_name": "Daytona"
+      "model_name": "Daytona",
+      "likely": {
+        "family": "daytona",
+        "nickname": null,
+        "dial_color": "cream",
+        "references": [
+          {
+            "ref": "116500LN",
+            "family": "daytona",
+            "photo": {
+              "src": "https://cdn.swisswatchexpo.com/productphotos/1/13/rolex-daytona-ceramic-bezel-white-dial-steel-mens-watch-116500-box-card-39083_12dba_sm.jpg",
+              "page": "https://cdn.swisswatchexpo.com/productphotos/1/13/rolex-daytona-ceramic-bezel-white-dial-steel-mens-watch-116500-box-card-39083_12dba_sm.jpg",
+              "credit": "Photo: swisswatchexpo.com"
+            }
+          },
+          {
+            "ref": "126500LN",
+            "family": "daytona",
+            "photo": {
+              "src": "https://cdn.swisswatchexpo.com/productphotos/5/2/rolex-daytona-ceramic-bezel-white-panda-steel-mens-watch-126500-unworn-70269_42fd6_sm.jpg",
+              "page": "https://cdn.swisswatchexpo.com/productphotos/5/2/rolex-daytona-ceramic-bezel-white-panda-steel-mens-watch-126500-unworn-70269_42fd6_sm.jpg",
+              "credit": "Photo: swisswatchexpo.com"
+            }
+          },
+          {
+            "ref": "116520",
+            "family": "daytona",
+            "photo": {
+              "src": "https://cdn.swisswatchexpo.com/productphotos/6/14/rolex-daytona-white-dial-chronograph-steel-mens-watch-116520-34540_c0958_sm.jpg",
+              "page": "https://cdn.swisswatchexpo.com/productphotos/6/14/rolex-daytona-white-dial-chronograph-steel-mens-watch-116520-34540_c0958_sm.jpg",
+              "credit": "Photo: swisswatchexpo.com"
+            }
+          }
+        ]
+      }
     }
   },
   {
@@ -268,7 +302,41 @@
           }
         }
       ],
-      "model_name": "Cellini"
+      "model_name": "Cellini",
+      "likely": {
+        "family": "cellini",
+        "nickname": null,
+        "dial_color": "white",
+        "references": [
+          {
+            "ref": "50535",
+            "family": "cellini",
+            "photo": {
+              "src": "https://cdn.swisswatchexpo.com/productphotos/10/13/rolex-cellini-moonphase-everose-gold-automatic-mens-watch-50535-box-card-47032_6cf5e_sm.jpg",
+              "page": "https://cdn.swisswatchexpo.com/productphotos/10/13/rolex-cellini-moonphase-everose-gold-automatic-mens-watch-50535-box-card-47032_6cf5e_sm.jpg",
+              "credit": "Photo: swisswatchexpo.com"
+            }
+          },
+          {
+            "ref": "50525",
+            "family": "cellini",
+            "photo": {
+              "src": "https://cdn.swisswatchexpo.com/productphotos/39/21712/rolex-cellini-moonphase-everose-rose-gold-automatic-mens-watch-50535_21712_f_sm.jpg",
+              "page": "https://cdn.swisswatchexpo.com/productphotos/39/21712/rolex-cellini-moonphase-everose-rose-gold-automatic-mens-watch-50535_21712_f_sm.jpg",
+              "credit": "Photo: swisswatchexpo.com"
+            }
+          },
+          {
+            "ref": "50529",
+            "family": "cellini",
+            "photo": {
+              "src": "https://cdn.swisswatchexpo.com/productphotos/5/21/rolex-cellini-dual-time-white-gold-automatic-mens-watch-50529-box-card-61841_78d6e_sm.jpg",
+              "page": "https://cdn.swisswatchexpo.com/productphotos/5/21/rolex-cellini-dual-time-white-gold-automatic-mens-watch-50529-box-card-61841_78d6e_sm.jpg",
+              "credit": "Photo: swisswatchexpo.com"
+            }
+          }
+        ]
+      }
     }
   },
   {
@@ -449,7 +517,41 @@
           }
         }
       ],
-      "model_name": "Datejust"
+      "model_name": "Datejust",
+      "likely": {
+        "family": "datejust",
+        "nickname": null,
+        "dial_color": "grey",
+        "references": [
+          {
+            "ref": "126234",
+            "family": "datejust",
+            "photo": {
+              "src": "https://cdn.swisswatchexpo.com/productphotos/3/28/rolex-datejust-steel-white-gold-black-dial-mens-watch-126234-unworn-42171_8b5f0_sm.jpg",
+              "page": "https://cdn.swisswatchexpo.com/productphotos/3/28/rolex-datejust-steel-white-gold-black-dial-mens-watch-126234-unworn-42171_8b5f0_sm.jpg",
+              "credit": "Photo: swisswatchexpo.com"
+            }
+          },
+          {
+            "ref": "126334",
+            "family": "datejust",
+            "photo": {
+              "src": "https://cdn.swisswatchexpo.com/productphotos/4/28/rolex-datejust-41-steel-white-gold-black-dial-mens-watch-126334-box-card-80023_97bff_sm.jpg",
+              "page": "https://cdn.swisswatchexpo.com/productphotos/4/28/rolex-datejust-41-steel-white-gold-black-dial-mens-watch-126334-box-card-80023_97bff_sm.jpg",
+              "credit": "Photo: swisswatchexpo.com"
+            }
+          },
+          {
+            "ref": "116334",
+            "family": "datejust",
+            "photo": {
+              "src": "https://cdn.swisswatchexpo.com/productphotos/1/16/rolex-datejust-ii-41-steel-white-gold-black-dial-mens-watch-116334-76295_f49ba_sm.jpg",
+              "page": "https://cdn.swisswatchexpo.com/productphotos/1/16/rolex-datejust-ii-41-steel-white-gold-black-dial-mens-watch-116334-76295_f49ba_sm.jpg",
+              "credit": "Photo: swisswatchexpo.com"
+            }
+          }
+        ]
+      }
     }
   },
   {
@@ -601,7 +703,41 @@
           }
         }
       ],
-      "model_name": "Submariner"
+      "model_name": "Submariner",
+      "likely": {
+        "family": "submariner",
+        "nickname": null,
+        "dial_color": "black",
+        "references": [
+          {
+            "ref": "168000",
+            "family": "submariner",
+            "photo": {
+              "src": "https://cdn.swisswatchexpo.com/productphotos/3/5/rolex-submariner-black-dial-vintage-steel-mens-watch-168000-77763_45d68_sm.jpg",
+              "page": "https://cdn.swisswatchexpo.com/productphotos/3/5/rolex-submariner-black-dial-vintage-steel-mens-watch-168000-77763_45d68_sm.jpg",
+              "credit": "Photo: swisswatchexpo.com"
+            }
+          },
+          {
+            "ref": "16800",
+            "family": "submariner",
+            "photo": {
+              "src": "https://cdn.swisswatchexpo.com/productphotos/7/16/rolex-submariner-date-steel-mens-vintage-watch-16800-box-28374_4af36_sm.jpg",
+              "page": "https://cdn.swisswatchexpo.com/productphotos/7/16/rolex-submariner-date-steel-mens-vintage-watch-16800-box-28374_4af36_sm.jpg",
+              "credit": "Photo: swisswatchexpo.com"
+            }
+          },
+          {
+            "ref": "16610",
+            "family": "submariner",
+            "photo": {
+              "src": "https://cdn.swisswatchexpo.com/productphotos/12/12/rolex-submariner-black-dial-stainless-steel-mens-watch-16610-box-30683_7221a_sm.jpg",
+              "page": "https://cdn.swisswatchexpo.com/productphotos/12/12/rolex-submariner-black-dial-stainless-steel-mens-watch-16610-box-30683_7221a_sm.jpg",
+              "credit": "Photo: swisswatchexpo.com"
+            }
+          }
+        ]
+      }
     }
   },
   {
@@ -774,7 +910,41 @@
           }
         }
       ],
-      "model_name": "Airking"
+      "model_name": "Airking",
+      "likely": {
+        "family": "airking",
+        "nickname": null,
+        "dial_color": "black",
+        "references": [
+          {
+            "ref": "126900",
+            "family": "airking",
+            "photo": {
+              "src": "https://cdn.swisswatchexpo.com/productphotos/8/11/rolex-oyster-perpetual-air-king-steel-mens-watch-126900-box-card-72735_79d2d_sm.jpg",
+              "page": "https://cdn.swisswatchexpo.com/productphotos/8/11/rolex-oyster-perpetual-air-king-steel-mens-watch-126900-box-card-72735_79d2d_sm.jpg",
+              "credit": "Photo: swisswatchexpo.com"
+            }
+          },
+          {
+            "ref": "116900",
+            "family": "airking",
+            "photo": {
+              "src": "https://cdn.swisswatchexpo.com/productphotos/9/3/rolex-oyster-perpetual-air-king-40mm-green-hand-steel-mens-watch-116900-29283_2e51d_sm.jpg",
+              "page": "https://cdn.swisswatchexpo.com/productphotos/9/3/rolex-oyster-perpetual-air-king-40mm-green-hand-steel-mens-watch-116900-29283_2e51d_sm.jpg",
+              "credit": "Photo: swisswatchexpo.com"
+            }
+          },
+          {
+            "ref": "114200",
+            "family": "airking",
+            "photo": {
+              "src": "https://cdn.swisswatchexpo.com/productphotos/38/21318/rolex-air-king-white-dial-domed-bezel-steel-mens-watch-114200_21318_f_sm.jpg",
+              "page": "https://cdn.swisswatchexpo.com/productphotos/38/21318/rolex-air-king-white-dial-domed-bezel-steel-mens-watch-114200_21318_f_sm.jpg",
+              "credit": "Photo: swisswatchexpo.com"
+            }
+          }
+        ]
+      }
     }
   }
 ]

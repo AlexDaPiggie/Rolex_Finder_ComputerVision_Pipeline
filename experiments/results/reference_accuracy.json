@@ -1,0 +1,6350 @@
+{
+ "references": {
+  "today": 206,
+  "search": 607,
+  "search + datejust 41": 616,
+  "more photos": 827,
+  "more photos + family": 827,
+  "engine": 638
+ },
+ "methods": {
+  "today": {
+   "real": {
+    "photos": 50,
+    "covered": 37,
+    "top1": 25,
+    "top3": 32,
+    "top5": 34,
+    "top10": 34
+   },
+   "shop": {
+    "photos": 87,
+    "covered": 56,
+    "top1": 22,
+    "top3": 41,
+    "top5": 45,
+    "top10": 53
+   },
+   "all": {
+    "photos": 137,
+    "covered": 93,
+    "top1": 47,
+    "top3": 73,
+    "top5": 79,
+    "top10": 87
+   }
+  },
+  "search": {
+   "real": {
+    "photos": 50,
+    "covered": 49,
+    "top1": 30,
+    "top3": 42,
+    "top5": 48,
+    "top10": 48
+   },
+   "shop": {
+    "photos": 87,
+    "covered": 65,
+    "top1": 37,
+    "top3": 57,
+    "top5": 61,
+    "top10": 64
+   },
+   "all": {
+    "photos": 137,
+    "covered": 114,
+    "top1": 67,
+    "top3": 99,
+    "top5": 109,
+    "top10": 112
+   }
+  },
+  "search + datejust 41": {
+   "real": {
+    "photos": 50,
+    "covered": 50,
+    "top1": 30,
+    "top3": 43,
+    "top5": 49,
+    "top10": 49
+   },
+   "shop": {
+    "photos": 87,
+    "covered": 69,
+    "top1": 38,
+    "top3": 60,
+    "top5": 64,
+    "top10": 68
+   },
+   "all": {
+    "photos": 137,
+    "covered": 119,
+    "top1": 68,
+    "top3": 103,
+    "top5": 113,
+    "top10": 117
+   }
+  },
+  "more photos": {
+   "real": {
+    "photos": 50,
+    "covered": 50,
+    "top1": 26,
+    "top3": 40,
+    "top5": 44,
+    "top10": 49
+   },
+   "shop": {
+    "photos": 87,
+    "covered": 72,
+    "top1": 39,
+    "top3": 61,
+    "top5": 67,
+    "top10": 71
+   },
+   "all": {
+    "photos": 137,
+    "covered": 122,
+    "top1": 65,
+    "top3": 101,
+    "top5": 111,
+    "top10": 120
+   }
+  },
+  "more photos + family": {
+   "real": {
+    "photos": 50,
+    "covered": 50,
+    "top1": 28,
+    "top3": 44,
+    "top5": 45,
+    "top10": 49
+   },
+   "shop": {
+    "photos": 87,
+    "covered": 72,
+    "top1": 40,
+    "top3": 60,
+    "top5": 65,
+    "top10": 71
+   },
+   "all": {
+    "photos": 137,
+    "covered": 122,
+    "top1": 68,
+    "top3": 104,
+    "top5": 110,
+    "top10": 120
+   }
+  },
+  "engine": {
+   "real": {
+    "photos": 50,
+    "covered": 50,
+    "top1": 29,
+    "top3": 41,
+    "top5": 47,
+    "top10": 47
+   },
+   "shop": {
+    "photos": 87,
+    "covered": 75,
+    "top1": 39,
+    "top3": 63,
+    "top5": 68,
+    "top10": 74
+   },
+   "all": {
+    "photos": 137,
+    "covered": 125,
+    "top1": 68,
+    "top3": 104,
+    "top5": 115,
+    "top10": 121
+   }
+  }
+ },
+ "letters": {
+  "photos": 21,
+  "right": 14
+ },
+ "nickname": {
+  "photos with one": 12,
+  "right": 9,
+  "given to photos without one": 2
+ },
+ "dial color": {
+  "real": {
+   "photos": 50,
+   "right": 41
+  },
+  "shop": {
+   "photos": 87,
+   "right": 74
+  }
+ },
+ "cases": [
+  {
+   "file": "data/realworld/test/airking/9c6344ce-ee5b-433f-b6f5-cf06f812a55d.jpg",
+   "set": "real",
+   "reference": "126900",
+   "nickname": null,
+   "today": 0,
+   "today_first": [
+    "126900",
+    "116900",
+    "114200"
+   ],
+   "search": 0,
+   "search_first": [
+    "126900",
+    "116900",
+    "116000"
+   ],
+   "search + datejust 41": 0,
+   "search + datejust 41_first": [
+    "126900",
+    "116900",
+    "116000"
+   ],
+   "more photos": 0,
+   "more photos_first": [
+    "126900",
+    "116900",
+    "114200"
+   ],
+   "more photos + family": 1,
+   "more photos + family_first": [
+    "116900",
+    "126900",
+    "114200"
+   ],
+   "engine": 0,
+   "engine_first": [
+    "126900",
+    "116900",
+    "114200"
+   ],
+   "nickname_given": null,
+   "color": "black",
+   "color_guess": "black"
+  },
+  {
+   "file": "data/realworld/test/cellini/7713f73f-8140-4ff0-931d-a9818c79c62f.jpg",
+   "set": "real",
+   "reference": "6623",
+   "nickname": null,
+   "today": 0,
+   "today_first": [
+    "6623",
+    "4112",
+    "9630"
+   ],
+   "search": 3,
+   "search_first": [
+    "6621",
+    "6622",
+    "6691"
+   ],
+   "search + datejust 41": 3,
+   "search + datejust 41_first": [
+    "6621",
+    "6622",
+    "6691"
+   ],
+   "more photos": 7,
+   "more photos_first": [
+    "6621",
+    "6622",
+    "4100"
+   ],
+   "more photos + family": 3,
+   "more photos + family_first": [
+    "6621",
+    "4951",
+    "6622"
+   ],
+   "engine": 3,
+   "engine_first": [
+    "6621",
+    "6622",
+    "6691"
+   ],
+   "nickname_given": null,
+   "color": "champagne",
+   "color_guess": "brown"
+  },
+  {
+   "file": "data/commons/cellini/Rolex_Cellini_5115.jpg",
+   "set": "real",
+   "reference": "5115",
+   "nickname": null,
+   "today": null,
+   "today_first": [
+    "4112",
+    "6623",
+    "4243"
+   ],
+   "search": 2,
+   "search_first": [
+    "5116",
+    "4112",
+    "5115"
+   ],
+   "search + datejust 41": 2,
+   "search + datejust 41_first": [
+    "5116",
+    "4112",
+    "5115"
+   ],
+   "more photos": 3,
+   "more photos_first": [
+    "5116",
+    "5112",
+    "4112"
+   ],
+   "more photos + family": 1,
+   "more photos + family_first": [
+    "5116",
+    "5115",
+    "5112"
+   ],
+   "engine": 2,
+   "engine_first": [
+    "5116",
+    "4112",
+    "5115"
+   ],
+   "nickname_given": null,
+   "color": "grey",
+   "color_guess": "grey"
+  },
+  {
+   "file": "data/commons/cellini/Rolex_Cellini_Moonphase_ref._50535.jpg",
+   "set": "real",
+   "reference": "50535",
+   "nickname": null,
+   "today": 0,
+   "today_first": [
+    "50535",
+    "50515",
+    "50519"
+   ],
+   "search": 0,
+   "search_first": [
+    "50535",
+    "50525",
+    "50529"
+   ],
+   "search + datejust 41": 0,
+   "search + datejust 41_first": [
+    "50535",
+    "50525",
+    "50529"
+   ],
+   "more photos": 0,
+   "more photos_first": [
+    "50535",
+    "50525",
+    "50515"
+   ],
+   "more photos + family": 0,
+   "more photos + family_first": [
+    "50535",
+    "50525",
+    "50515"
+   ],
+   "engine": 0,
+   "engine_first": [
+    "50535",
+    "50525",
+    "50529"
+   ],
+   "nickname_given": null,
+   "color": "white",
+   "color_guess": "white"
+  },
+  {
+   "file": "data/realworld/test/datejust/3071f9a2-9b83-4956-86f5-b862128a4518.jpg",
+   "set": "real",
+   "reference": "16013",
+   "nickname": null,
+   "today": 0,
+   "today_first": [
+    "16013",
+    "16233",
+    "116233"
+   ],
+   "search": 1,
+   "search_first": [
+    "1601",
+    "16013",
+    "16233"
+   ],
+   "search + datejust 41": 1,
+   "search + datejust 41_first": [
+    "1601",
+    "16013",
+    "16233"
+   ],
+   "more photos": 0,
+   "more photos_first": [
+    "16013",
+    "1601",
+    "16233"
+   ],
+   "more photos + family": 0,
+   "more photos + family_first": [
+    "16013",
+    "16233",
+    "1601"
+   ],
+   "engine": 1,
+   "engine_first": [
+    "1601",
+    "16013",
+    "16233"
+   ],
+   "nickname_given": null,
+   "color": "champagne",
+   "color_guess": "champagne"
+  },
+  {
+   "file": "data/realworld/test/datejust/463b0b38-8fb9-4e4d-80e5-7c7630df3e31.jpg",
+   "set": "real",
+   "reference": "126200",
+   "nickname": null,
+   "today": 0,
+   "today_first": [
+    "126200",
+    "116200",
+    "126300"
+   ],
+   "search": 0,
+   "search_first": [
+    "126200",
+    "116200",
+    "16200"
+   ],
+   "search + datejust 41": 1,
+   "search + datejust 41_first": [
+    "116300",
+    "126200",
+    "126300"
+   ],
+   "more photos": 1,
+   "more photos_first": [
+    "116200",
+    "126200",
+    "5700"
+   ],
+   "more photos + family": 0,
+   "more photos + family_first": [
+    "126200",
+    "116200",
+    "126300"
+   ],
+   "engine": 1,
+   "engine_first": [
+    "116300",
+    "126200",
+    "126300"
+   ],
+   "nickname_given": null,
+   "color": "blue",
+   "color_guess": "blue"
+  },
+  {
+   "file": "data/realworld/test/datejust/628b3d7e-c862-4817-96d3-1accffa14aa7.jpg",
+   "set": "real",
+   "reference": "16013",
+   "nickname": null,
+   "today": 0,
+   "today_first": [
+    "16013",
+    "16233",
+    "116233"
+   ],
+   "search": 1,
+   "search_first": [
+    "1601",
+    "16013",
+    "14233"
+   ],
+   "search + datejust 41": 1,
+   "search + datejust 41_first": [
+    "1601",
+    "16013",
+    "14233"
+   ],
+   "more photos": 1,
+   "more photos_first": [
+    "1601",
+    "16013",
+    "68273"
+   ],
+   "more photos + family": 0,
+   "more photos + family_first": [
+    "16013",
+    "1601",
+    "16233"
+   ],
+   "engine": 1,
+   "engine_first": [
+    "1601",
+    "16013",
+    "16233"
+   ],
+   "nickname_given": null,
+   "color": "champagne",
+   "color_guess": "champagne"
+  },
+  {
+   "file": "data/realworld/test/datejust/91539b40-6aa4-4cb5-a59d-1b85f6730deb.jpg",
+   "set": "real",
+   "reference": "1601",
+   "nickname": null,
+   "today": null,
+   "today_first": [
+    "1803",
+    "18038",
+    "18238"
+   ],
+   "search": 1,
+   "search_first": [
+    "16013",
+    "1601",
+    "16233"
+   ],
+   "search + datejust 41": 1,
+   "search + datejust 41_first": [
+    "16013",
+    "1601",
+    "16233"
+   ],
+   "more photos": 1,
+   "more photos_first": [
+    "16013",
+    "1601",
+    "1603"
+   ],
+   "more photos + family": 0,
+   "more photos + family_first": [
+    "1601",
+    "1603",
+    "16013"
+   ],
+   "engine": null,
+   "engine_first": [
+    "15037",
+    "1503",
+    "18038"
+   ],
+   "nickname_given": null,
+   "color": "silver",
+   "color_guess": "silver"
+  },
+  {
+   "file": "data/commons/datejust/Rolex_Datejust_126234.jpg",
+   "set": "real",
+   "reference": "126234",
+   "nickname": null,
+   "today": 0,
+   "today_first": [
+    "126234",
+    "126233",
+    "16234"
+   ],
+   "search": 0,
+   "search_first": [
+    "126234",
+    "116234",
+    "16234"
+   ],
+   "search + datejust 41": 0,
+   "search + datejust 41_first": [
+    "126234",
+    "126334",
+    "116334"
+   ],
+   "more photos": 3,
+   "more photos_first": [
+    "116234",
+    "115234",
+    "126200"
+   ],
+   "more photos + family": 2,
+   "more photos + family_first": [
+    "126200",
+    "116234",
+    "126234"
+   ],
+   "engine": 0,
+   "engine_first": [
+    "126234",
+    "126334",
+    "116334"
+   ],
+   "nickname_given": null,
+   "color": "black",
+   "color_guess": "grey"
+  },
+  {
+   "file": "data/commons/datejust/Rolex_Datejust_1603.jpg",
+   "set": "real",
+   "reference": "1603",
+   "nickname": null,
+   "today": null,
+   "today_first": [
+    "126234",
+    "16234",
+    "126233"
+   ],
+   "search": 2,
+   "search_first": [
+    "16234",
+    "16014",
+    "1603"
+   ],
+   "search + datejust 41": 2,
+   "search + datejust 41_first": [
+    "16234",
+    "16014",
+    "1603"
+   ],
+   "more photos": 3,
+   "more photos_first": [
+    "16030",
+    "1601",
+    "16220"
+   ],
+   "more photos + family": 2,
+   "more photos + family_first": [
+    "1601",
+    "16030",
+    "1603"
+   ],
+   "engine": 2,
+   "engine_first": [
+    "16234",
+    "16014",
+    "1603"
+   ],
+   "nickname_given": null,
+   "color": "silver",
+   "color_guess": "silver"
+  },
+  {
+   "file": "data/commons/datejust/Rolex_Datejust_II_116334_-_1.jpg",
+   "set": "real",
+   "reference": "116334",
+   "nickname": null,
+   "today": null,
+   "today_first": [
+    "126334",
+    "126333",
+    "126331"
+   ],
+   "search": null,
+   "search_first": [
+    "126234",
+    "126200",
+    "124300"
+   ],
+   "search + datejust 41": 0,
+   "search + datejust 41_first": [
+    "116334",
+    "126334",
+    "116300"
+   ],
+   "more photos": 0,
+   "more photos_first": [
+    "116334",
+    "126334",
+    "116300"
+   ],
+   "more photos + family": 0,
+   "more photos + family_first": [
+    "116334",
+    "126334",
+    "116300"
+   ],
+   "engine": 0,
+   "engine_first": [
+    "116334",
+    "126334",
+    "116300"
+   ],
+   "nickname_given": null,
+   "color": "blue",
+   "color_guess": "blue"
+  },
+  {
+   "file": "data/commons/datejust/Rolex_Datejust_ref._16013_seconda_met_anni_70-primi_80.jpg",
+   "set": "real",
+   "reference": "16013",
+   "nickname": null,
+   "today": 0,
+   "today_first": [
+    "16013",
+    "16233",
+    "116233"
+   ],
+   "search": 1,
+   "search_first": [
+    "1601",
+    "16013",
+    "16233"
+   ],
+   "search + datejust 41": 1,
+   "search + datejust 41_first": [
+    "1601",
+    "16013",
+    "16233"
+   ],
+   "more photos": 2,
+   "more photos_first": [
+    "15053",
+    "16233",
+    "16013"
+   ],
+   "more photos + family": 2,
+   "more photos + family_first": [
+    "16233",
+    "1601",
+    "16013"
+   ],
+   "engine": 1,
+   "engine_first": [
+    "1601",
+    "16013",
+    "16233"
+   ],
+   "nickname_given": null,
+   "color": "silver",
+   "color_guess": "silver"
+  },
+  {
+   "file": "data/realworld/test/datejust/d8393f12-2ba1-4119-ba6c-33ea41978f7b.jpg",
+   "set": "real",
+   "reference": "1601",
+   "nickname": null,
+   "today": null,
+   "today_first": [
+    "1803",
+    "18038",
+    "18238"
+   ],
+   "search": 0,
+   "search_first": [
+    "1601",
+    "15037",
+    "16233"
+   ],
+   "search + datejust 41": 0,
+   "search + datejust 41_first": [
+    "1601",
+    "15037",
+    "16233"
+   ],
+   "more photos": 0,
+   "more photos_first": [
+    "1601",
+    "16013",
+    "1603"
+   ],
+   "more photos + family": 0,
+   "more photos + family_first": [
+    "1601",
+    "1603",
+    "16018"
+   ],
+   "engine": null,
+   "engine_first": [
+    "15037",
+    "1503",
+    "18038"
+   ],
+   "nickname_given": null,
+   "color": "silver",
+   "color_guess": "silver"
+  },
+  {
+   "file": "data/realworld/test/daytona/19bd92fc-bebd-4193-aa8c-53c6f90b82e0.jpg",
+   "set": "real",
+   "reference": "116500LN",
+   "nickname": null,
+   "today": 1,
+   "today_first": [
+    "126500",
+    "116500",
+    "116519"
+   ],
+   "search": 0,
+   "search_first": [
+    "116500",
+    "116520",
+    "126500"
+   ],
+   "search + datejust 41": 0,
+   "search + datejust 41_first": [
+    "116500",
+    "116520",
+    "126500"
+   ],
+   "more photos": 0,
+   "more photos_first": [
+    "116500",
+    "16520",
+    "116520"
+   ],
+   "more photos + family": 1,
+   "more photos + family_first": [
+    "16520",
+    "116500",
+    "116520"
+   ],
+   "engine": 0,
+   "engine_first": [
+    "116500LN",
+    "116520",
+    "126500LN"
+   ],
+   "nickname_given": null,
+   "color": "black",
+   "color_guess": "black"
+  },
+  {
+   "file": "data/realworld/test/daytona/63a57d67-6c90-47ab-92dd-fca0074f42b8.jpg",
+   "set": "real",
+   "reference": "116528",
+   "nickname": null,
+   "today": null,
+   "today_first": [
+    "116500",
+    "126500",
+    "6239"
+   ],
+   "search": 0,
+   "search_first": [
+    "116528",
+    "116520",
+    "16528"
+   ],
+   "search + datejust 41": 0,
+   "search + datejust 41_first": [
+    "116528",
+    "116520",
+    "16528"
+   ],
+   "more photos": 7,
+   "more photos_first": [
+    "16518",
+    "116520",
+    "116523"
+   ],
+   "more photos + family": 10,
+   "more photos + family_first": [
+    "116520",
+    "16528",
+    "16520"
+   ],
+   "engine": 0,
+   "engine_first": [
+    "116528",
+    "116520",
+    "16528"
+   ],
+   "nickname_given": null,
+   "color": "black",
+   "color_guess": "black"
+  },
+  {
+   "file": "data/realworld/test/daytona/6593c4b1-e67c-4733-aebd-ba7b42d9faee.jpg",
+   "set": "real",
+   "reference": "16523",
+   "nickname": null,
+   "today": null,
+   "today_first": [
+    "116520",
+    "116523",
+    "16519"
+   ],
+   "search": 0,
+   "search_first": [
+    "16523",
+    "116520",
+    "16520"
+   ],
+   "search + datejust 41": 0,
+   "search + datejust 41_first": [
+    "16523",
+    "116520",
+    "16520"
+   ],
+   "more photos": 2,
+   "more photos_first": [
+    "16520",
+    "16528",
+    "16523"
+   ],
+   "more photos + family": 1,
+   "more photos + family_first": [
+    "16520",
+    "16523",
+    "16528"
+   ],
+   "engine": 0,
+   "engine_first": [
+    "16523",
+    "116520",
+    "16520"
+   ],
+   "nickname_given": null,
+   "color": "white",
+   "color_guess": "white"
+  },
+  {
+   "file": "data/realworld/test/daytona/6a581ad3-a227-4c20-a35a-b13e19f0ba95.jpg",
+   "set": "real",
+   "reference": "116500LN",
+   "nickname": null,
+   "today": 0,
+   "today_first": [
+    "116500",
+    "126500",
+    "116519"
+   ],
+   "search": 0,
+   "search_first": [
+    "116500",
+    "126500",
+    "116520"
+   ],
+   "search + datejust 41": 0,
+   "search + datejust 41_first": [
+    "116500",
+    "126500",
+    "116520"
+   ],
+   "more photos": 0,
+   "more photos_first": [
+    "116500",
+    "116520",
+    "16520"
+   ],
+   "more photos + family": 0,
+   "more photos + family_first": [
+    "116500",
+    "116520",
+    "116509"
+   ],
+   "engine": 0,
+   "engine_first": [
+    "116500LN",
+    "126500LN",
+    "116520"
+   ],
+   "nickname_given": null,
+   "color": "black",
+   "color_guess": "black"
+  },
+  {
+   "file": "data/commons/daytona/Daytona_16528.jpg",
+   "set": "real",
+   "reference": "16528",
+   "nickname": null,
+   "today": null,
+   "today_first": [
+    "116523",
+    "116520",
+    "16519"
+   ],
+   "search": 0,
+   "search_first": [
+    "16528",
+    "16518",
+    "116523"
+   ],
+   "search + datejust 41": 0,
+   "search + datejust 41_first": [
+    "16528",
+    "16518",
+    "116523"
+   ],
+   "more photos": 0,
+   "more photos_first": [
+    "16528",
+    "116508",
+    "116518"
+   ],
+   "more photos + family": 0,
+   "more photos + family_first": [
+    "16528",
+    "116518",
+    "116508"
+   ],
+   "engine": 0,
+   "engine_first": [
+    "16528",
+    "16518",
+    "116523"
+   ],
+   "nickname_given": null,
+   "color": "white",
+   "color_guess": "white"
+  },
+  {
+   "file": "data/realworld/test/explorer/0d6eb5c5-0287-4ca6-b76a-fa5529a6d36b.jpg",
+   "set": "real",
+   "reference": "214270",
+   "nickname": null,
+   "today": 3,
+   "today_first": [
+    "114270",
+    "124270",
+    "224270"
+   ],
+   "search": 4,
+   "search_first": [
+    "114270",
+    "14270",
+    "124270"
+   ],
+   "search + datejust 41": 4,
+   "search + datejust 41_first": [
+    "114270",
+    "14270",
+    "124270"
+   ],
+   "more photos": 3,
+   "more photos_first": [
+    "14270",
+    "114270",
+    "14720"
+   ],
+   "more photos + family": 2,
+   "more photos + family_first": [
+    "14270",
+    "114270",
+    "214270"
+   ],
+   "engine": 4,
+   "engine_first": [
+    "114270",
+    "14270",
+    "124270"
+   ],
+   "nickname_given": null,
+   "color": "black",
+   "color_guess": "black"
+  },
+  {
+   "file": "data/realworld/test/explorer/1404760c-3918-4922-9f2d-bee3ee3fab22.jpg",
+   "set": "real",
+   "reference": "1655",
+   "nickname": "Steve McQueen",
+   "today": 0,
+   "today_first": [
+    "1655",
+    "226570",
+    "16570"
+   ],
+   "search": 0,
+   "search_first": [
+    "1655",
+    "16570",
+    "216570"
+   ],
+   "search + datejust 41": 0,
+   "search + datejust 41_first": [
+    "1655",
+    "16570",
+    "216570"
+   ],
+   "more photos": 0,
+   "more photos_first": [
+    "1655",
+    "16550",
+    "16570"
+   ],
+   "more photos + family": 0,
+   "more photos + family_first": [
+    "1655",
+    "16550",
+    "16570"
+   ],
+   "engine": 0,
+   "engine_first": [
+    "1655",
+    "16570",
+    "216570"
+   ],
+   "nickname_given": "Steve McQueen",
+   "color": "black",
+   "color_guess": "black"
+  },
+  {
+   "file": "data/realworld/test/explorer/2c093368-666f-47b2-9cdf-bd881c45ad34.jpg",
+   "set": "real",
+   "reference": "114270",
+   "nickname": null,
+   "today": 0,
+   "today_first": [
+    "114270",
+    "124270",
+    "14270"
+   ],
+   "search": 1,
+   "search_first": [
+    "14270",
+    "114270",
+    "214270"
+   ],
+   "search + datejust 41": 1,
+   "search + datejust 41_first": [
+    "14270",
+    "114270",
+    "214270"
+   ],
+   "more photos": 0,
+   "more photos_first": [
+    "114270",
+    "14270",
+    "14720"
+   ],
+   "more photos + family": 0,
+   "more photos + family_first": [
+    "114270",
+    "14270",
+    "14720"
+   ],
+   "engine": 1,
+   "engine_first": [
+    "14270",
+    "114270",
+    "214270"
+   ],
+   "nickname_given": null,
+   "color": "black",
+   "color_guess": "black"
+  },
+  {
+   "file": "data/realworld/test/explorer/395b950d-0d5c-4a52-8e98-18fccc439938.jpg",
+   "set": "real",
+   "reference": "124270",
+   "nickname": null,
+   "today": 2,
+   "today_first": [
+    "114270",
+    "224270",
+    "124270"
+   ],
+   "search": 2,
+   "search_first": [
+    "114270",
+    "14270",
+    "124270"
+   ],
+   "search + datejust 41": 2,
+   "search + datejust 41_first": [
+    "114270",
+    "14270",
+    "124270"
+   ],
+   "more photos": 12,
+   "more photos_first": [
+    "14270",
+    "14720",
+    "1016"
+   ],
+   "more photos + family": 8,
+   "more photos + family_first": [
+    "14270",
+    "1016",
+    "114270"
+   ],
+   "engine": 2,
+   "engine_first": [
+    "114270",
+    "14270",
+    "124270"
+   ],
+   "nickname_given": null,
+   "color": "black",
+   "color_guess": "brown"
+  },
+  {
+   "file": "data/commons/explorer/Rolex_Explorer_II_del_1972_ref._1655_ribattezzato_Freccione_.jpg",
+   "set": "real",
+   "reference": "1655",
+   "nickname": "Steve McQueen",
+   "today": 0,
+   "today_first": [
+    "1655",
+    "216570",
+    "226570"
+   ],
+   "search": 0,
+   "search_first": [
+    "1655",
+    "16570",
+    "16550"
+   ],
+   "search + datejust 41": 0,
+   "search + datejust 41_first": [
+    "1655",
+    "16570",
+    "16550"
+   ],
+   "more photos": 0,
+   "more photos_first": [
+    "1655",
+    "16550",
+    "16570"
+   ],
+   "more photos + family": 0,
+   "more photos + family_first": [
+    "1655",
+    "16550",
+    "16570"
+   ],
+   "engine": 0,
+   "engine_first": [
+    "1655",
+    "16570",
+    "16550"
+   ],
+   "nickname_given": "Steve McQueen",
+   "color": "black",
+   "color_guess": "black"
+  },
+  {
+   "file": "data/commons/explorer/Rolex_Explorer_II_ref._16550_Pannone_met_anni_Ottanta.jpg",
+   "set": "real",
+   "reference": "16550",
+   "nickname": null,
+   "today": null,
+   "today_first": [
+    "16570",
+    "226570",
+    "216570"
+   ],
+   "search": 1,
+   "search_first": [
+    "16570",
+    "16550",
+    "216570"
+   ],
+   "search + datejust 41": 1,
+   "search + datejust 41_first": [
+    "16570",
+    "16550",
+    "216570"
+   ],
+   "more photos": 0,
+   "more photos_first": [
+    "16550",
+    "16570",
+    "226570"
+   ],
+   "more photos + family": 0,
+   "more photos + family_first": [
+    "16550",
+    "16570",
+    "226570"
+   ],
+   "engine": 1,
+   "engine_first": [
+    "16570",
+    "16550",
+    "216570"
+   ],
+   "nickname_given": null,
+   "color": "cream",
+   "color_guess": "cream"
+  },
+  {
+   "file": "data/commons/explorer/Rolex_Oyster_Perpetual_Explorer_Ref._114270_Cal._3130.jpg",
+   "set": "real",
+   "reference": "114270",
+   "nickname": null,
+   "today": 0,
+   "today_first": [
+    "114270",
+    "124270",
+    "214270"
+   ],
+   "search": 2,
+   "search_first": [
+    "214270",
+    "14270",
+    "114270"
+   ],
+   "search + datejust 41": 2,
+   "search + datejust 41_first": [
+    "214270",
+    "14270",
+    "114270"
+   ],
+   "more photos": 0,
+   "more photos_first": [
+    "114270",
+    "214270",
+    "14270"
+   ],
+   "more photos + family": 0,
+   "more photos + family_first": [
+    "114270",
+    "214270",
+    "14270"
+   ],
+   "engine": 2,
+   "engine_first": [
+    "214270",
+    "14270",
+    "114270"
+   ],
+   "nickname_given": null,
+   "color": "black",
+   "color_guess": "black"
+  },
+  {
+   "file": "data/commons/explorer/Rolex_Oyster_Perpetual_ref._116000_con_quadrante_Explorer.jpg",
+   "set": "real",
+   "reference": "116000",
+   "nickname": null,
+   "today": null,
+   "today_first": [
+    "124300",
+    "126000",
+    "277200"
+   ],
+   "search": 0,
+   "search_first": [
+    "116000",
+    "114200",
+    "14000"
+   ],
+   "search + datejust 41": 0,
+   "search + datejust 41_first": [
+    "116000",
+    "114200",
+    "14000"
+   ],
+   "more photos": 0,
+   "more photos_first": [
+    "116000",
+    "114200",
+    "214270"
+   ],
+   "more photos + family": 1,
+   "more photos + family_first": [
+    "114200",
+    "116000",
+    "214270"
+   ],
+   "engine": 0,
+   "engine_first": [
+    "116000",
+    "114300",
+    "124300"
+   ],
+   "nickname_given": null,
+   "color": "black",
+   "color_guess": "blue"
+  },
+  {
+   "file": "data/realworld/test/gmt_master/4984cb6f-d9e6-4909-a768-4c2570a7eb19.jpg",
+   "set": "real",
+   "reference": "1675",
+   "nickname": "Pepsi",
+   "today": 0,
+   "today_first": [
+    "1675",
+    "16710",
+    "16700"
+   ],
+   "search": 1,
+   "search_first": [
+    "16700",
+    "1675",
+    "16710"
+   ],
+   "search + datejust 41": 1,
+   "search + datejust 41_first": [
+    "16700",
+    "1675",
+    "16710"
+   ],
+   "more photos": 0,
+   "more photos_first": [
+    "1675",
+    "16750",
+    "16700"
+   ],
+   "more photos + family": 0,
+   "more photos + family_first": [
+    "1675",
+    "16750",
+    "16700"
+   ],
+   "engine": 1,
+   "engine_first": [
+    "16700",
+    "1675",
+    "16710"
+   ],
+   "nickname_given": "Pepsi",
+   "color": "black",
+   "color_guess": "purple"
+  },
+  {
+   "file": "data/commons/gmt_master/Rolex_GMT-Master_II_ref._126713GRNR.jpg",
+   "set": "real",
+   "reference": "126713GRNR",
+   "nickname": null,
+   "today": 1,
+   "today_first": [
+    "116710",
+    "126713",
+    "126710"
+   ],
+   "search": 0,
+   "search_first": [
+    "126713",
+    "116710",
+    "126711"
+   ],
+   "search + datejust 41": 0,
+   "search + datejust 41_first": [
+    "126713",
+    "116710",
+    "126711"
+   ],
+   "more photos": 0,
+   "more photos_first": [
+    "126713",
+    "126711",
+    "126718"
+   ],
+   "more photos + family": 0,
+   "more photos + family_first": [
+    "126713",
+    "126711",
+    "126710"
+   ],
+   "engine": 0,
+   "engine_first": [
+    "126713GRNR",
+    "116710",
+    "126711CHNR"
+   ],
+   "nickname_given": null,
+   "color": "black",
+   "color_guess": "black"
+  },
+  {
+   "file": "data/commons/gmt_master/Rolex_GMT-Master_II_ref._16710_Coke.jpg",
+   "set": "real",
+   "reference": "16710",
+   "nickname": "Coke",
+   "today": 0,
+   "today_first": [
+    "16710",
+    "16700",
+    "1675"
+   ],
+   "search": 0,
+   "search_first": [
+    "16710",
+    "16700",
+    "126710"
+   ],
+   "search + datejust 41": 0,
+   "search + datejust 41_first": [
+    "16710",
+    "16700",
+    "126710"
+   ],
+   "more photos": 0,
+   "more photos_first": [
+    "16710",
+    "16700",
+    "16760"
+   ],
+   "more photos + family": 0,
+   "more photos + family_first": [
+    "16710",
+    "16700",
+    "16760"
+   ],
+   "engine": 0,
+   "engine_first": [
+    "16710",
+    "16700",
+    "126710BLRO"
+   ],
+   "nickname_given": "Pepsi",
+   "color": "black",
+   "color_guess": "black"
+  },
+  {
+   "file": "data/commons/gmt_master/Rolex_GMT_Master_II_-_16710_without_background_.jpg",
+   "set": "real",
+   "reference": "16710",
+   "nickname": null,
+   "today": 0,
+   "today_first": [
+    "16710",
+    "16700",
+    "1675"
+   ],
+   "search": 0,
+   "search_first": [
+    "16710",
+    "16700",
+    "116710"
+   ],
+   "search + datejust 41": 0,
+   "search + datejust 41_first": [
+    "16710",
+    "16700",
+    "116710"
+   ],
+   "more photos": 1,
+   "more photos_first": [
+    "16700",
+    "16710",
+    "16760"
+   ],
+   "more photos + family": 0,
+   "more photos + family_first": [
+    "16710",
+    "16700",
+    "116710"
+   ],
+   "engine": 0,
+   "engine_first": [
+    "16710",
+    "16700",
+    "116710"
+   ],
+   "nickname_given": "Pepsi",
+   "color": "black",
+   "color_guess": "black"
+  },
+  {
+   "file": "data/commons/gmt_master/Rolex_GMT_Master_II_116710BLNR_Batman.jpg",
+   "set": "real",
+   "reference": "116710BLNR",
+   "nickname": "Batman",
+   "today": 0,
+   "today_first": [
+    "116710",
+    "126710",
+    "126720"
+   ],
+   "search": 0,
+   "search_first": [
+    "116710",
+    "126710",
+    "68251"
+   ],
+   "search + datejust 41": 0,
+   "search + datejust 41_first": [
+    "116710",
+    "126710",
+    "68251"
+   ],
+   "more photos": 1,
+   "more photos_first": [
+    "126710",
+    "116710",
+    "126720"
+   ],
+   "more photos + family": 1,
+   "more photos + family_first": [
+    "126710",
+    "116710",
+    "126720"
+   ],
+   "engine": 0,
+   "engine_first": [
+    "116710BLNR",
+    "126710BLNR",
+    "68251"
+   ],
+   "nickname_given": "Batman",
+   "color": "black",
+   "color_guess": "black"
+  },
+  {
+   "file": "data/commons/gmt_master/Rolex_GMT_Master_II_ref._16710T.jpg",
+   "set": "real",
+   "reference": "16710T",
+   "nickname": "Pepsi",
+   "today": 0,
+   "today_first": [
+    "16710",
+    "16700",
+    "1675"
+   ],
+   "search": 0,
+   "search_first": [
+    "16710",
+    "16700",
+    "126710"
+   ],
+   "search + datejust 41": 0,
+   "search + datejust 41_first": [
+    "16710",
+    "16700",
+    "126710"
+   ],
+   "more photos": 2,
+   "more photos_first": [
+    "16700",
+    "1675",
+    "16710"
+   ],
+   "more photos + family": 1,
+   "more photos + family_first": [
+    "16700",
+    "16710",
+    "1675"
+   ],
+   "engine": 0,
+   "engine_first": [
+    "16710",
+    "16700",
+    "126710BLRO"
+   ],
+   "nickname_given": "Pepsi",
+   "color": "black",
+   "color_guess": "black"
+  },
+  {
+   "file": "data/realworld/test/gmt_master/ab1158cd-c6df-4fcc-b633-a4a3f8f02e8c.jpg",
+   "set": "real",
+   "reference": "116710",
+   "nickname": null,
+   "today": 0,
+   "today_first": [
+    "116710",
+    "126710",
+    "126720"
+   ],
+   "search": 0,
+   "search_first": [
+    "116710",
+    "126710",
+    "16700"
+   ],
+   "search + datejust 41": 0,
+   "search + datejust 41_first": [
+    "116710",
+    "126710",
+    "16700"
+   ],
+   "more photos": 0,
+   "more photos_first": [
+    "116710",
+    "126710",
+    "6542"
+   ],
+   "more photos + family": 0,
+   "more photos + family_first": [
+    "116710",
+    "126710",
+    "126711"
+   ],
+   "engine": 0,
+   "engine_first": [
+    "116710LN",
+    "126710GRNR",
+    "16700"
+   ],
+   "nickname_given": null,
+   "color": "black",
+   "color_guess": "black"
+  },
+  {
+   "file": "data/commons/milgauss/Rolex_Milgauss_116400GV.jpg",
+   "set": "real",
+   "reference": "116400GV",
+   "nickname": null,
+   "today": 0,
+   "today_first": [
+    "116400"
+   ],
+   "search": 0,
+   "search_first": [
+    "116400",
+    "124300",
+    "114300"
+   ],
+   "search + datejust 41": 0,
+   "search + datejust 41_first": [
+    "116400",
+    "124300",
+    "114300"
+   ],
+   "more photos": 0,
+   "more photos_first": [
+    "116400",
+    "114300",
+    "124300"
+   ],
+   "more photos + family": 0,
+   "more photos + family_first": [
+    "116400",
+    "114200",
+    "114300"
+   ],
+   "engine": 0,
+   "engine_first": [
+    "116400GV"
+   ],
+   "nickname_given": null,
+   "color": "black",
+   "color_guess": "blue"
+  },
+  {
+   "file": "data/realworld/test/oyster_perpetual/1eab1f04-6eb9-48d2-95d0-d6803dd70c3a.jpg",
+   "set": "real",
+   "reference": "124200",
+   "nickname": null,
+   "today": null,
+   "today_first": [
+    "126000",
+    "124300",
+    "277200"
+   ],
+   "search": 4,
+   "search_first": [
+    "124300",
+    "114300",
+    "126000"
+   ],
+   "search + datejust 41": 4,
+   "search + datejust 41_first": [
+    "124300",
+    "114300",
+    "126000"
+   ],
+   "more photos": 2,
+   "more photos_first": [
+    "114200",
+    "114300",
+    "124200"
+   ],
+   "more photos + family": 0,
+   "more photos + family_first": [
+    "124200",
+    "114300",
+    "277200"
+   ],
+   "engine": 3,
+   "engine_first": [
+    "124300",
+    "114300",
+    "126000"
+   ],
+   "nickname_given": null,
+   "color": "black",
+   "color_guess": "black"
+  },
+  {
+   "file": "data/realworld/test/oyster_perpetual/3d2b11b2-128f-4d09-a7d9-e5bd690ee2a8.jpg",
+   "set": "real",
+   "reference": "126000",
+   "nickname": null,
+   "today": 1,
+   "today_first": [
+    "124300",
+    "126000",
+    "277200"
+   ],
+   "search": 0,
+   "search_first": [
+    "126000",
+    "114300",
+    "124200"
+   ],
+   "search + datejust 41": 0,
+   "search + datejust 41_first": [
+    "126000",
+    "114300",
+    "126300"
+   ],
+   "more photos": 6,
+   "more photos_first": [
+    "1002",
+    "116000",
+    "15010"
+   ],
+   "more photos + family": 7,
+   "more photos + family_first": [
+    "1002",
+    "116000",
+    "124300"
+   ],
+   "engine": 0,
+   "engine_first": [
+    "126000",
+    "114300",
+    "124200"
+   ],
+   "nickname_given": null,
+   "color": "blue",
+   "color_guess": "blue"
+  },
+  {
+   "file": "data/realworld/test/president/707427ac-71a2-4234-a899-0ae8a1eb2b1e.jpg",
+   "set": "real",
+   "reference": "1803",
+   "nickname": null,
+   "today": 0,
+   "today_first": [
+    "1803",
+    "18038",
+    "18238"
+   ],
+   "search": 4,
+   "search_first": [
+    "15037",
+    "18038",
+    "18238"
+   ],
+   "search + datejust 41": 4,
+   "search + datejust 41_first": [
+    "15037",
+    "18038",
+    "18238"
+   ],
+   "more photos": 0,
+   "more photos_first": [
+    "1803",
+    "1807",
+    "18238"
+   ],
+   "more photos + family": 0,
+   "more photos + family_first": [
+    "1803",
+    "1807",
+    "16013"
+   ],
+   "engine": 3,
+   "engine_first": [
+    "15037",
+    "18038",
+    "18238"
+   ],
+   "nickname_given": null,
+   "color": "pink",
+   "color_guess": "cream"
+  },
+  {
+   "file": "data/realworld/test/president/bc3de0d4-cccc-4667-ad72-087c9c3eb565.jpg",
+   "set": "real",
+   "reference": "1803",
+   "nickname": null,
+   "today": 2,
+   "today_first": [
+    "18038",
+    "18238",
+    "1803"
+   ],
+   "search": 4,
+   "search_first": [
+    "18078",
+    "18038",
+    "18238"
+   ],
+   "search + datejust 41": 4,
+   "search + datejust 41_first": [
+    "18078",
+    "18038",
+    "18238"
+   ],
+   "more photos": 1,
+   "more photos_first": [
+    "18038",
+    "1803",
+    "18078"
+   ],
+   "more photos + family": 2,
+   "more photos + family_first": [
+    "18038",
+    "18078",
+    "1803"
+   ],
+   "engine": 3,
+   "engine_first": [
+    "18078",
+    "18038",
+    "18238"
+   ],
+   "nickname_given": null,
+   "color": "brown",
+   "color_guess": "brown"
+  },
+  {
+   "file": "data/realworld/test/sea_dweller/25df8112-ebde-429d-a1f0-d4f9ff2e2763.jpg",
+   "set": "real",
+   "reference": "16600",
+   "nickname": null,
+   "today": null,
+   "today_first": [
+    "116600",
+    "116660",
+    "126660"
+   ],
+   "search": 0,
+   "search_first": [
+    "16600",
+    "116600",
+    "116660"
+   ],
+   "search + datejust 41": 0,
+   "search + datejust 41_first": [
+    "16600",
+    "116600",
+    "116660"
+   ],
+   "more photos": 0,
+   "more photos_first": [
+    "16600",
+    "16660",
+    "116600"
+   ],
+   "more photos + family": 0,
+   "more photos + family_first": [
+    "16600",
+    "16660",
+    "116600"
+   ],
+   "engine": 0,
+   "engine_first": [
+    "16600",
+    "116600",
+    "116660"
+   ],
+   "nickname_given": null,
+   "color": "black",
+   "color_guess": "black"
+  },
+  {
+   "file": "data/realworld/test/sea_dweller/3b0c7bf4-34b6-47e1-b56f-277ee1cf1ef8.jpg",
+   "set": "real",
+   "reference": "116660",
+   "nickname": "James Cameron",
+   "today": 3,
+   "today_first": [
+    "116600",
+    "136660",
+    "126660"
+   ],
+   "search": 2,
+   "search_first": [
+    "136660",
+    "126660",
+    "116660"
+   ],
+   "search + datejust 41": 2,
+   "search + datejust 41_first": [
+    "136660",
+    "126660",
+    "116660"
+   ],
+   "more photos": 5,
+   "more photos_first": [
+    "116600",
+    "126660",
+    "126600"
+   ],
+   "more photos + family": 5,
+   "more photos + family_first": [
+    "116600",
+    "126660",
+    "126600"
+   ],
+   "engine": 2,
+   "engine_first": [
+    "136660",
+    "126660",
+    "116660"
+   ],
+   "nickname_given": null,
+   "color": "blue",
+   "color_guess": "blue"
+  },
+  {
+   "file": "data/realworld/test/sea_dweller/3f8b6b33-5c00-4974-ac16-c7c70b915bcd.jpg",
+   "set": "real",
+   "reference": "116600",
+   "nickname": null,
+   "today": 0,
+   "today_first": [
+    "116600",
+    "126660",
+    "136660"
+   ],
+   "search": 0,
+   "search_first": [
+    "116600",
+    "136660",
+    "126600"
+   ],
+   "search + datejust 41": 0,
+   "search + datejust 41_first": [
+    "116600",
+    "136660",
+    "126600"
+   ],
+   "more photos": 1,
+   "more photos_first": [
+    "126660",
+    "116600",
+    "126600"
+   ],
+   "more photos + family": 1,
+   "more photos + family_first": [
+    "126660",
+    "116600",
+    "126600"
+   ],
+   "engine": 0,
+   "engine_first": [
+    "116600",
+    "136660",
+    "126600"
+   ],
+   "nickname_given": null,
+   "color": "black",
+   "color_guess": "black"
+  },
+  {
+   "file": "data/realworld/test/sea_dweller/6a36e625-ab29-4121-ac9e-596773193f7a.jpg",
+   "set": "real",
+   "reference": "16600",
+   "nickname": null,
+   "today": null,
+   "today_first": [
+    "116600",
+    "126660",
+    "136660"
+   ],
+   "search": 0,
+   "search_first": [
+    "16600",
+    "16610",
+    "14060"
+   ],
+   "search + datejust 41": 0,
+   "search + datejust 41_first": [
+    "16600",
+    "16610",
+    "14060"
+   ],
+   "more photos": 0,
+   "more photos_first": [
+    "16600",
+    "16660",
+    "1665"
+   ],
+   "more photos + family": 0,
+   "more photos + family_first": [
+    "16600",
+    "16660",
+    "1665"
+   ],
+   "engine": 0,
+   "engine_first": [
+    "16600",
+    "116600",
+    "16660"
+   ],
+   "nickname_given": null,
+   "color": "black",
+   "color_guess": "black"
+  },
+  {
+   "file": "data/realworld/test/sea_dweller/86478630-88c1-4057-aec8-fa5a0674ea1f.jpg",
+   "set": "real",
+   "reference": "116660",
+   "nickname": null,
+   "today": 1,
+   "today_first": [
+    "116600",
+    "116660",
+    "126660"
+   ],
+   "search": 0,
+   "search_first": [
+    "116660",
+    "126660",
+    "116600"
+   ],
+   "search + datejust 41": 0,
+   "search + datejust 41_first": [
+    "116660",
+    "126660",
+    "116600"
+   ],
+   "more photos": 2,
+   "more photos_first": [
+    "126660",
+    "116600",
+    "116660"
+   ],
+   "more photos + family": 2,
+   "more photos + family_first": [
+    "116600",
+    "126660",
+    "116660"
+   ],
+   "engine": 0,
+   "engine_first": [
+    "116660",
+    "126660",
+    "116600"
+   ],
+   "nickname_given": null,
+   "color": "black",
+   "color_guess": "black"
+  },
+  {
+   "file": "data/realworld/test/submariner/4b9f7e3b-7281-4495-b762-684867c9ae1c.jpg",
+   "set": "real",
+   "reference": "16618",
+   "nickname": null,
+   "today": null,
+   "today_first": [
+    "16613",
+    "116613",
+    "126613"
+   ],
+   "search": 0,
+   "search_first": [
+    "16618",
+    "16808",
+    "116618"
+   ],
+   "search + datejust 41": 0,
+   "search + datejust 41_first": [
+    "16618",
+    "16808",
+    "116618"
+   ],
+   "more photos": 0,
+   "more photos_first": [
+    "16618",
+    "16808",
+    "116618"
+   ],
+   "more photos + family": 0,
+   "more photos + family_first": [
+    "16618",
+    "16808",
+    "16613"
+   ],
+   "engine": 0,
+   "engine_first": [
+    "16618",
+    "16808",
+    "116618"
+   ],
+   "nickname_given": null,
+   "color": "champagne",
+   "color_guess": "grey"
+  },
+  {
+   "file": "data/realworld/test/submariner/7ce4f92f-7aad-422c-9f8f-cd78fe50843a.jpg",
+   "set": "real",
+   "reference": "14060M",
+   "nickname": null,
+   "today": 1,
+   "today_first": [
+    "16610",
+    "14060",
+    "114060"
+   ],
+   "search": 0,
+   "search_first": [
+    "14060",
+    "114060",
+    "16610"
+   ],
+   "search + datejust 41": 0,
+   "search + datejust 41_first": [
+    "14060",
+    "114060",
+    "16610"
+   ],
+   "more photos": 0,
+   "more photos_first": [
+    "14060",
+    "5513",
+    "16600"
+   ],
+   "more photos + family": 0,
+   "more photos + family_first": [
+    "14060",
+    "5513",
+    "16610"
+   ],
+   "engine": 0,
+   "engine_first": [
+    "14060",
+    "114060",
+    "16610"
+   ],
+   "nickname_given": null,
+   "color": "black",
+   "color_guess": "black"
+  },
+  {
+   "file": "data/realworld/test/submariner/b51b63c0-8151-4944-8450-dfb0da72b14a.jpg",
+   "set": "real",
+   "reference": "16610",
+   "nickname": null,
+   "today": 0,
+   "today_first": [
+    "16610",
+    "14060",
+    "114060"
+   ],
+   "search": 0,
+   "search_first": [
+    "16610",
+    "168000",
+    "16800"
+   ],
+   "search + datejust 41": 0,
+   "search + datejust 41_first": [
+    "16610",
+    "168000",
+    "16800"
+   ],
+   "more photos": 2,
+   "more photos_first": [
+    "1680",
+    "16800",
+    "16610"
+   ],
+   "more photos + family": 2,
+   "more photos + family_first": [
+    "1680",
+    "16800",
+    "16610"
+   ],
+   "engine": 0,
+   "engine_first": [
+    "16610",
+    "168000",
+    "16800"
+   ],
+   "nickname_given": null,
+   "color": "black",
+   "color_guess": "black"
+  },
+  {
+   "file": "data/realworld/test/submariner/da73750f-f1ef-4ab1-afc0-acab996c12fe.jpg",
+   "set": "real",
+   "reference": "1680",
+   "nickname": null,
+   "today": null,
+   "today_first": [
+    "16610",
+    "14060",
+    "114060"
+   ],
+   "search": 0,
+   "search_first": [
+    "1680",
+    "168000",
+    "16610"
+   ],
+   "search + datejust 41": 0,
+   "search + datejust 41_first": [
+    "1680",
+    "168000",
+    "16610"
+   ],
+   "more photos": 0,
+   "more photos_first": [
+    "1680",
+    "5513",
+    "16800"
+   ],
+   "more photos + family": 0,
+   "more photos + family_first": [
+    "1680",
+    "16800",
+    "5513"
+   ],
+   "engine": 0,
+   "engine_first": [
+    "1680",
+    "168000",
+    "16610"
+   ],
+   "nickname_given": null,
+   "color": "black",
+   "color_guess": "black"
+  },
+  {
+   "file": "data/realworld/test/submariner/fe63fef2-9d39-4090-b209-6b1855ba736c.jpg",
+   "set": "real",
+   "reference": "116613LN",
+   "nickname": null,
+   "today": null,
+   "today_first": [
+    "126603",
+    "126600",
+    "1665"
+   ],
+   "search": 12,
+   "search_first": [
+    "126603",
+    "126600",
+    "16610"
+   ],
+   "search + datejust 41": 12,
+   "search + datejust 41_first": [
+    "126603",
+    "126600",
+    "16610"
+   ],
+   "more photos": 8,
+   "more photos_first": [
+    "16618",
+    "116618",
+    "16660"
+   ],
+   "more photos + family": 6,
+   "more photos + family_first": [
+    "16618",
+    "116618",
+    "16660"
+   ],
+   "engine": null,
+   "engine_first": [
+    "126603",
+    "126600",
+    "16600"
+   ],
+   "nickname_given": null,
+   "color": "black",
+   "color_guess": "brown"
+  },
+  {
+   "file": "data/commons/yacht_master/Rolex_Yacht-Master_II_ref._116688_risalente_al_2007.jpg",
+   "set": "real",
+   "reference": "116688",
+   "nickname": null,
+   "today": 0,
+   "today_first": [
+    "116688",
+    "116681",
+    "116689"
+   ],
+   "search": 3,
+   "search_first": [
+    "116689",
+    "116681",
+    "116680"
+   ],
+   "search + datejust 41": 3,
+   "search + datejust 41_first": [
+    "116689",
+    "116681",
+    "116680"
+   ],
+   "more photos": 1,
+   "more photos_first": [
+    "116681",
+    "116688",
+    "116680"
+   ],
+   "more photos + family": 1,
+   "more photos + family_first": [
+    "116680",
+    "116688",
+    "116681"
+   ],
+   "engine": 3,
+   "engine_first": [
+    "116689",
+    "116681",
+    "116680"
+   ],
+   "nickname_given": null,
+   "color": "white",
+   "color_guess": "white"
+  },
+  {
+   "file": "data/commons/yacht_master/Rolex_Yachtmaster_II_116680.jpg",
+   "set": "real",
+   "reference": "116680",
+   "nickname": null,
+   "today": 0,
+   "today_first": [
+    "116680",
+    "116689",
+    "116688"
+   ],
+   "search": 0,
+   "search_first": [
+    "116680",
+    "116689",
+    "116681"
+   ],
+   "search + datejust 41": 0,
+   "search + datejust 41_first": [
+    "116680",
+    "116689",
+    "116681"
+   ],
+   "more photos": 0,
+   "more photos_first": [
+    "116680",
+    "116681",
+    "116689"
+   ],
+   "more photos + family": 0,
+   "more photos + family_first": [
+    "116680",
+    "116681",
+    "116689"
+   ],
+   "engine": 0,
+   "engine_first": [
+    "116680",
+    "116689",
+    "116681"
+   ],
+   "nickname_given": null,
+   "color": "white",
+   "color_guess": "white"
+  },
+  {
+   "file": "data/reference_test/luxury_bazaar/321770.jpg",
+   "set": "shop",
+   "reference": "126334",
+   "nickname": null,
+   "today": 0,
+   "today_first": [
+    "126334",
+    "126333",
+    "126331"
+   ],
+   "search": null,
+   "search_first": [
+    "126234",
+    "126200",
+    "116139"
+   ],
+   "search + datejust 41": 1,
+   "search + datejust 41_first": [
+    "116334",
+    "126334",
+    "126234"
+   ],
+   "more photos": 0,
+   "more photos_first": [
+    "126334",
+    "116334",
+    "126200"
+   ],
+   "more photos + family": 0,
+   "more photos + family_first": [
+    "126334",
+    "116334",
+    "126200"
+   ],
+   "engine": 1,
+   "engine_first": [
+    "116334",
+    "126334",
+    "126234"
+   ],
+   "nickname_given": null,
+   "color": "blue",
+   "color_guess": "blue"
+  },
+  {
+   "file": "data/reference_test/luxury_bazaar/320427.jpg",
+   "set": "shop",
+   "reference": "16233",
+   "nickname": null,
+   "today": 2,
+   "today_first": [
+    "116233",
+    "16013",
+    "16233"
+   ],
+   "search": 0,
+   "search_first": [
+    "16233",
+    "16013",
+    "68273"
+   ],
+   "search + datejust 41": 0,
+   "search + datejust 41_first": [
+    "16233",
+    "16013",
+    "68273"
+   ],
+   "more photos": 0,
+   "more photos_first": [
+    "16233",
+    "16013",
+    "68273"
+   ],
+   "more photos + family": 0,
+   "more photos + family_first": [
+    "16233",
+    "16013",
+    "68273"
+   ],
+   "engine": 0,
+   "engine_first": [
+    "16233",
+    "16013",
+    "68273"
+   ],
+   "nickname_given": null,
+   "color": "champagne",
+   "color_guess": "champagne"
+  },
+  {
+   "file": "data/reference_test/luxury_bazaar/321418.jpg",
+   "set": "shop",
+   "reference": "126234",
+   "nickname": null,
+   "today": 5,
+   "today_first": [
+    "126334",
+    "126333",
+    "126331"
+   ],
+   "search": 0,
+   "search_first": [
+    "126234",
+    "126200",
+    "116234"
+   ],
+   "search + datejust 41": 0,
+   "search + datejust 41_first": [
+    "126234",
+    "126334",
+    "116334"
+   ],
+   "more photos": 1,
+   "more photos_first": [
+    "126334",
+    "126234",
+    "116334"
+   ],
+   "more photos + family": 2,
+   "more photos + family_first": [
+    "126334",
+    "116334",
+    "126234"
+   ],
+   "engine": 0,
+   "engine_first": [
+    "126234",
+    "126334",
+    "116334"
+   ],
+   "nickname_given": null,
+   "color": "blue",
+   "color_guess": "blue"
+  },
+  {
+   "file": "data/reference_test/luxury_bazaar/324075.jpg",
+   "set": "shop",
+   "reference": "126333",
+   "nickname": null,
+   "today": 1,
+   "today_first": [
+    "126334",
+    "126333",
+    "126331"
+   ],
+   "search": null,
+   "search_first": [
+    "126233",
+    "126283",
+    "126231"
+   ],
+   "search + datejust 41": 0,
+   "search + datejust 41_first": [
+    "126333",
+    "126233",
+    "116333"
+   ],
+   "more photos": 0,
+   "more photos_first": [
+    "126333",
+    "126233",
+    "116333"
+   ],
+   "more photos + family": 0,
+   "more photos + family_first": [
+    "126333",
+    "116333",
+    "126233"
+   ],
+   "engine": 0,
+   "engine_first": [
+    "126333",
+    "126233",
+    "116333"
+   ],
+   "nickname_given": null,
+   "color": "green",
+   "color_guess": "green"
+  },
+  {
+   "file": "data/reference_test/luxury_bazaar/316069.jpg",
+   "set": "shop",
+   "reference": "16622",
+   "nickname": null,
+   "today": null,
+   "today_first": [
+    "16623",
+    "16628",
+    "126621"
+   ],
+   "search": 1,
+   "search_first": [
+    "168622",
+    "16622",
+    "116622"
+   ],
+   "search + datejust 41": 1,
+   "search + datejust 41_first": [
+    "168622",
+    "16622",
+    "116622"
+   ],
+   "more photos": 1,
+   "more photos_first": [
+    "168622",
+    "16622",
+    "116622"
+   ],
+   "more photos + family": 0,
+   "more photos + family_first": [
+    "16622",
+    "168622",
+    "116622"
+   ],
+   "engine": 1,
+   "engine_first": [
+    "168622",
+    "16622",
+    "116622"
+   ],
+   "nickname_given": null,
+   "color": "silver",
+   "color_guess": "silver"
+  },
+  {
+   "file": "data/reference_test/luxury_bazaar/313062.jpg",
+   "set": "shop",
+   "reference": "336935",
+   "nickname": null,
+   "today": 1,
+   "today_first": [
+    "326935",
+    "336935",
+    "326135"
+   ],
+   "search": null,
+   "search_first": [
+    "228235",
+    "126231",
+    "126711"
+   ],
+   "search + datejust 41": null,
+   "search + datejust 41_first": [
+    "126331",
+    "126334",
+    "228235"
+   ],
+   "more photos": null,
+   "more photos_first": [
+    "326235",
+    "326934",
+    "326933"
+   ],
+   "more photos + family": null,
+   "more photos + family_first": [
+    "326235",
+    "326934",
+    "326933"
+   ],
+   "engine": 1,
+   "engine_first": [
+    "326935",
+    "336935",
+    "326135"
+   ],
+   "nickname_given": null,
+   "color": "grey",
+   "color_guess": "grey"
+  },
+  {
+   "file": "data/reference_test/luxury_bazaar/315343.jpg",
+   "set": "shop",
+   "reference": "277200",
+   "nickname": null,
+   "today": 2,
+   "today_first": [
+    "126000",
+    "124300",
+    "277200"
+   ],
+   "search": null,
+   "search_first": [
+    "276200",
+    "124200",
+    "134300"
+   ],
+   "search + datejust 41": null,
+   "search + datejust 41_first": [
+    "276200",
+    "124200",
+    "134300"
+   ],
+   "more photos": 3,
+   "more photos_first": [
+    "134300",
+    "276200",
+    "124200"
+   ],
+   "more photos + family": 3,
+   "more photos + family_first": [
+    "134300",
+    "276200",
+    "124200"
+   ],
+   "engine": null,
+   "engine_first": [
+    "276200",
+    "124200",
+    "134300"
+   ],
+   "nickname_given": null,
+   "color": "green",
+   "color_guess": "green"
+  },
+  {
+   "file": "data/reference_test/luxury_bazaar/315276.jpg",
+   "set": "shop",
+   "reference": "126233",
+   "nickname": null,
+   "today": 0,
+   "today_first": [
+    "126233",
+    "116233",
+    "16233"
+   ],
+   "search": 1,
+   "search_first": [
+    "16233",
+    "126233",
+    "116233"
+   ],
+   "search + datejust 41": 3,
+   "search + datejust 41_first": [
+    "126333",
+    "116333",
+    "16233"
+   ],
+   "more photos": 4,
+   "more photos_first": [
+    "126333",
+    "116333",
+    "279173"
+   ],
+   "more photos + family": 3,
+   "more photos + family_first": [
+    "126333",
+    "116333",
+    "16233"
+   ],
+   "engine": 3,
+   "engine_first": [
+    "126333",
+    "116333",
+    "16233"
+   ],
+   "nickname_given": null,
+   "color": "champagne",
+   "color_guess": "champagne"
+  },
+  {
+   "file": "data/reference_test/luxury_bazaar/324361.jpg",
+   "set": "shop",
+   "reference": "126500LN",
+   "nickname": "Panda",
+   "today": 6,
+   "today_first": [
+    "116520",
+    "116523",
+    "16519"
+   ],
+   "search": 1,
+   "search_first": [
+    "116500",
+    "126500",
+    "116509"
+   ],
+   "search + datejust 41": 1,
+   "search + datejust 41_first": [
+    "116500",
+    "126500",
+    "116509"
+   ],
+   "more photos": 1,
+   "more photos_first": [
+    "116500",
+    "126500",
+    "116519"
+   ],
+   "more photos + family": 1,
+   "more photos + family_first": [
+    "116500",
+    "126500",
+    "116519"
+   ],
+   "engine": 1,
+   "engine_first": [
+    "116500LN",
+    "126500LN",
+    "116509"
+   ],
+   "nickname_given": "Panda",
+   "color": "white",
+   "color_guess": "white"
+  },
+  {
+   "file": "data/reference_test/luxury_bazaar/317674.jpg",
+   "set": "shop",
+   "reference": "326934",
+   "nickname": null,
+   "today": 0,
+   "today_first": [
+    "326934",
+    "336934",
+    "326139"
+   ],
+   "search": null,
+   "search_first": [
+    "216570",
+    "226570",
+    "126234"
+   ],
+   "search + datejust 41": null,
+   "search + datejust 41_first": [
+    "126334",
+    "116334",
+    "126333"
+   ],
+   "more photos": 0,
+   "more photos_first": [
+    "326934",
+    "326933",
+    "336933"
+   ],
+   "more photos + family": 0,
+   "more photos + family_first": [
+    "326934",
+    "326933",
+    "336933"
+   ],
+   "engine": 0,
+   "engine_first": [
+    "326934",
+    "336934",
+    "326139"
+   ],
+   "nickname_given": null,
+   "color": "black",
+   "color_guess": "black"
+  },
+  {
+   "file": "data/reference_test/luxury_bazaar/316577.jpg",
+   "set": "shop",
+   "reference": "228238",
+   "nickname": null,
+   "today": null,
+   "today_first": [
+    "118238",
+    "18238",
+    "128238"
+   ],
+   "search": 0,
+   "search_first": [
+    "228238",
+    "118238",
+    "18238"
+   ],
+   "search + datejust 41": 0,
+   "search + datejust 41_first": [
+    "228238",
+    "118238",
+    "18238"
+   ],
+   "more photos": 0,
+   "more photos_first": [
+    "228238",
+    "128238",
+    "118238"
+   ],
+   "more photos + family": 0,
+   "more photos + family_first": [
+    "228238",
+    "118238",
+    "18238"
+   ],
+   "engine": 0,
+   "engine_first": [
+    "228238",
+    "118238",
+    "18238"
+   ],
+   "nickname_given": null,
+   "color": "black",
+   "color_guess": "black"
+  },
+  {
+   "file": "data/reference_test/luxury_bazaar/317821.jpg",
+   "set": "shop",
+   "reference": "128235",
+   "nickname": null,
+   "today": 0,
+   "today_first": [
+    "128235",
+    "228235",
+    "118235"
+   ],
+   "search": 1,
+   "search_first": [
+    "228235",
+    "128235",
+    "118235"
+   ],
+   "search + datejust 41": 1,
+   "search + datejust 41_first": [
+    "228235",
+    "128235",
+    "118235"
+   ],
+   "more photos": 1,
+   "more photos_first": [
+    "228235",
+    "128235",
+    "118235"
+   ],
+   "more photos + family": 3,
+   "more photos + family_first": [
+    "228235",
+    "228345",
+    "118235"
+   ],
+   "engine": 1,
+   "engine_first": [
+    "228235",
+    "128235",
+    "118235"
+   ],
+   "nickname_given": null,
+   "color": "brown",
+   "color_guess": "brown"
+  },
+  {
+   "file": "data/reference_test/luxury_bazaar/315966.jpg",
+   "set": "shop",
+   "reference": "16610",
+   "nickname": null,
+   "today": 0,
+   "today_first": [
+    "16610",
+    "14060",
+    "114060"
+   ],
+   "search": 0,
+   "search_first": [
+    "16610",
+    "16800",
+    "168000"
+   ],
+   "search + datejust 41": 0,
+   "search + datejust 41_first": [
+    "16610",
+    "16800",
+    "168000"
+   ],
+   "more photos": 0,
+   "more photos_first": [
+    "16610",
+    "1680",
+    "16800"
+   ],
+   "more photos + family": 0,
+   "more photos + family_first": [
+    "16610",
+    "1680",
+    "16800"
+   ],
+   "engine": 0,
+   "engine_first": [
+    "16610",
+    "16800",
+    "168000"
+   ],
+   "nickname_given": null,
+   "color": "black",
+   "color_guess": "black"
+  },
+  {
+   "file": "data/reference_test/luxury_bazaar/321758.jpg",
+   "set": "shop",
+   "reference": "126610LV",
+   "nickname": "Starbucks",
+   "today": 1,
+   "today_first": [
+    "116610",
+    "126610",
+    "16610"
+   ],
+   "search": 0,
+   "search_first": [
+    "126610",
+    "116610",
+    "16610"
+   ],
+   "search + datejust 41": 0,
+   "search + datejust 41_first": [
+    "126610",
+    "116610",
+    "16610"
+   ],
+   "more photos": 0,
+   "more photos_first": [
+    "126610",
+    "116610",
+    "16610"
+   ],
+   "more photos + family": 0,
+   "more photos + family_first": [
+    "126610",
+    "116610",
+    "16610"
+   ],
+   "engine": 0,
+   "engine_first": [
+    "126610LV",
+    "116610LV",
+    "16610LV"
+   ],
+   "nickname_given": "Starbucks",
+   "color": "black",
+   "color_guess": "black"
+  },
+  {
+   "file": "data/reference_test/luxury_bazaar/319930.jpg",
+   "set": "shop",
+   "reference": "126719BLRO",
+   "nickname": "Pepsi",
+   "today": null,
+   "today_first": [
+    "116710",
+    "126710",
+    "16700"
+   ],
+   "search": 0,
+   "search_first": [
+    "126719",
+    "116719",
+    "126710"
+   ],
+   "search + datejust 41": 0,
+   "search + datejust 41_first": [
+    "126719",
+    "116719",
+    "126710"
+   ],
+   "more photos": 0,
+   "more photos_first": [
+    "126719",
+    "126710",
+    "116719"
+   ],
+   "more photos + family": 0,
+   "more photos + family_first": [
+    "126719",
+    "126710",
+    "116719"
+   ],
+   "engine": 0,
+   "engine_first": [
+    "126719",
+    "116719",
+    "126710BLRO"
+   ],
+   "nickname_given": null,
+   "color": "meteorite",
+   "color_guess": "cream"
+  },
+  {
+   "file": "data/reference_test/luxury_bazaar/318850.jpg",
+   "set": "shop",
+   "reference": "224270",
+   "nickname": null,
+   "today": 2,
+   "today_first": [
+    "114270",
+    "124270",
+    "224270"
+   ],
+   "search": 4,
+   "search_first": [
+    "14270",
+    "114270",
+    "214270"
+   ],
+   "search + datejust 41": 4,
+   "search + datejust 41_first": [
+    "14270",
+    "114270",
+    "214270"
+   ],
+   "more photos": 0,
+   "more photos_first": [
+    "224270",
+    "14270",
+    "114270"
+   ],
+   "more photos + family": 0,
+   "more photos + family_first": [
+    "224270",
+    "14270",
+    "114270"
+   ],
+   "engine": 4,
+   "engine_first": [
+    "14270",
+    "114270",
+    "214270"
+   ],
+   "nickname_given": null,
+   "color": "black",
+   "color_guess": "black"
+  },
+  {
+   "file": "data/reference_test/luxury_bazaar/309960.jpg",
+   "set": "shop",
+   "reference": "126621",
+   "nickname": null,
+   "today": 1,
+   "today_first": [
+    "116621",
+    "126621",
+    "16628"
+   ],
+   "search": 2,
+   "search_first": [
+    "268621",
+    "116621",
+    "126621"
+   ],
+   "search + datejust 41": 2,
+   "search + datejust 41_first": [
+    "268621",
+    "116621",
+    "126621"
+   ],
+   "more photos": 0,
+   "more photos_first": [
+    "126621",
+    "116621",
+    "268621"
+   ],
+   "more photos + family": 0,
+   "more photos + family_first": [
+    "126621",
+    "268621",
+    "116621"
+   ],
+   "engine": 2,
+   "engine_first": [
+    "268621",
+    "116621",
+    "126621"
+   ],
+   "nickname_given": null,
+   "color": "brown",
+   "color_guess": "brown"
+  },
+  {
+   "file": "data/reference_test/luxury_bazaar/322432.jpg",
+   "set": "shop",
+   "reference": "127234",
+   "nickname": null,
+   "today": 2,
+   "today_first": [
+    "127235",
+    "127335",
+    "127234"
+   ],
+   "search": null,
+   "search_first": [
+    "17014",
+    "126234",
+    "19601"
+   ],
+   "search + datejust 41": null,
+   "search + datejust 41_first": [
+    "17014",
+    "126334",
+    "126234"
+   ],
+   "more photos": null,
+   "more photos_first": [
+    "127334",
+    "17014",
+    "126334"
+   ],
+   "more photos + family": null,
+   "more photos + family_first": [
+    "127334",
+    "17014",
+    "19601"
+   ],
+   "engine": 2,
+   "engine_first": [
+    "127235",
+    "127335",
+    "127234"
+   ],
+   "nickname_given": null,
+   "color": "white",
+   "color_guess": "white"
+  },
+  {
+   "file": "data/reference_test/luxury_bazaar/318708.jpg",
+   "set": "shop",
+   "reference": "124300",
+   "nickname": null,
+   "today": 0,
+   "today_first": [
+    "124300",
+    "126000",
+    "277200"
+   ],
+   "search": 1,
+   "search_first": [
+    "126000",
+    "124300",
+    "114200"
+   ],
+   "search + datejust 41": 1,
+   "search + datejust 41_first": [
+    "126000",
+    "124300",
+    "114200"
+   ],
+   "more photos": 1,
+   "more photos_first": [
+    "126000",
+    "124300",
+    "277200"
+   ],
+   "more photos + family": 0,
+   "more photos + family_first": [
+    "124300",
+    "126000",
+    "277200"
+   ],
+   "engine": 1,
+   "engine_first": [
+    "126000",
+    "124300",
+    "124200"
+   ],
+   "nickname_given": null,
+   "color": "green",
+   "color_guess": "green"
+  },
+  {
+   "file": "data/reference_test/luxury_bazaar/315340.jpg",
+   "set": "shop",
+   "reference": "116618LN",
+   "nickname": null,
+   "today": null,
+   "today_first": [
+    "16613",
+    "116613",
+    "126613"
+   ],
+   "search": 1,
+   "search_first": [
+    "126618",
+    "116618",
+    "116613"
+   ],
+   "search + datejust 41": 1,
+   "search + datejust 41_first": [
+    "126618",
+    "116618",
+    "116613"
+   ],
+   "more photos": 1,
+   "more photos_first": [
+    "126618",
+    "116618",
+    "116613"
+   ],
+   "more photos + family": 1,
+   "more photos + family_first": [
+    "126618",
+    "116618",
+    "116613"
+   ],
+   "engine": 1,
+   "engine_first": [
+    "126618",
+    "116618",
+    "116613LN"
+   ],
+   "nickname_given": null,
+   "color": "black",
+   "color_guess": "black"
+  },
+  {
+   "file": "data/reference_test/luxury_bazaar/323946.jpg",
+   "set": "shop",
+   "reference": "126655",
+   "nickname": null,
+   "today": 1,
+   "today_first": [
+    "116655",
+    "126655",
+    "268655"
+   ],
+   "search": 2,
+   "search_first": [
+    "268655",
+    "116655",
+    "126655"
+   ],
+   "search + datejust 41": 2,
+   "search + datejust 41_first": [
+    "268655",
+    "116655",
+    "126655"
+   ],
+   "more photos": 2,
+   "more photos_first": [
+    "116655",
+    "268655",
+    "126655"
+   ],
+   "more photos + family": 2,
+   "more photos + family_first": [
+    "116655",
+    "268655",
+    "126655"
+   ],
+   "engine": 2,
+   "engine_first": [
+    "268655",
+    "116655",
+    "126655"
+   ],
+   "nickname_given": null,
+   "color": "black",
+   "color_guess": "black"
+  },
+  {
+   "file": "data/reference_test/luxury_bazaar/311449.jpg",
+   "set": "shop",
+   "reference": "126713GRNR",
+   "nickname": null,
+   "today": 0,
+   "today_first": [
+    "126713",
+    "126710",
+    "126718"
+   ],
+   "search": 0,
+   "search_first": [
+    "126713",
+    "116713",
+    "16713"
+   ],
+   "search + datejust 41": 0,
+   "search + datejust 41_first": [
+    "126713",
+    "116713",
+    "16713"
+   ],
+   "more photos": 0,
+   "more photos_first": [
+    "126713",
+    "116713",
+    "116718"
+   ],
+   "more photos + family": 0,
+   "more photos + family_first": [
+    "126713",
+    "116713",
+    "126711"
+   ],
+   "engine": 0,
+   "engine_first": [
+    "126713GRNR",
+    "116713",
+    "16713"
+   ],
+   "nickname_given": null,
+   "color": "black",
+   "color_guess": "black"
+  },
+  {
+   "file": "data/reference_test/luxury_bazaar/323030.jpg",
+   "set": "shop",
+   "reference": "218206",
+   "nickname": null,
+   "today": 2,
+   "today_first": [
+    "228206",
+    "118206",
+    "218206"
+   ],
+   "search": 5,
+   "search_first": [
+    "228206",
+    "118206",
+    "118209"
+   ],
+   "search + datejust 41": 5,
+   "search + datejust 41_first": [
+    "228206",
+    "118206",
+    "118209"
+   ],
+   "more photos": 0,
+   "more photos_first": [
+    "218206",
+    "118206",
+    "228206"
+   ],
+   "more photos + family": 0,
+   "more photos + family_first": [
+    "218206",
+    "228206",
+    "118206"
+   ],
+   "engine": 5,
+   "engine_first": [
+    "228206",
+    "118206",
+    "118209"
+   ],
+   "nickname_given": null,
+   "color": "ice blue",
+   "color_guess": "blue"
+  },
+  {
+   "file": "data/reference_test/luxury_bazaar/304331.jpg",
+   "set": "shop",
+   "reference": "126660",
+   "nickname": "James Cameron",
+   "today": 1,
+   "today_first": [
+    "116660",
+    "126660",
+    "136660"
+   ],
+   "search": 0,
+   "search_first": [
+    "126660",
+    "116660",
+    "136660"
+   ],
+   "search + datejust 41": 0,
+   "search + datejust 41_first": [
+    "126660",
+    "116660",
+    "136660"
+   ],
+   "more photos": 0,
+   "more photos_first": [
+    "126660",
+    "116660",
+    "136660"
+   ],
+   "more photos + family": 0,
+   "more photos + family_first": [
+    "126660",
+    "116660",
+    "136660"
+   ],
+   "engine": 0,
+   "engine_first": [
+    "126660",
+    "116660",
+    "136660"
+   ],
+   "nickname_given": "James Cameron",
+   "color": "blue",
+   "color_guess": "blue"
+  },
+  {
+   "file": "data/reference_test/luxury_bazaar/319980.jpg",
+   "set": "shop",
+   "reference": "126900",
+   "nickname": null,
+   "today": 0,
+   "today_first": [
+    "126900",
+    "116900",
+    "114200"
+   ],
+   "search": 1,
+   "search_first": [
+    "116900",
+    "126900",
+    "14000"
+   ],
+   "search + datejust 41": 1,
+   "search + datejust 41_first": [
+    "116900",
+    "126900",
+    "14000"
+   ],
+   "more photos": 1,
+   "more photos_first": [
+    "116900",
+    "126900",
+    "14000"
+   ],
+   "more photos + family": 1,
+   "more photos + family_first": [
+    "116900",
+    "126900",
+    "14000"
+   ],
+   "engine": 1,
+   "engine_first": [
+    "116900",
+    "126900",
+    "14000M"
+   ],
+   "nickname_given": null,
+   "color": "black",
+   "color_guess": "black"
+  },
+  {
+   "file": "data/reference_test/luxury_bazaar/309869.jpg",
+   "set": "shop",
+   "reference": "226659",
+   "nickname": null,
+   "today": 0,
+   "today_first": [
+    "226659",
+    "226627",
+    "268655"
+   ],
+   "search": 0,
+   "search_first": [
+    "226659",
+    "226627",
+    "268655"
+   ],
+   "search + datejust 41": 0,
+   "search + datejust 41_first": [
+    "226659",
+    "226627",
+    "268655"
+   ],
+   "more photos": 0,
+   "more photos_first": [
+    "226659",
+    "226627",
+    "268655"
+   ],
+   "more photos + family": 0,
+   "more photos + family_first": [
+    "226659",
+    "268655",
+    "116655"
+   ],
+   "engine": 0,
+   "engine_first": [
+    "226659",
+    "226627",
+    "268655"
+   ],
+   "nickname_given": null,
+   "color": "black",
+   "color_guess": "black"
+  },
+  {
+   "file": "data/reference_test/luxury_bazaar/321907.jpg",
+   "set": "shop",
+   "reference": "126331",
+   "nickname": null,
+   "today": 2,
+   "today_first": [
+    "126334",
+    "126333",
+    "126331"
+   ],
+   "search": null,
+   "search_first": [
+    "126231",
+    "116231",
+    "126233"
+   ],
+   "search + datejust 41": 0,
+   "search + datejust 41_first": [
+    "126331",
+    "126333",
+    "126231"
+   ],
+   "more photos": 0,
+   "more photos_first": [
+    "126331",
+    "126333",
+    "126301"
+   ],
+   "more photos + family": 0,
+   "more photos + family_first": [
+    "126331",
+    "126333",
+    "126301"
+   ],
+   "engine": 0,
+   "engine_first": [
+    "126331",
+    "126333",
+    "126231"
+   ],
+   "nickname_given": null,
+   "color": "pink",
+   "color_guess": "cream"
+  },
+  {
+   "file": "data/reference_test/luxury_bazaar/315152.jpg",
+   "set": "shop",
+   "reference": "116610",
+   "nickname": null,
+   "today": 3,
+   "today_first": [
+    "16610",
+    "114060",
+    "14060"
+   ],
+   "search": 1,
+   "search_first": [
+    "126610",
+    "116610",
+    "16610"
+   ],
+   "search + datejust 41": 1,
+   "search + datejust 41_first": [
+    "126610",
+    "116610",
+    "16610"
+   ],
+   "more photos": 1,
+   "more photos_first": [
+    "126610",
+    "116610",
+    "16610"
+   ],
+   "more photos + family": 1,
+   "more photos + family_first": [
+    "126610",
+    "116610",
+    "16610"
+   ],
+   "engine": 1,
+   "engine_first": [
+    "126610LN",
+    "116610",
+    "16610"
+   ],
+   "nickname_given": null,
+   "color": "black",
+   "color_guess": "black"
+  },
+  {
+   "file": "data/reference_test/luxury_bazaar/311924.jpg",
+   "set": "shop",
+   "reference": "116519LN",
+   "nickname": null,
+   "today": 11,
+   "today_first": [
+    "116520",
+    "116523",
+    "16519"
+   ],
+   "search": 0,
+   "search_first": [
+    "116519",
+    "116500",
+    "126500"
+   ],
+   "search + datejust 41": 0,
+   "search + datejust 41_first": [
+    "116519",
+    "116500",
+    "126500"
+   ],
+   "more photos": 0,
+   "more photos_first": [
+    "116519",
+    "116500",
+    "126500"
+   ],
+   "more photos + family": 0,
+   "more photos + family_first": [
+    "116519",
+    "116500",
+    "126519"
+   ],
+   "engine": 0,
+   "engine_first": [
+    "116519LN",
+    "116500LN",
+    "126500LN"
+   ],
+   "nickname_given": null,
+   "color": "grey",
+   "color_guess": "silver"
+  },
+  {
+   "file": "data/reference_test/luxury_bazaar/322325.jpg",
+   "set": "shop",
+   "reference": "126613LB",
+   "nickname": "Bluesy",
+   "today": 2,
+   "today_first": [
+    "16613",
+    "116613",
+    "126613"
+   ],
+   "search": 1,
+   "search_first": [
+    "116613",
+    "126613",
+    "126618"
+   ],
+   "search + datejust 41": 1,
+   "search + datejust 41_first": [
+    "116613",
+    "126613",
+    "126618"
+   ],
+   "more photos": 1,
+   "more photos_first": [
+    "116613",
+    "126613",
+    "126618"
+   ],
+   "more photos + family": 1,
+   "more photos + family_first": [
+    "116613",
+    "126613",
+    "126618"
+   ],
+   "engine": 1,
+   "engine_first": [
+    "116613LB",
+    "126613LB",
+    "126618"
+   ],
+   "nickname_given": "Bluesy",
+   "color": "blue",
+   "color_guess": "blue"
+  },
+  {
+   "file": "data/reference_test/luxury_bazaar/308650.jpg",
+   "set": "shop",
+   "reference": "16030",
+   "nickname": null,
+   "today": null,
+   "today_first": [
+    "16234",
+    "126234",
+    "126233"
+   ],
+   "search": 0,
+   "search_first": [
+    "16030",
+    "1601",
+    "16220"
+   ],
+   "search + datejust 41": 0,
+   "search + datejust 41_first": [
+    "16030",
+    "1601",
+    "16220"
+   ],
+   "more photos": 1,
+   "more photos_first": [
+    "16014",
+    "16030",
+    "1603"
+   ],
+   "more photos + family": 1,
+   "more photos + family_first": [
+    "16014",
+    "16030",
+    "1603"
+   ],
+   "engine": 0,
+   "engine_first": [
+    "16030",
+    "16220",
+    "1601"
+   ],
+   "nickname_given": null,
+   "color": "silver",
+   "color_guess": "silver"
+  },
+  {
+   "file": "data/reference_test/luxury_bazaar/313563.jpg",
+   "set": "shop",
+   "reference": "226570",
+   "nickname": null,
+   "today": 1,
+   "today_first": [
+    "216570",
+    "226570",
+    "16570"
+   ],
+   "search": 1,
+   "search_first": [
+    "216570",
+    "226570",
+    "16570"
+   ],
+   "search + datejust 41": 1,
+   "search + datejust 41_first": [
+    "216570",
+    "226570",
+    "16570"
+   ],
+   "more photos": 1,
+   "more photos_first": [
+    "216570",
+    "226570",
+    "16570"
+   ],
+   "more photos + family": 1,
+   "more photos + family_first": [
+    "216570",
+    "226570",
+    "16570"
+   ],
+   "engine": 1,
+   "engine_first": [
+    "216570",
+    "226570",
+    "16570"
+   ],
+   "nickname_given": null,
+   "color": "black",
+   "color_guess": "black"
+  },
+  {
+   "file": "data/reference_test/luxury_bazaar/302390.jpg",
+   "set": "shop",
+   "reference": "116680",
+   "nickname": null,
+   "today": 1,
+   "today_first": [
+    "116689",
+    "116680",
+    "116688"
+   ],
+   "search": 0,
+   "search_first": [
+    "116680",
+    "116689",
+    "116681"
+   ],
+   "search + datejust 41": 0,
+   "search + datejust 41_first": [
+    "116680",
+    "116689",
+    "116681"
+   ],
+   "more photos": 0,
+   "more photos_first": [
+    "116680",
+    "116689",
+    "116681"
+   ],
+   "more photos + family": 0,
+   "more photos + family_first": [
+    "116680",
+    "116689",
+    "116681"
+   ],
+   "engine": 0,
+   "engine_first": [
+    "116680",
+    "116689",
+    "116681"
+   ],
+   "nickname_given": null,
+   "color": "white",
+   "color_guess": "white"
+  },
+  {
+   "file": "data/reference_test/luxury_bazaar/308811.jpg",
+   "set": "shop",
+   "reference": "126067",
+   "nickname": null,
+   "today": null,
+   "today_first": [
+    "126660",
+    "116660",
+    "136660"
+   ],
+   "search": 0,
+   "search_first": [
+    "126067",
+    "116660",
+    "126660"
+   ],
+   "search + datejust 41": 0,
+   "search + datejust 41_first": [
+    "126067",
+    "116660",
+    "126660"
+   ],
+   "more photos": 0,
+   "more photos_first": [
+    "126067",
+    "126660",
+    "116660"
+   ],
+   "more photos + family": 0,
+   "more photos + family_first": [
+    "126067",
+    "126660",
+    "116660"
+   ],
+   "engine": 0,
+   "engine_first": [
+    "126067",
+    "116660",
+    "126660"
+   ],
+   "nickname_given": null,
+   "color": "black",
+   "color_guess": "black"
+  },
+  {
+   "file": "data/reference_test/luxury_bazaar/313079.jpg",
+   "set": "shop",
+   "reference": "336235",
+   "nickname": null,
+   "today": 5,
+   "today_first": [
+    "326935",
+    "336935",
+    "326933"
+   ],
+   "search": null,
+   "search_first": [
+    "126711",
+    "228235",
+    "126231"
+   ],
+   "search + datejust 41": null,
+   "search + datejust 41_first": [
+    "126331",
+    "126334",
+    "126333"
+   ],
+   "more photos": null,
+   "more photos_first": [
+    "326235",
+    "336239",
+    "326934"
+   ],
+   "more photos + family": null,
+   "more photos + family_first": [
+    "326235",
+    "326934",
+    "336239"
+   ],
+   "engine": 5,
+   "engine_first": [
+    "326935",
+    "336935",
+    "326933"
+   ],
+   "nickname_given": null,
+   "color": "grey",
+   "color_guess": "grey"
+  },
+  {
+   "file": "data/reference_test/luxury_bazaar/312249.jpg",
+   "set": "shop",
+   "reference": "116244",
+   "nickname": null,
+   "today": null,
+   "today_first": [
+    "126200",
+    "116200",
+    "126300"
+   ],
+   "search": 0,
+   "search_first": [
+    "116244",
+    "116243",
+    "116200"
+   ],
+   "search + datejust 41": 0,
+   "search + datejust 41_first": [
+    "116244",
+    "116243",
+    "116200"
+   ],
+   "more photos": 0,
+   "more photos_first": [
+    "116244",
+    "178384",
+    "116243"
+   ],
+   "more photos + family": 0,
+   "more photos + family_first": [
+    "116244",
+    "116243",
+    "178384"
+   ],
+   "engine": 0,
+   "engine_first": [
+    "116244",
+    "116243",
+    "116200"
+   ],
+   "nickname_given": null,
+   "color": "pink",
+   "color_guess": "pink"
+  },
+  {
+   "file": "data/reference_test/luxury_bazaar/205294.jpg",
+   "set": "shop",
+   "reference": "18238",
+   "nickname": null,
+   "today": 1,
+   "today_first": [
+    "18038",
+    "18238",
+    "128238"
+   ],
+   "search": 0,
+   "search_first": [
+    "18238",
+    "18038",
+    "118238"
+   ],
+   "search + datejust 41": 0,
+   "search + datejust 41_first": [
+    "18238",
+    "18038",
+    "118238"
+   ],
+   "more photos": 0,
+   "more photos_first": [
+    "18238",
+    "18038",
+    "1803"
+   ],
+   "more photos + family": 0,
+   "more photos + family_first": [
+    "18238",
+    "18038",
+    "118238"
+   ],
+   "engine": 0,
+   "engine_first": [
+    "18238",
+    "18038",
+    "118238"
+   ],
+   "nickname_given": null,
+   "color": "champagne",
+   "color_guess": "champagne"
+  },
+  {
+   "file": "data/reference_test/luxury_bazaar/316472.jpg",
+   "set": "shop",
+   "reference": "116710LN",
+   "nickname": null,
+   "today": 0,
+   "today_first": [
+    "116710",
+    "126710",
+    "126720"
+   ],
+   "search": 0,
+   "search_first": [
+    "116710",
+    "126710",
+    "126720"
+   ],
+   "search + datejust 41": 0,
+   "search + datejust 41_first": [
+    "116710",
+    "126710",
+    "126720"
+   ],
+   "more photos": 0,
+   "more photos_first": [
+    "116710",
+    "126710",
+    "126720"
+   ],
+   "more photos + family": 0,
+   "more photos + family_first": [
+    "116710",
+    "126710",
+    "126720"
+   ],
+   "engine": 0,
+   "engine_first": [
+    "116710",
+    "126710GRNR",
+    "126720VTNR"
+   ],
+   "nickname_given": null,
+   "color": "black",
+   "color_guess": "black"
+  },
+  {
+   "file": "data/reference_test/luxury_bazaar/307407.jpg",
+   "set": "shop",
+   "reference": "116518LN",
+   "nickname": null,
+   "today": 7,
+   "today_first": [
+    "116508",
+    "126508",
+    "126503"
+   ],
+   "search": 0,
+   "search_first": [
+    "116518",
+    "116528",
+    "116508"
+   ],
+   "search + datejust 41": 0,
+   "search + datejust 41_first": [
+    "116518",
+    "116528",
+    "116508"
+   ],
+   "more photos": 0,
+   "more photos_first": [
+    "116518",
+    "116508",
+    "116528"
+   ],
+   "more photos + family": 0,
+   "more photos + family_first": [
+    "116518",
+    "116508",
+    "116528"
+   ],
+   "engine": 0,
+   "engine_first": [
+    "116518LN",
+    "116528",
+    "116508"
+   ],
+   "nickname_given": null,
+   "color": "black",
+   "color_guess": "black"
+  },
+  {
+   "file": "data/reference_test/luxury_bazaar/314957.jpg",
+   "set": "shop",
+   "reference": "116576TBR",
+   "nickname": null,
+   "today": null,
+   "today_first": [
+    "116595",
+    "116598",
+    "116599"
+   ],
+   "search": null,
+   "search_first": [
+    "116589",
+    "116509",
+    "116520"
+   ],
+   "search + datejust 41": null,
+   "search + datejust 41_first": [
+    "116589",
+    "116509",
+    "116520"
+   ],
+   "more photos": null,
+   "more photos_first": [
+    "116509",
+    "116506",
+    "126509"
+   ],
+   "more photos + family": null,
+   "more photos + family_first": [
+    "116506",
+    "116509",
+    "116589"
+   ],
+   "engine": null,
+   "engine_first": [
+    "116589",
+    "116509",
+    "116520"
+   ],
+   "nickname_given": null,
+   "color": "diamond",
+   "color_guess": "silver"
+  },
+  {
+   "file": "data/reference_test/luxury_bazaar/315792.jpg",
+   "set": "shop",
+   "reference": "126518LN",
+   "nickname": null,
+   "today": 8,
+   "today_first": [
+    "116508",
+    "126508",
+    "126503"
+   ],
+   "search": 7,
+   "search_first": [
+    "116518",
+    "116528",
+    "126508"
+   ],
+   "search + datejust 41": 7,
+   "search + datejust 41_first": [
+    "116518",
+    "116528",
+    "126508"
+   ],
+   "more photos": 8,
+   "more photos_first": [
+    "116518",
+    "116508",
+    "116528"
+   ],
+   "more photos + family": 6,
+   "more photos + family_first": [
+    "116518",
+    "116508",
+    "126508"
+   ],
+   "engine": 7,
+   "engine_first": [
+    "116518LN",
+    "116528",
+    "126508"
+   ],
+   "nickname_given": null,
+   "color": "black",
+   "color_guess": "black"
+  },
+  {
+   "file": "data/reference_test/luxury_bazaar/315486.jpg",
+   "set": "shop",
+   "reference": "17013",
+   "nickname": null,
+   "today": 0,
+   "today_first": [
+    "17013",
+    "17014",
+    "17000"
+   ],
+   "search": 0,
+   "search_first": [
+    "17013",
+    "19508",
+    "1601"
+   ],
+   "search + datejust 41": 0,
+   "search + datejust 41_first": [
+    "17013",
+    "19508",
+    "1601"
+   ],
+   "more photos": 0,
+   "more photos_first": [
+    "17013",
+    "1630",
+    "19508"
+   ],
+   "more photos + family": 0,
+   "more photos + family_first": [
+    "17013",
+    "19508",
+    "21993"
+   ],
+   "engine": 0,
+   "engine_first": [
+    "17013",
+    "19508",
+    "21993"
+   ],
+   "nickname_given": null,
+   "color": "champagne",
+   "color_guess": "champagne"
+  },
+  {
+   "file": "data/reference_test/luxury_bazaar/316689.jpg",
+   "set": "shop",
+   "reference": "179174",
+   "nickname": null,
+   "today": null,
+   "today_first": [
+    "179173",
+    "116233",
+    "126283"
+   ],
+   "search": 1,
+   "search_first": [
+    "79174",
+    "179174",
+    "69174"
+   ],
+   "search + datejust 41": 1,
+   "search + datejust 41_first": [
+    "79174",
+    "179174",
+    "69174"
+   ],
+   "more photos": 1,
+   "more photos_first": [
+    "79174",
+    "179174",
+    "69174"
+   ],
+   "more photos + family": 1,
+   "more photos + family_first": [
+    "79174",
+    "179174",
+    "69174"
+   ],
+   "engine": 1,
+   "engine_first": [
+    "79174",
+    "179174",
+    "69174"
+   ],
+   "nickname_given": null,
+   "color": "silver",
+   "color_guess": "silver"
+  },
+  {
+   "file": "data/reference_test/luxury_bazaar/313653.jpg",
+   "set": "shop",
+   "reference": "116264",
+   "nickname": null,
+   "today": 0,
+   "today_first": [
+    "116264",
+    "116263",
+    "116261"
+   ],
+   "search": 0,
+   "search_first": [
+    "116264",
+    "116263",
+    "43821"
+   ],
+   "search + datejust 41": 0,
+   "search + datejust 41_first": [
+    "116264",
+    "116263",
+    "43821"
+   ],
+   "more photos": 0,
+   "more photos_first": [
+    "116264",
+    "116263",
+    "115234"
+   ],
+   "more photos + family": 0,
+   "more photos + family_first": [
+    "116264",
+    "43821",
+    "116263"
+   ],
+   "engine": 0,
+   "engine_first": [
+    "116264",
+    "116263",
+    "43821"
+   ],
+   "nickname_given": null,
+   "color": "white",
+   "color_guess": "white"
+  },
+  {
+   "file": "data/reference_test/luxury_bazaar/313334.jpg",
+   "set": "shop",
+   "reference": "116509",
+   "nickname": null,
+   "today": null,
+   "today_first": [
+    "116520",
+    "16519",
+    "116523"
+   ],
+   "search": 0,
+   "search_first": [
+    "116509",
+    "116520",
+    "116500"
+   ],
+   "search + datejust 41": 0,
+   "search + datejust 41_first": [
+    "116509",
+    "116520",
+    "116500"
+   ],
+   "more photos": 0,
+   "more photos_first": [
+    "116509",
+    "116520",
+    "116500"
+   ],
+   "more photos + family": 0,
+   "more photos + family_first": [
+    "116509",
+    "116520",
+    "116500"
+   ],
+   "engine": 0,
+   "engine_first": [
+    "116509",
+    "116520",
+    "116500LN"
+   ],
+   "nickname_given": null,
+   "color": "grey",
+   "color_guess": "grey"
+  },
+  {
+   "file": "data/reference_test/luxury_bazaar/322143.jpg",
+   "set": "shop",
+   "reference": "126718GRNR",
+   "nickname": null,
+   "today": 3,
+   "today_first": [
+    "116718",
+    "126713",
+    "126710"
+   ],
+   "search": null,
+   "search_first": [
+    "126715",
+    "126713",
+    "116713"
+   ],
+   "search + datejust 41": null,
+   "search + datejust 41_first": [
+    "126715",
+    "126713",
+    "116713"
+   ],
+   "more photos": 3,
+   "more photos_first": [
+    "116718",
+    "126713",
+    "116713"
+   ],
+   "more photos + family": 15,
+   "more photos + family_first": [
+    "126713",
+    "116713",
+    "116718"
+   ],
+   "engine": null,
+   "engine_first": [
+    "126715CHNR",
+    "126713GRNR",
+    "116713"
+   ],
+   "nickname_given": "Root Beer",
+   "color": "black",
+   "color_guess": "black"
+  },
+  {
+   "file": "data/reference_test/luxury_bazaar/317245.jpg",
+   "set": "shop",
+   "reference": "116500LN",
+   "nickname": null,
+   "today": 9,
+   "today_first": [
+    "116520",
+    "116523",
+    "16519"
+   ],
+   "search": 0,
+   "search_first": [
+    "116500",
+    "126500",
+    "116520"
+   ],
+   "search + datejust 41": 0,
+   "search + datejust 41_first": [
+    "116500",
+    "126500",
+    "116520"
+   ],
+   "more photos": 0,
+   "more photos_first": [
+    "116500",
+    "126500",
+    "116520"
+   ],
+   "more photos + family": 0,
+   "more photos + family_first": [
+    "116500",
+    "126500",
+    "116520"
+   ],
+   "engine": 0,
+   "engine_first": [
+    "116500LN",
+    "126500LN",
+    "116520"
+   ],
+   "nickname_given": null,
+   "color": "black",
+   "color_guess": "black"
+  },
+  {
+   "file": "data/reference_test/luxury_bazaar/309808.jpg",
+   "set": "shop",
+   "reference": "126600",
+   "nickname": null,
+   "today": 0,
+   "today_first": [
+    "126600",
+    "116600",
+    "116660"
+   ],
+   "search": 0,
+   "search_first": [
+    "126600",
+    "116600",
+    "116660"
+   ],
+   "search + datejust 41": 0,
+   "search + datejust 41_first": [
+    "126600",
+    "116600",
+    "116660"
+   ],
+   "more photos": 0,
+   "more photos_first": [
+    "126600",
+    "116600",
+    "136660"
+   ],
+   "more photos + family": 0,
+   "more photos + family_first": [
+    "126600",
+    "136660",
+    "126660"
+   ],
+   "engine": 0,
+   "engine_first": [
+    "126600",
+    "116600",
+    "116660"
+   ],
+   "nickname_given": null,
+   "color": "black",
+   "color_guess": "black"
+  },
+  {
+   "file": "data/reference_test/luxury_bazaar/309855.jpg",
+   "set": "shop",
+   "reference": "216570",
+   "nickname": null,
+   "today": 0,
+   "today_first": [
+    "216570",
+    "226570",
+    "16570"
+   ],
+   "search": 0,
+   "search_first": [
+    "216570",
+    "226570",
+    "16570"
+   ],
+   "search + datejust 41": 0,
+   "search + datejust 41_first": [
+    "216570",
+    "226570",
+    "16570"
+   ],
+   "more photos": 0,
+   "more photos_first": [
+    "216570",
+    "226570",
+    "16570"
+   ],
+   "more photos + family": 0,
+   "more photos + family_first": [
+    "216570",
+    "226570",
+    "16570"
+   ],
+   "engine": 0,
+   "engine_first": [
+    "216570",
+    "226570",
+    "16570"
+   ],
+   "nickname_given": null,
+   "color": "black",
+   "color_guess": "black"
+  },
+  {
+   "file": "data/reference_test/luxury_bazaar/323593.jpg",
+   "set": "shop",
+   "reference": "116000",
+   "nickname": null,
+   "today": null,
+   "today_first": [
+    "126000",
+    "124300",
+    "277200"
+   ],
+   "search": 2,
+   "search_first": [
+    "114300",
+    "114200",
+    "116000"
+   ],
+   "search + datejust 41": 2,
+   "search + datejust 41_first": [
+    "114300",
+    "114200",
+    "116000"
+   ],
+   "more photos": 3,
+   "more photos_first": [
+    "114300",
+    "124200",
+    "114200"
+   ],
+   "more photos + family": 2,
+   "more photos + family_first": [
+    "114300",
+    "124200",
+    "116000"
+   ],
+   "engine": 1,
+   "engine_first": [
+    "114300",
+    "116000",
+    "126000"
+   ],
+   "nickname_given": null,
+   "color": "white",
+   "color_guess": "white"
+  },
+  {
+   "file": "data/reference_test/luxury_bazaar/304488.jpg",
+   "set": "shop",
+   "reference": "178344",
+   "nickname": null,
+   "today": null,
+   "today_first": [
+    "126200",
+    "116200",
+    "126300"
+   ],
+   "search": 10,
+   "search_first": [
+    "116244",
+    "116243",
+    "116200"
+   ],
+   "search + datejust 41": 10,
+   "search + datejust 41_first": [
+    "116244",
+    "116243",
+    "116200"
+   ],
+   "more photos": 11,
+   "more photos_first": [
+    "178384",
+    "116244",
+    "116243"
+   ],
+   "more photos + family": 7,
+   "more photos + family_first": [
+    "178384",
+    "116244",
+    "116243"
+   ],
+   "engine": 5,
+   "engine_first": [
+    "116244",
+    "116243",
+    "116200"
+   ],
+   "nickname_given": null,
+   "color": "grey",
+   "color_guess": "grey"
+  },
+  {
+   "file": "data/reference_test/luxury_bazaar/323452.jpg",
+   "set": "shop",
+   "reference": "126231",
+   "nickname": null,
+   "today": null,
+   "today_first": [
+    "126334",
+    "126333",
+    "126331"
+   ],
+   "search": 0,
+   "search_first": [
+    "126231",
+    "126233",
+    "126283"
+   ],
+   "search + datejust 41": 1,
+   "search + datejust 41_first": [
+    "126331",
+    "126231",
+    "126333"
+   ],
+   "more photos": 1,
+   "more photos_first": [
+    "126331",
+    "126231",
+    "126233"
+   ],
+   "more photos + family": 1,
+   "more photos + family_first": [
+    "126331",
+    "126231",
+    "126333"
+   ],
+   "engine": 1,
+   "engine_first": [
+    "126331",
+    "126231",
+    "126333"
+   ],
+   "nickname_given": null,
+   "color": "green",
+   "color_guess": "green"
+  },
+  {
+   "file": "data/reference_test/luxury_bazaar/309078.jpg",
+   "set": "shop",
+   "reference": "268655",
+   "nickname": null,
+   "today": 0,
+   "today_first": [
+    "268655",
+    "116655",
+    "126655"
+   ],
+   "search": 0,
+   "search_first": [
+    "268655",
+    "116655",
+    "126655"
+   ],
+   "search + datejust 41": 0,
+   "search + datejust 41_first": [
+    "268655",
+    "116655",
+    "126655"
+   ],
+   "more photos": 2,
+   "more photos_first": [
+    "116655",
+    "126655",
+    "268655"
+   ],
+   "more photos + family": 1,
+   "more photos + family_first": [
+    "116655",
+    "268655",
+    "126655"
+   ],
+   "engine": 0,
+   "engine_first": [
+    "268655",
+    "116655",
+    "126655"
+   ],
+   "nickname_given": null,
+   "color": "black",
+   "color_guess": "black"
+  },
+  {
+   "file": "data/reference_test/luxury_bazaar/323767.jpg",
+   "set": "shop",
+   "reference": "228239",
+   "nickname": null,
+   "today": 0,
+   "today_first": [
+    "228239",
+    "118239",
+    "128239"
+   ],
+   "search": 0,
+   "search_first": [
+    "228239",
+    "218239",
+    "128239"
+   ],
+   "search + datejust 41": 0,
+   "search + datejust 41_first": [
+    "228239",
+    "218239",
+    "128239"
+   ],
+   "more photos": 0,
+   "more photos_first": [
+    "228239",
+    "218239",
+    "128239"
+   ],
+   "more photos + family": 0,
+   "more photos + family_first": [
+    "228239",
+    "128239",
+    "118239"
+   ],
+   "engine": 0,
+   "engine_first": [
+    "228239",
+    "218239",
+    "128239"
+   ],
+   "nickname_given": null,
+   "color": "meteorite",
+   "color_guess": "mother of pearl"
+  },
+  {
+   "file": "data/reference_test/luxury_bazaar/313474.jpg",
+   "set": "shop",
+   "reference": "16234",
+   "nickname": null,
+   "today": 1,
+   "today_first": [
+    "126234",
+    "16234",
+    "126233"
+   ],
+   "search": 0,
+   "search_first": [
+    "16234",
+    "16220",
+    "16200"
+   ],
+   "search + datejust 41": 0,
+   "search + datejust 41_first": [
+    "16234",
+    "16220",
+    "16200"
+   ],
+   "more photos": 0,
+   "more photos_first": [
+    "16234",
+    "16220",
+    "116234"
+   ],
+   "more photos + family": 0,
+   "more photos + family_first": [
+    "16234",
+    "16220",
+    "16200"
+   ],
+   "engine": 0,
+   "engine_first": [
+    "16234",
+    "16220",
+    "16200"
+   ],
+   "nickname_given": null,
+   "color": "blue",
+   "color_guess": "blue"
+  },
+  {
+   "file": "data/reference_test/luxury_bazaar/312255.jpg",
+   "set": "shop",
+   "reference": "126622",
+   "nickname": null,
+   "today": 0,
+   "today_first": [
+    "126622",
+    "116622",
+    "226627"
+   ],
+   "search": 1,
+   "search_first": [
+    "116622",
+    "126622",
+    "268622"
+   ],
+   "search + datejust 41": 1,
+   "search + datejust 41_first": [
+    "116622",
+    "126622",
+    "268622"
+   ],
+   "more photos": 2,
+   "more photos_first": [
+    "268622",
+    "116622",
+    "126622"
+   ],
+   "more photos + family": 1,
+   "more photos + family_first": [
+    "268622",
+    "126622",
+    "116622"
+   ],
+   "engine": 1,
+   "engine_first": [
+    "116622",
+    "126622",
+    "268622"
+   ],
+   "nickname_given": null,
+   "color": "grey",
+   "color_guess": "grey"
+  },
+  {
+   "file": "data/reference_test/luxury_bazaar/311798.jpg",
+   "set": "shop",
+   "reference": "126500LN",
+   "nickname": null,
+   "today": 8,
+   "today_first": [
+    "116520",
+    "116523",
+    "16519"
+   ],
+   "search": 1,
+   "search_first": [
+    "116500",
+    "126500",
+    "116520"
+   ],
+   "search + datejust 41": 1,
+   "search + datejust 41_first": [
+    "116500",
+    "126500",
+    "116520"
+   ],
+   "more photos": 1,
+   "more photos_first": [
+    "116500",
+    "126500",
+    "116520"
+   ],
+   "more photos + family": 1,
+   "more photos + family_first": [
+    "116500",
+    "126500",
+    "116520"
+   ],
+   "engine": 1,
+   "engine_first": [
+    "116500LN",
+    "126500LN",
+    "116520"
+   ],
+   "nickname_given": null,
+   "color": "black",
+   "color_guess": "black"
+  },
+  {
+   "file": "data/reference_test/luxury_bazaar/319941.jpg",
+   "set": "shop",
+   "reference": "79173",
+   "nickname": null,
+   "today": null,
+   "today_first": [
+    "179173",
+    "116233",
+    "126283"
+   ],
+   "search": 1,
+   "search_first": [
+    "69173",
+    "79173",
+    "179173"
+   ],
+   "search + datejust 41": 1,
+   "search + datejust 41_first": [
+    "69173",
+    "79173",
+    "179173"
+   ],
+   "more photos": 1,
+   "more photos_first": [
+    "69173",
+    "79173",
+    "179173"
+   ],
+   "more photos + family": 1,
+   "more photos + family_first": [
+    "69173",
+    "79173",
+    "179173"
+   ],
+   "engine": 1,
+   "engine_first": [
+    "69173",
+    "79173",
+    "179173"
+   ],
+   "nickname_given": null,
+   "color": "champagne",
+   "color_guess": "champagne"
+  },
+  {
+   "file": "data/reference_test/luxury_bazaar/315738.jpg",
+   "set": "shop",
+   "reference": "126603",
+   "nickname": null,
+   "today": 0,
+   "today_first": [
+    "126603",
+    "126600",
+    "116600"
+   ],
+   "search": 0,
+   "search_first": [
+    "126603",
+    "116613",
+    "126613"
+   ],
+   "search + datejust 41": 0,
+   "search + datejust 41_first": [
+    "126603",
+    "116613",
+    "126613"
+   ],
+   "more photos": 0,
+   "more photos_first": [
+    "126603",
+    "116613",
+    "136660"
+   ],
+   "more photos + family": 0,
+   "more photos + family_first": [
+    "126603",
+    "136660",
+    "126600"
+   ],
+   "engine": 0,
+   "engine_first": [
+    "126603",
+    "126600",
+    "116600"
+   ],
+   "nickname_given": null,
+   "color": "black",
+   "color_guess": "black"
+  },
+  {
+   "file": "data/reference_test/luxury_bazaar/303006.jpg",
+   "set": "shop",
+   "reference": "116505",
+   "nickname": null,
+   "today": null,
+   "today_first": [
+    "116508",
+    "126508",
+    "116520"
+   ],
+   "search": 0,
+   "search_first": [
+    "116505",
+    "116508",
+    "126515"
+   ],
+   "search + datejust 41": 0,
+   "search + datejust 41_first": [
+    "116505",
+    "116508",
+    "126515"
+   ],
+   "more photos": 0,
+   "more photos_first": [
+    "116505",
+    "116508",
+    "126515"
+   ],
+   "more photos + family": 0,
+   "more photos + family_first": [
+    "116505",
+    "116508",
+    "126508"
+   ],
+   "engine": 0,
+   "engine_first": [
+    "116505",
+    "116508",
+    "126515LN"
+   ],
+   "nickname_given": null,
+   "color": "black",
+   "color_guess": "black"
+  },
+  {
+   "file": "data/reference_test/luxury_bazaar/313582.jpg",
+   "set": "shop",
+   "reference": "16613LB",
+   "nickname": null,
+   "today": 0,
+   "today_first": [
+    "16613",
+    "116613",
+    "126613"
+   ],
+   "search": 0,
+   "search_first": [
+    "16613",
+    "16803",
+    "16618"
+   ],
+   "search + datejust 41": 0,
+   "search + datejust 41_first": [
+    "16613",
+    "16803",
+    "16618"
+   ],
+   "more photos": 0,
+   "more photos_first": [
+    "16613",
+    "16803",
+    "116613"
+   ],
+   "more photos + family": 0,
+   "more photos + family_first": [
+    "16613",
+    "16803",
+    "116613"
+   ],
+   "engine": 0,
+   "engine_first": [
+    "16613",
+    "16803",
+    "16618"
+   ],
+   "nickname_given": null,
+   "color": "silver",
+   "color_guess": "grey"
+  },
+  {
+   "file": "data/reference_test/luxury_bazaar/320403.jpg",
+   "set": "shop",
+   "reference": "136660",
+   "nickname": null,
+   "today": 3,
+   "today_first": [
+    "116660",
+    "126660",
+    "116600"
+   ],
+   "search": 3,
+   "search_first": [
+    "116660",
+    "126660",
+    "116600"
+   ],
+   "search + datejust 41": 3,
+   "search + datejust 41_first": [
+    "116660",
+    "126660",
+    "116600"
+   ],
+   "more photos": 1,
+   "more photos_first": [
+    "126660",
+    "136660",
+    "116660"
+   ],
+   "more photos + family": 1,
+   "more photos + family_first": [
+    "126660",
+    "136660",
+    "116660"
+   ],
+   "engine": 3,
+   "engine_first": [
+    "116660",
+    "126660",
+    "116600"
+   ],
+   "nickname_given": null,
+   "color": "black",
+   "color_guess": "black"
+  },
+  {
+   "file": "data/reference_test/luxury_bazaar/321710.jpg",
+   "set": "shop",
+   "reference": "116900",
+   "nickname": null,
+   "today": 0,
+   "today_first": [
+    "116900",
+    "126900",
+    "114200"
+   ],
+   "search": 0,
+   "search_first": [
+    "116900",
+    "126900",
+    "14000"
+   ],
+   "search + datejust 41": 0,
+   "search + datejust 41_first": [
+    "116900",
+    "126900",
+    "14000"
+   ],
+   "more photos": 0,
+   "more photos_first": [
+    "116900",
+    "126900",
+    "114200"
+   ],
+   "more photos + family": 0,
+   "more photos + family_first": [
+    "116900",
+    "126900",
+    "114200"
+   ],
+   "engine": 0,
+   "engine_first": [
+    "116900",
+    "126900",
+    "14000"
+   ],
+   "nickname_given": null,
+   "color": "black",
+   "color_guess": "black"
+  },
+  {
+   "file": "data/reference_test/luxury_bazaar/324284.jpg",
+   "set": "shop",
+   "reference": "16220",
+   "nickname": null,
+   "today": null,
+   "today_first": [
+    "126234",
+    "16234",
+    "126233"
+   ],
+   "search": 1,
+   "search_first": [
+    "16234",
+    "16220",
+    "1601"
+   ],
+   "search + datejust 41": 1,
+   "search + datejust 41_first": [
+    "16234",
+    "16220",
+    "1601"
+   ],
+   "more photos": 0,
+   "more photos_first": [
+    "16220",
+    "16234",
+    "16030"
+   ],
+   "more photos + family": 1,
+   "more photos + family_first": [
+    "16234",
+    "16220",
+    "1601"
+   ],
+   "engine": 1,
+   "engine_first": [
+    "16234",
+    "16220",
+    "1601"
+   ],
+   "nickname_given": null,
+   "color": "blue",
+   "color_guess": "blue"
+  },
+  {
+   "file": "data/reference_test/luxury_bazaar/316460.jpg",
+   "set": "shop",
+   "reference": "116334",
+   "nickname": null,
+   "today": null,
+   "today_first": [
+    "126334",
+    "126333",
+    "126331"
+   ],
+   "search": null,
+   "search_first": [
+    "126234",
+    "116234",
+    "126200"
+   ],
+   "search + datejust 41": 1,
+   "search + datejust 41_first": [
+    "126334",
+    "116334",
+    "126333"
+   ],
+   "more photos": 1,
+   "more photos_first": [
+    "126334",
+    "116334",
+    "126333"
+   ],
+   "more photos + family": 1,
+   "more photos + family_first": [
+    "126334",
+    "116334",
+    "126200"
+   ],
+   "engine": 1,
+   "engine_first": [
+    "126334",
+    "116334",
+    "126333"
+   ],
+   "nickname_given": null,
+   "color": "black",
+   "color_guess": "black"
+  },
+  {
+   "file": "data/reference_test/luxury_bazaar/324398.jpg",
+   "set": "shop",
+   "reference": "114200",
+   "nickname": null,
+   "today": null,
+   "today_first": [
+    "126000",
+    "124300",
+    "277200"
+   ],
+   "search": 0,
+   "search_first": [
+    "114200",
+    "116000",
+    "114300"
+   ],
+   "search + datejust 41": 0,
+   "search + datejust 41_first": [
+    "114200",
+    "116000",
+    "114300"
+   ],
+   "more photos": 0,
+   "more photos_first": [
+    "114200",
+    "116000",
+    "114300"
+   ],
+   "more photos + family": 0,
+   "more photos + family_first": [
+    "114200",
+    "116000",
+    "114300"
+   ],
+   "engine": null,
+   "engine_first": [
+    "116000",
+    "114300",
+    "176200"
+   ],
+   "nickname_given": null,
+   "color": "silver",
+   "color_guess": "white"
+  },
+  {
+   "file": "data/reference_test/luxury_bazaar/300157.jpg",
+   "set": "shop",
+   "reference": "4325",
+   "nickname": null,
+   "today": null,
+   "today_first": [
+    "4112",
+    "6623",
+    "50525"
+   ],
+   "search": null,
+   "search_first": [
+    "3607",
+    "6085",
+    "5109"
+   ],
+   "search + datejust 41": null,
+   "search + datejust 41_first": [
+    "3607",
+    "6085",
+    "5109"
+   ],
+   "more photos": null,
+   "more photos_first": [
+    "4134",
+    "2673",
+    "8940"
+   ],
+   "more photos + family": null,
+   "more photos + family_first": [
+    "4134",
+    "9659",
+    "6512"
+   ],
+   "engine": null,
+   "engine_first": [
+    "3607",
+    "5109",
+    "5112"
+   ],
+   "nickname_given": null,
+   "color": "cream",
+   "color_guess": "champagne"
+  },
+  {
+   "file": "data/reference_test/luxury_bazaar/312279.jpg",
+   "set": "shop",
+   "reference": "116200",
+   "nickname": null,
+   "today": 1,
+   "today_first": [
+    "126200",
+    "116200",
+    "126300"
+   ],
+   "search": 0,
+   "search_first": [
+    "116200",
+    "178240",
+    "116234"
+   ],
+   "search + datejust 41": 0,
+   "search + datejust 41_first": [
+    "116200",
+    "116300",
+    "178240"
+   ],
+   "more photos": 0,
+   "more photos_first": [
+    "116200",
+    "116300",
+    "278240"
+   ],
+   "more photos + family": 0,
+   "more photos + family_first": [
+    "116200",
+    "126200",
+    "278240"
+   ],
+   "engine": 0,
+   "engine_first": [
+    "116200",
+    "116300",
+    "178240"
+   ],
+   "nickname_given": null,
+   "color": "black",
+   "color_guess": "black"
+  },
+  {
+   "file": "data/reference_test/luxury_bazaar/316351.jpg",
+   "set": "shop",
+   "reference": "326135",
+   "nickname": null,
+   "today": 4,
+   "today_first": [
+    "326938",
+    "336938",
+    "326935"
+   ],
+   "search": null,
+   "search_first": [
+    "118135",
+    "50525",
+    "116138"
+   ],
+   "search + datejust 41": null,
+   "search + datejust 41_first": [
+    "118135",
+    "50525",
+    "126333"
+   ],
+   "more photos": null,
+   "more photos_first": [
+    "326138",
+    "326235",
+    "326933"
+   ],
+   "more photos + family": null,
+   "more photos + family_first": [
+    "326235",
+    "326934",
+    "326933"
+   ],
+   "engine": 4,
+   "engine_first": [
+    "326938",
+    "336938",
+    "326935"
+   ],
+   "nickname_given": null,
+   "color": "white",
+   "color_guess": "white"
+  },
+  {
+   "file": "data/reference_test/luxury_bazaar/314732.jpg",
+   "set": "shop",
+   "reference": "126231",
+   "nickname": null,
+   "today": null,
+   "today_first": [
+    "116233",
+    "126233",
+    "16013"
+   ],
+   "search": 0,
+   "search_first": [
+    "126231",
+    "116231",
+    "116233"
+   ],
+   "search + datejust 41": 0,
+   "search + datejust 41_first": [
+    "126231",
+    "116231",
+    "116233"
+   ],
+   "more photos": 2,
+   "more photos_first": [
+    "116233",
+    "126233",
+    "126231"
+   ],
+   "more photos + family": 6,
+   "more photos + family_first": [
+    "116233",
+    "126233",
+    "116231"
+   ],
+   "engine": 0,
+   "engine_first": [
+    "126231",
+    "116231",
+    "116233"
+   ],
+   "nickname_given": null,
+   "color": "white",
+   "color_guess": "white"
+  },
+  {
+   "file": "data/reference_test/luxury_bazaar/320113.jpg",
+   "set": "shop",
+   "reference": "118348",
+   "nickname": null,
+   "today": null,
+   "today_first": [
+    "18238",
+    "118238",
+    "18038"
+   ],
+   "search": 2,
+   "search_first": [
+    "18378",
+    "18038",
+    "118348"
+   ],
+   "search + datejust 41": 2,
+   "search + datejust 41_first": [
+    "18378",
+    "18038",
+    "118348"
+   ],
+   "more photos": 4,
+   "more photos_first": [
+    "18388",
+    "18378",
+    "18048"
+   ],
+   "more photos + family": 4,
+   "more photos + family_first": [
+    "18378",
+    "18388",
+    "18048"
+   ],
+   "engine": 2,
+   "engine_first": [
+    "18378",
+    "18038",
+    "118348"
+   ],
+   "nickname_given": null,
+   "color": "diamond",
+   "color_guess": "silver"
+  },
+  {
+   "file": "data/reference_test/luxury_bazaar/317715.jpg",
+   "set": "shop",
+   "reference": "336238",
+   "nickname": null,
+   "today": null,
+   "today_first": [
+    "326933",
+    "336933",
+    "326935"
+   ],
+   "search": null,
+   "search_first": [
+    "228238",
+    "178273",
+    "268655"
+   ],
+   "search + datejust 41": null,
+   "search + datejust 41_first": [
+    "126333",
+    "116334",
+    "116333"
+   ],
+   "more photos": null,
+   "more photos_first": [
+    "326235",
+    "336239",
+    "326934"
+   ],
+   "more photos + family": null,
+   "more photos + family_first": [
+    "326235",
+    "326934",
+    "326933"
+   ],
+   "engine": null,
+   "engine_first": [
+    "326933",
+    "336933",
+    "326935"
+   ],
+   "nickname_given": null,
+   "color": "black",
+   "color_guess": "black"
+  },
+  {
+   "file": "data/reference_test/luxury_bazaar/316183.jpg",
+   "set": "shop",
+   "reference": "5042",
+   "nickname": null,
+   "today": null,
+   "today_first": [
+    "6623",
+    "4112",
+    "6311"
+   ],
+   "search": null,
+   "search_first": [
+    "4112",
+    "5112",
+    "5109"
+   ],
+   "search + datejust 41": null,
+   "search + datejust 41_first": [
+    "4112",
+    "5112",
+    "5109"
+   ],
+   "more photos": null,
+   "more photos_first": [
+    "4112",
+    "5112",
+    "5109"
+   ],
+   "more photos + family": null,
+   "more photos + family_first": [
+    "4112",
+    "5112",
+    "4307"
+   ],
+   "engine": null,
+   "engine_first": [
+    "4112",
+    "5112",
+    "5109"
+   ],
+   "nickname_given": null,
+   "color": "champagne",
+   "color_guess": "champagne"
+  },
+  {
+   "file": "data/reference_test/luxury_bazaar/323662.jpg",
+   "set": "shop",
+   "reference": "116689",
+   "nickname": null,
+   "today": 0,
+   "today_first": [
+    "116689",
+    "116680",
+    "116688"
+   ],
+   "search": 0,
+   "search_first": [
+    "116689",
+    "116680",
+    "116681"
+   ],
+   "search + datejust 41": 0,
+   "search + datejust 41_first": [
+    "116689",
+    "116680",
+    "116681"
+   ],
+   "more photos": 1,
+   "more photos_first": [
+    "116680",
+    "116689",
+    "116681"
+   ],
+   "more photos + family": 1,
+   "more photos + family_first": [
+    "116680",
+    "116689",
+    "116681"
+   ],
+   "engine": 0,
+   "engine_first": [
+    "116689",
+    "116680",
+    "116681"
+   ],
+   "nickname_given": null,
+   "color": "white",
+   "color_guess": "white"
+  },
+  {
+   "file": "data/reference_test/luxury_bazaar/316193.jpg",
+   "set": "shop",
+   "reference": "126283RBR",
+   "nickname": null,
+   "today": 5,
+   "today_first": [
+    "126233",
+    "116233",
+    "16233"
+   ],
+   "search": 0,
+   "search_first": [
+    "126283",
+    "126233",
+    "126281"
+   ],
+   "search + datejust 41": 0,
+   "search + datejust 41_first": [
+    "126283",
+    "126233",
+    "126281"
+   ],
+   "more photos": 0,
+   "more photos_first": [
+    "126283",
+    "126203",
+    "126233"
+   ],
+   "more photos + family": 0,
+   "more photos + family_first": [
+    "126283",
+    "126233",
+    "126281"
+   ],
+   "engine": 0,
+   "engine_first": [
+    "126283RBR",
+    "126233",
+    "126281"
+   ],
+   "nickname_given": null,
+   "color": "green",
+   "color_guess": "green"
+  },
+  {
+   "file": "data/reference_test/luxury_bazaar/317814.jpg",
+   "set": "shop",
+   "reference": "128348RBR",
+   "nickname": null,
+   "today": null,
+   "today_first": [
+    "128345",
+    "228398",
+    "128349"
+   ],
+   "search": null,
+   "search_first": [
+    "128238",
+    "118388",
+    "118348"
+   ],
+   "search + datejust 41": null,
+   "search + datejust 41_first": [
+    "128238",
+    "118388",
+    "118348"
+   ],
+   "more photos": null,
+   "more photos_first": [
+    "128238",
+    "118388",
+    "228348"
+   ],
+   "more photos + family": null,
+   "more photos + family_first": [
+    "118388",
+    "128238",
+    "118348"
+   ],
+   "engine": null,
+   "engine_first": [
+    "128238",
+    "118388",
+    "118348"
+   ],
+   "nickname_given": null,
+   "color": "green",
+   "color_guess": "green"
+  },
+  {
+   "file": "data/reference_test/luxury_bazaar/309810.jpg",
+   "set": "shop",
+   "reference": "126231",
+   "nickname": null,
+   "today": null,
+   "today_first": [
+    "126233",
+    "116233",
+    "16013"
+   ],
+   "search": 3,
+   "search_first": [
+    "116231",
+    "278271",
+    "16233"
+   ],
+   "search + datejust 41": 5,
+   "search + datejust 41_first": [
+    "116231",
+    "278271",
+    "126331"
+   ],
+   "more photos": 6,
+   "more photos_first": [
+    "116231",
+    "278271",
+    "126331"
+   ],
+   "more photos + family": 6,
+   "more photos + family_first": [
+    "116231",
+    "126331",
+    "116333"
+   ],
+   "engine": 5,
+   "engine_first": [
+    "116231",
+    "278271",
+    "126331"
+   ],
+   "nickname_given": null,
+   "color": "mother of pearl",
+   "color_guess": "silver"
+  },
+  {
+   "file": "data/reference_test/luxury_bazaar/313042.jpg",
+   "set": "shop",
+   "reference": "126508",
+   "nickname": null,
+   "today": 1,
+   "today_first": [
+    "116508",
+    "126508",
+    "126503"
+   ],
+   "search": 4,
+   "search_first": [
+    "116528",
+    "116508",
+    "126503"
+   ],
+   "search + datejust 41": 4,
+   "search + datejust 41_first": [
+    "116528",
+    "116508",
+    "126503"
+   ],
+   "more photos": 5,
+   "more photos_first": [
+    "116508",
+    "116528",
+    "126503"
+   ],
+   "more photos + family": 5,
+   "more photos + family_first": [
+    "116508",
+    "116528",
+    "116518"
+   ],
+   "engine": 4,
+   "engine_first": [
+    "116528",
+    "116508",
+    "126503"
+   ],
+   "nickname_given": null,
+   "color": "champagne",
+   "color_guess": "champagne"
+  },
+  {
+   "file": "data/reference_test/luxury_bazaar/313081.jpg",
+   "set": "shop",
+   "reference": "228236",
+   "nickname": null,
+   "today": null,
+   "today_first": [
+    "228239",
+    "118239",
+    "128239"
+   ],
+   "search": 2,
+   "search_first": [
+    "128236",
+    "228239",
+    "228236"
+   ],
+   "search + datejust 41": 2,
+   "search + datejust 41_first": [
+    "128236",
+    "228239",
+    "228236"
+   ],
+   "more photos": 4,
+   "more photos_first": [
+    "228206",
+    "128236",
+    "218206"
+   ],
+   "more photos + family": 4,
+   "more photos + family_first": [
+    "128236",
+    "228239",
+    "228206"
+   ],
+   "engine": 2,
+   "engine_first": [
+    "128236",
+    "228239",
+    "228236"
+   ],
+   "nickname_given": null,
+   "color": "ice blue",
+   "color_guess": "blue"
+  },
+  {
+   "file": "data/reference_test/luxury_bazaar/314559.jpg",
+   "set": "shop",
+   "reference": "52508",
+   "nickname": null,
+   "today": null,
+   "today_first": [
+    "50529",
+    "50525",
+    "50535"
+   ],
+   "search": null,
+   "search_first": [
+    "50529",
+    "52509",
+    "50515"
+   ],
+   "search + datejust 41": null,
+   "search + datejust 41_first": [
+    "50529",
+    "52509",
+    "50515"
+   ],
+   "more photos": null,
+   "more photos_first": [
+    "525090",
+    "50525",
+    "50529"
+   ],
+   "more photos + family": null,
+   "more photos + family_first": [
+    "50525",
+    "50529",
+    "52509"
+   ],
+   "engine": null,
+   "engine_first": [
+    "50529",
+    "52509",
+    "50515"
+   ],
+   "nickname_given": null,
+   "color": "black",
+   "color_guess": "black"
+  },
+  {
+   "file": "data/reference_test/luxury_bazaar/313047.jpg",
+   "set": "shop",
+   "reference": "126535TBR",
+   "nickname": null,
+   "today": null,
+   "today_first": [
+    "116595",
+    "116598",
+    "116599"
+   ],
+   "search": null,
+   "search_first": [
+    "126538",
+    "116515",
+    "126515"
+   ],
+   "search + datejust 41": null,
+   "search + datejust 41_first": [
+    "126538",
+    "116515",
+    "126515"
+   ],
+   "more photos": null,
+   "more photos_first": [
+    "116515",
+    "126538",
+    "116519"
+   ],
+   "more photos + family": null,
+   "more photos + family_first": [
+    "116515",
+    "126538",
+    "116519"
+   ],
+   "engine": null,
+   "engine_first": [
+    "126538",
+    "116515LN",
+    "126515LN"
+   ],
+   "nickname_given": null,
+   "color": "pink",
+   "color_guess": "pink"
+  },
+  {
+   "file": "data/reference_test/luxury_bazaar/310273.jpg",
+   "set": "shop",
+   "reference": "278285RBR",
+   "nickname": null,
+   "today": null,
+   "today_first": [
+    "118235",
+    "128235",
+    "228235"
+   ],
+   "search": 0,
+   "search_first": [
+    "278285",
+    "279135",
+    "69138"
+   ],
+   "search + datejust 41": 0,
+   "search + datejust 41_first": [
+    "278285",
+    "279135",
+    "69138"
+   ],
+   "more photos": 0,
+   "more photos_first": [
+    "278285",
+    "279135",
+    "69138"
+   ],
+   "more photos + family": 0,
+   "more photos + family_first": [
+    "278285",
+    "279135",
+    "69138"
+   ],
+   "engine": 0,
+   "engine_first": [
+    "278285",
+    "279135",
+    "69138"
+   ],
+   "nickname_given": null,
+   "color": "silver",
+   "color_guess": "silver"
+  },
+  {
+   "file": "data/reference_test/luxury_bazaar/310552.jpg",
+   "set": "shop",
+   "reference": "126528LN",
+   "nickname": null,
+   "today": null,
+   "today_first": [
+    "116508",
+    "126508",
+    "126503"
+   ],
+   "search": null,
+   "search_first": [
+    "116508",
+    "126503",
+    "126508"
+   ],
+   "search + datejust 41": null,
+   "search + datejust 41_first": [
+    "116508",
+    "126503",
+    "126508"
+   ],
+   "more photos": null,
+   "more photos_first": [
+    "116508",
+    "116518",
+    "126503"
+   ],
+   "more photos + family": null,
+   "more photos + family_first": [
+    "116508",
+    "126503",
+    "116518"
+   ],
+   "engine": null,
+   "engine_first": [
+    "116508",
+    "126503",
+    "126508"
+   ],
+   "nickname_given": null,
+   "color": "black",
+   "color_guess": "black"
+  },
+  {
+   "file": "data/reference_test/luxury_bazaar/322435.jpg",
+   "set": "shop",
+   "reference": "278343RBR",
+   "nickname": null,
+   "today": null,
+   "today_first": [
+    "179173",
+    "126283",
+    "116233"
+   ],
+   "search": null,
+   "search_first": [
+    "279161",
+    "278278",
+    "279171"
+   ],
+   "search + datejust 41": null,
+   "search + datejust 41_first": [
+    "279161",
+    "278278",
+    "279171"
+   ],
+   "more photos": null,
+   "more photos_first": [
+    "279161",
+    "278278",
+    "279171"
+   ],
+   "more photos + family": null,
+   "more photos + family_first": [
+    "279161",
+    "279171",
+    "279383"
+   ],
+   "engine": null,
+   "engine_first": [
+    "279161",
+    "279171",
+    "279381"
+   ],
+   "nickname_given": null,
+   "color": "green",
+   "color_guess": "green"
+  },
+  {
+   "file": "data/reference_test/luxury_bazaar/308669.jpg",
+   "set": "shop",
+   "reference": "326935",
+   "nickname": null,
+   "today": 0,
+   "today_first": [
+    "326935",
+    "336935",
+    "326135"
+   ],
+   "search": null,
+   "search_first": [
+    "178275",
+    "228235",
+    "278275"
+   ],
+   "search + datejust 41": null,
+   "search + datejust 41_first": [
+    "126331",
+    "178275",
+    "126333"
+   ],
+   "more photos": null,
+   "more photos_first": [
+    "336933",
+    "326934",
+    "326933"
+   ],
+   "more photos + family": null,
+   "more photos + family_first": [
+    "326934",
+    "326933",
+    "336933"
+   ],
+   "engine": 0,
+   "engine_first": [
+    "326935",
+    "336935",
+    "326135"
+   ],
+   "nickname_given": null,
+   "color": "pink",
+   "color_guess": "silver"
+  },
+  {
+   "file": "data/reference_test/luxury_bazaar/319017.jpg",
+   "set": "shop",
+   "reference": "278275",
+   "nickname": null,
+   "today": null,
+   "today_first": [
+    "118235",
+    "128235",
+    "228235"
+   ],
+   "search": 5,
+   "search_first": [
+    "179175",
+    "279175",
+    "178275"
+   ],
+   "search + datejust 41": 5,
+   "search + datejust 41_first": [
+    "179175",
+    "279175",
+    "178275"
+   ],
+   "more photos": 5,
+   "more photos_first": [
+    "179175",
+    "279175",
+    "178275"
+   ],
+   "more photos + family": 6,
+   "more photos + family_first": [
+    "179175",
+    "279175",
+    "178275"
+   ],
+   "engine": 5,
+   "engine_first": [
+    "179175",
+    "279175",
+    "178275"
+   ],
+   "nickname_given": null,
+   "color": "pink",
+   "color_guess": "pink"
+  },
+  {
+   "file": "data/reference_test/luxury_bazaar/319086.jpg",
+   "set": "shop",
+   "reference": "116759SANR",
+   "nickname": null,
+   "today": null,
+   "today_first": [
+    "126610",
+    "16610",
+    "116610"
+   ],
+   "search": null,
+   "search_first": [
+    "116610",
+    "126610",
+    "226668"
+   ],
+   "search + datejust 41": null,
+   "search + datejust 41_first": [
+    "116610",
+    "126610",
+    "226668"
+   ],
+   "more photos": null,
+   "more photos_first": [
+    "116659",
+    "116610",
+    "126610"
+   ],
+   "more photos + family": null,
+   "more photos + family_first": [
+    "116659",
+    "116610",
+    "126610"
+   ],
+   "engine": null,
+   "engine_first": [
+    "116610LN",
+    "126610LN",
+    "16610"
+   ],
+   "nickname_given": null,
+   "color": "black",
+   "color_guess": "black"
+  }
+ ]
+}

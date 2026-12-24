@@ -1,0 +1,1372 @@
+[
+ {
+  "file": "data/realworld/test/airking/9c6344ce-ee5b-433f-b6f5-cf06f812a55d.jpg",
+  "sha256": "d2a24d0dc4c678944fbc4479fa88b2e3c18dca171925d7cde912082bb8014c41",
+  "set": "real",
+  "reference": "126900",
+  "dial_color": "black",
+  "creator": "EMore98",
+  "source": "https://commons.wikimedia.org/w/index.php?curid=151027703",
+  "nickname": null
+ },
+ {
+  "file": "data/realworld/test/cellini/7713f73f-8140-4ff0-931d-a9818c79c62f.jpg",
+  "sha256": "2b77769ea9ba3339245dce2d0009d97842801d7d67a6c281cffceb6eb56480e5",
+  "set": "real",
+  "reference": "6623",
+  "dial_color": "champagne",
+  "creator": "EMore98",
+  "source": "https://commons.wikimedia.org/w/index.php?curid=148876162",
+  "nickname": null
+ },
+ {
+  "file": "data/commons/cellini/Rolex_Cellini_5115.jpg",
+  "sha256": "82f862f16295685f48b929309684447e93d7251341fb0083fda33a3620824e18",
+  "set": "real",
+  "reference": "5115",
+  "dial_color": "grey",
+  "creator": "Provo rossi",
+  "source": "https://commons.wikimedia.org/wiki/File:Rolex_Cellini_5115.jpg",
+  "nickname": null
+ },
+ {
+  "file": "data/commons/cellini/Rolex_Cellini_Moonphase_ref._50535.jpg",
+  "sha256": "5b9379e1b5432ce1db5b2987520e24314b7b45f4618a36e9f1cbf5473117bdba",
+  "set": "real",
+  "reference": "50535",
+  "dial_color": "white",
+  "creator": "EMore98",
+  "source": "https://commons.wikimedia.org/wiki/File:Rolex_Cellini_Moonphase_ref._50535.jpg",
+  "nickname": null
+ },
+ {
+  "file": "data/realworld/test/datejust/3071f9a2-9b83-4956-86f5-b862128a4518.jpg",
+  "sha256": "43d7ba9fe33bba92e28cbdcb45034dda1ff77e26405268cb876aa0e4fd663c7a",
+  "set": "real",
+  "reference": "16013",
+  "dial_color": "champagne",
+  "creator": "anna2005",
+  "source": "https://commons.wikimedia.org/w/index.php?curid=122224235",
+  "nickname": null
+ },
+ {
+  "file": "data/realworld/test/datejust/463b0b38-8fb9-4e4d-80e5-7c7630df3e31.jpg",
+  "sha256": "876bbb4a81ca88618641c21942b84a873d507981e9700e57b5854f8c37bbb9a6",
+  "set": "real",
+  "reference": "126200",
+  "dial_color": "blue",
+  "creator": "Remi Mathis",
+  "source": "https://commons.wikimedia.org/w/index.php?curid=127759755",
+  "nickname": null
+ },
+ {
+  "file": "data/realworld/test/datejust/628b3d7e-c862-4817-96d3-1accffa14aa7.jpg",
+  "sha256": "63b950104906ec434f078f1e281d8158b4a6e93b0badb7346953da6db45da3ea",
+  "set": "real",
+  "reference": "16013",
+  "dial_color": "champagne",
+  "creator": "ErikaWittlieb",
+  "source": "https://commons.wikimedia.org/w/index.php?curid=122250075",
+  "nickname": null
+ },
+ {
+  "file": "data/realworld/test/datejust/91539b40-6aa4-4cb5-a59d-1b85f6730deb.jpg",
+  "sha256": "04a480a5e209078cd8583c47ce5237c6250989467583aa4d1ebb0b9a12e7621d",
+  "set": "real",
+  "reference": "1601",
+  "dial_color": "silver",
+  "creator": "izqrdo",
+  "source": "https://www.flickr.com/photos/55484578@N00/15641705818",
+  "nickname": null
+ },
+ {
+  "file": "data/commons/datejust/Rolex_Datejust_126234.jpg",
+  "sha256": "6e006bb5ddcb7649dd6a3da4d672bf943c9a0335ed92585232fc54b5d6c36afd",
+  "set": "real",
+  "reference": "126234",
+  "dial_color": "black",
+  "creator": "ajay_suresh",
+  "source": "https://commons.wikimedia.org/wiki/File:Rolex_Datejust_126234.jpg",
+  "nickname": null
+ },
+ {
+  "file": "data/commons/datejust/Rolex_Datejust_1603.jpg",
+  "sha256": "3aeeb719e9576d3ff79f58bc73a6514b284f52c21fc6eece255d7342da0d1070",
+  "set": "real",
+  "reference": "1603",
+  "dial_color": "silver",
+  "creator": "hypo.physe",
+  "source": "https://commons.wikimedia.org/wiki/File:Rolex_Datejust_1603.jpg",
+  "nickname": null
+ },
+ {
+  "file": "data/commons/datejust/Rolex_Datejust_II_116334_-_1.jpg",
+  "sha256": "de6de4a9cddefcbc15b18c128c66103958152979ff6f472b4ca96e9cc26b3269",
+  "set": "real",
+  "reference": "116334",
+  "dial_color": "blue",
+  "creator": "hypo.physe",
+  "source": "https://commons.wikimedia.org/wiki/File:Rolex_Datejust_II_116334_-_1.jpg",
+  "nickname": null
+ },
+ {
+  "file": "data/commons/datejust/Rolex_Datejust_ref._16013_seconda_met_anni_70-primi_80.jpg",
+  "sha256": "4b4ea0bad9a0d6076232c00168fc614cde7f933a842cafa7e6d6b79e1b9738e4",
+  "set": "real",
+  "reference": "16013",
+  "dial_color": "silver",
+  "creator": "EMore98",
+  "source": "https://commons.wikimedia.org/wiki/File:Rolex_Datejust_ref._16013,_seconda_met%C3%A0_anni_%2770-primi_%2780.jpg",
+  "nickname": null
+ },
+ {
+  "file": "data/realworld/test/datejust/d8393f12-2ba1-4119-ba6c-33ea41978f7b.jpg",
+  "sha256": "a7fd908ae6d949eef3c0e586a822a7670e1cc6277cf45d3bfd151a801c82e779",
+  "set": "real",
+  "reference": "1601",
+  "dial_color": "silver",
+  "creator": "izqrdo",
+  "source": "https://www.flickr.com/photos/55484578@N00/14633323970",
+  "nickname": null
+ },
+ {
+  "file": "data/realworld/test/daytona/19bd92fc-bebd-4193-aa8c-53c6f90b82e0.jpg",
+  "sha256": "8cedeecd4f0bf18b349ad595f6a5e7655ccc46d603fabb9ec49565558bac0773",
+  "set": "real",
+  "reference": "116500LN",
+  "dial_color": "black",
+  "creator": "section215",
+  "source": "https://www.flickr.com/photos/25646902@N00/33842265823",
+  "nickname": null
+ },
+ {
+  "file": "data/realworld/test/daytona/63a57d67-6c90-47ab-92dd-fca0074f42b8.jpg",
+  "sha256": "6f65844175320b78f35444236ef469b45b806c99bd21aa540cf9571f620dd238",
+  "set": "real",
+  "reference": "116528",
+  "dial_color": "black",
+  "creator": "Beijinglaoda",
+  "source": "https://www.flickr.com/photos/15271289@N00/5209536044",
+  "nickname": null
+ },
+ {
+  "file": "data/realworld/test/daytona/6593c4b1-e67c-4733-aebd-ba7b42d9faee.jpg",
+  "sha256": "79392a56646f856d37f35ace16cc43baf835725422533d3a1c5b4a81f0d55f59",
+  "set": "real",
+  "reference": "16523",
+  "dial_color": "white",
+  "creator": "Clyde94",
+  "source": "https://commons.wikimedia.org/w/index.php?curid=125463038",
+  "nickname": null
+ },
+ {
+  "file": "data/realworld/test/daytona/6a581ad3-a227-4c20-a35a-b13e19f0ba95.jpg",
+  "sha256": "2bc95c0f6efc5af63524f59457baa09ab0d5ec0e3233367a98c447f9d4f3f80b",
+  "set": "real",
+  "reference": "116500LN",
+  "dial_color": "black",
+  "creator": "section215",
+  "source": "https://www.flickr.com/photos/25646902@N00/33842265413",
+  "nickname": null
+ },
+ {
+  "file": "data/commons/daytona/Daytona_16528.jpg",
+  "sha256": "ceb24de2e1ae184e0ace9bd83e824f7228cf38b4afd82609e435839e3f18d0ea",
+  "set": "real",
+  "reference": "16528",
+  "dial_color": "white",
+  "creator": "Alesili",
+  "source": "https://commons.wikimedia.org/wiki/File:Daytona_16528.jpg",
+  "nickname": null
+ },
+ {
+  "file": "data/realworld/test/explorer/0d6eb5c5-0287-4ca6-b76a-fa5529a6d36b.jpg",
+  "sha256": "88c819cd609a1a1fa37b4873d6195d5e5afc99a7094adf485ffc4fdd0054be65",
+  "set": "real",
+  "reference": "214270",
+  "dial_color": "black",
+  "creator": "MarkGregory007",
+  "source": "https://www.flickr.com/photos/97699482@N00/28228791828",
+  "nickname": null
+ },
+ {
+  "file": "data/realworld/test/explorer/1404760c-3918-4922-9f2d-bee3ee3fab22.jpg",
+  "sha256": "9448edfb9dc020b34b60484d732620c95f1a5aa21d60b7853ee42729e481c5b2",
+  "set": "real",
+  "reference": "1655",
+  "dial_color": "black",
+  "creator": "section215",
+  "source": "https://www.flickr.com/photos/25646902@N00/15634147843",
+  "nickname": "Steve McQueen"
+ },
+ {
+  "file": "data/realworld/test/explorer/2c093368-666f-47b2-9cdf-bd881c45ad34.jpg",
+  "sha256": "695bf18cab1e58046e8b327245ca96ec2ecfe2f4487d9763b09f83ceab77b7c4",
+  "set": "real",
+  "reference": "114270",
+  "dial_color": "black",
+  "creator": "whatmeworry101",
+  "source": "https://www.flickr.com/photos/90555610@N00/22987132224",
+  "nickname": null
+ },
+ {
+  "file": "data/realworld/test/explorer/395b950d-0d5c-4a52-8e98-18fccc439938.jpg",
+  "sha256": "1e8b93314f641e30e82fb027c0c86b42d5a933efbe1d48f9d2cdd512ca87b7e6",
+  "set": "real",
+  "reference": "124270",
+  "dial_color": "black",
+  "creator": "Mario A. P.",
+  "source": "https://www.flickr.com/photos/99058495@N00/52276085753",
+  "nickname": null
+ },
+ {
+  "file": "data/commons/explorer/Rolex_Explorer_II_del_1972_ref._1655_ribattezzato_Freccione_.jpg",
+  "sha256": "f115ae6c22987aa1630c2b5f0d78f7815fbd9519fde9965f92afdbc2e231c31b",
+  "set": "real",
+  "reference": "1655",
+  "dial_color": "black",
+  "creator": "Clyde94",
+  "source": "https://commons.wikimedia.org/wiki/File:Rolex_Explorer_II_del_1972,_ref._1655,_ribattezzato_%22Freccione%22.jpg",
+  "nickname": "Steve McQueen"
+ },
+ {
+  "file": "data/commons/explorer/Rolex_Explorer_II_ref._16550_Pannone_met_anni_Ottanta.jpg",
+  "sha256": "a956767e3fb3039e5a81ce43310a0de22b2a47e46e9e0a30540439a83a57d49a",
+  "set": "real",
+  "reference": "16550",
+  "dial_color": "cream",
+  "creator": "EMore98",
+  "source": "https://commons.wikimedia.org/wiki/File:Rolex_Explorer_II_ref._16550_Pannone,_met%C3%A0_anni_Ottanta.jpg",
+  "nickname": null
+ },
+ {
+  "file": "data/commons/explorer/Rolex_Oyster_Perpetual_Explorer_Ref._114270_Cal._3130.jpg",
+  "sha256": "62d7027e8690592838bf4085a822fe2f31d1cbc66e933878ad86e9e08c54e812",
+  "set": "real",
+  "reference": "114270",
+  "dial_color": "black",
+  "creator": "Max3351",
+  "source": "https://commons.wikimedia.org/wiki/File:Rolex_Oyster_Perpetual_Explorer_Ref._114270_Cal._3130.png",
+  "nickname": null
+ },
+ {
+  "file": "data/commons/explorer/Rolex_Oyster_Perpetual_ref._116000_con_quadrante_Explorer.jpg",
+  "sha256": "10a76e4bd3f251fc20847207d572bf0d1afc36ab83ae1bd59ca26345568da083",
+  "set": "real",
+  "reference": "116000",
+  "dial_color": "black",
+  "creator": "EMore98",
+  "source": "https://commons.wikimedia.org/wiki/File:Rolex_Oyster_Perpetual_ref._116000_con_quadrante_Explorer.jpg",
+  "nickname": null
+ },
+ {
+  "file": "data/realworld/test/gmt_master/4984cb6f-d9e6-4909-a768-4c2570a7eb19.jpg",
+  "sha256": "d0563160131a127941c1ae8b5eedc56c9e67323a47e6472f803af0b0d8a4f3f4",
+  "set": "real",
+  "reference": "1675",
+  "dial_color": "black",
+  "creator": "EMore98",
+  "source": "https://commons.wikimedia.org/w/index.php?curid=165605719",
+  "nickname": "Pepsi"
+ },
+ {
+  "file": "data/commons/gmt_master/Rolex_GMT-Master_II_ref._126713GRNR.jpg",
+  "sha256": "92874cf00b08928eff039f1dc504479cb94037ee4897c2513fe2082ecb2dc022",
+  "set": "real",
+  "reference": "126713GRNR",
+  "dial_color": "black",
+  "creator": "EMore98",
+  "source": "https://commons.wikimedia.org/wiki/File:Rolex_GMT-Master_II_ref._126713GRNR.jpg",
+  "nickname": null
+ },
+ {
+  "file": "data/commons/gmt_master/Rolex_GMT-Master_II_ref._16710_Coke.jpg",
+  "sha256": "fdec041bbe588de82a38051f8c5d21ec9bc0aced76f731cf9b99f058b1b9337e",
+  "set": "real",
+  "reference": "16710",
+  "dial_color": "black",
+  "creator": "EMore98",
+  "source": "https://commons.wikimedia.org/wiki/File:Rolex_GMT-Master_II_ref._16710_Coke.jpg",
+  "nickname": "Coke"
+ },
+ {
+  "file": "data/commons/gmt_master/Rolex_GMT_Master_II_-_16710_without_background_.jpg",
+  "sha256": "ae8ecc7ede8cff82618dcec935a701fe1a8d008b12f9bde20317ad9c098e66e6",
+  "set": "real",
+  "reference": "16710",
+  "dial_color": "black",
+  "creator": "File:Rolex GMT Master II - 16710 in it sitting on top of the box.jpg: Peter WILSON\nderivative work: Pittigrilli",
+  "source": "https://commons.wikimedia.org/wiki/File:Rolex_GMT_Master_II_-_16710_(without_background).jpg",
+  "nickname": null
+ },
+ {
+  "file": "data/commons/gmt_master/Rolex_GMT_Master_II_116710BLNR_Batman.jpg",
+  "sha256": "13f58ce160e64fd4b745edbdd96d7feeb5e1e881d784a4896a0b8170642a7b82",
+  "set": "real",
+  "reference": "116710BLNR",
+  "dial_color": "black",
+  "creator": "gabihil",
+  "source": "https://commons.wikimedia.org/wiki/File:Rolex_GMT_Master_II_116710BLNR_Batman.jpg",
+  "nickname": "Batman"
+ },
+ {
+  "file": "data/commons/gmt_master/Rolex_GMT_Master_II_ref._16710T.jpg",
+  "sha256": "ff92cb75ff71518afd2d428960ccea957990dd2c0d79e67f2ebcb13f3385f00e",
+  "set": "real",
+  "reference": "16710T",
+  "dial_color": "black",
+  "creator": "EMore98",
+  "source": "https://commons.wikimedia.org/wiki/File:Rolex_GMT_Master_II_ref._16710T.jpg",
+  "nickname": "Pepsi"
+ },
+ {
+  "file": "data/realworld/test/gmt_master/ab1158cd-c6df-4fcc-b633-a4a3f8f02e8c.jpg",
+  "sha256": "485f8b0326ebe52baf26f86ebbec0bf128cb0c99350d77d9f8f595bbe06aa471",
+  "set": "real",
+  "reference": "116710",
+  "dial_color": "black",
+  "creator": "Bruno E. Photography",
+  "source": "https://www.flickr.com/photos/100814590@N06/15132597349",
+  "nickname": null
+ },
+ {
+  "file": "data/commons/milgauss/Rolex_Milgauss_116400GV.jpg",
+  "sha256": "8221276712f837cbfc80349f575140600134ed60202b868e8c8d2d2a0957fc87",
+  "set": "real",
+  "reference": "116400GV",
+  "dial_color": "black",
+  "creator": "Carolyn Maria Adams",
+  "source": "https://commons.wikimedia.org/wiki/File:Rolex_Milgauss_116400GV.jpg",
+  "nickname": null
+ },
+ {
+  "file": "data/realworld/test/oyster_perpetual/1eab1f04-6eb9-48d2-95d0-d6803dd70c3a.jpg",
+  "sha256": "edbcd50bc6a5ad2e2f7aff1c619961a8a0d3978c2581d7abedc24d71c0bea39e",
+  "set": "real",
+  "reference": "124200",
+  "dial_color": "black",
+  "creator": "EMore98",
+  "source": "https://commons.wikimedia.org/w/index.php?curid=154712992",
+  "nickname": null
+ },
+ {
+  "file": "data/realworld/test/oyster_perpetual/3d2b11b2-128f-4d09-a7d9-e5bd690ee2a8.jpg",
+  "sha256": "3df96e8202be28b35ba2ca472925a4c9c89733526b64ca2398da81c23593ef32",
+  "set": "real",
+  "reference": "126000",
+  "dial_color": "blue",
+  "creator": "EMore98",
+  "source": "https://commons.wikimedia.org/w/index.php?curid=194535725",
+  "nickname": null
+ },
+ {
+  "file": "data/realworld/test/president/707427ac-71a2-4234-a899-0ae8a1eb2b1e.jpg",
+  "sha256": "63538d3c2077ae48387b6ae2c2dbf7ee1a41c4fa226b59a82921e2d639383360",
+  "set": "real",
+  "reference": "1803",
+  "dial_color": "pink",
+  "creator": "lucaohman",
+  "source": "https://www.flickr.com/photos/34651883@N04/6294077061",
+  "nickname": null
+ },
+ {
+  "file": "data/realworld/test/president/bc3de0d4-cccc-4667-ad72-087c9c3eb565.jpg",
+  "sha256": "1cd61020c3d72de647dbe125d4274b992206a178405f2443a51318c66e84137e",
+  "set": "real",
+  "reference": "1803",
+  "dial_color": "brown",
+  "creator": "char1iej",
+  "source": "https://www.flickr.com/photos/28433985@N06/3007555775",
+  "nickname": null
+ },
+ {
+  "file": "data/realworld/test/sea_dweller/25df8112-ebde-429d-a1f0-d4f9ff2e2763.jpg",
+  "sha256": "09e5f4c9e4026f92c7d2f7dbd5460334d550f1adf46cb90cb696608238d705fe",
+  "set": "real",
+  "reference": "16600",
+  "dial_color": "black",
+  "creator": "John Torcasio",
+  "source": "https://commons.wikimedia.org/w/index.php?curid=26189677",
+  "nickname": null
+ },
+ {
+  "file": "data/realworld/test/sea_dweller/3b0c7bf4-34b6-47e1-b56f-277ee1cf1ef8.jpg",
+  "sha256": "8f012cda111c208e9ed9bc5d08e0666977df2340d29f2c9ed05272121eb49e92",
+  "set": "real",
+  "reference": "116660",
+  "dial_color": "blue",
+  "creator": "amh1988",
+  "source": "https://commons.wikimedia.org/w/index.php?curid=61258793",
+  "nickname": "James Cameron"
+ },
+ {
+  "file": "data/realworld/test/sea_dweller/3f8b6b33-5c00-4974-ac16-c7c70b915bcd.jpg",
+  "sha256": "f50794a06bed69a611287c8278656414aa25dbd6cd9a3a7d9c6e2f6ed39cdb94",
+  "set": "real",
+  "reference": "116600",
+  "dial_color": "black",
+  "creator": "section215",
+  "source": "https://www.flickr.com/photos/25646902@N00/16419675545",
+  "nickname": null
+ },
+ {
+  "file": "data/realworld/test/sea_dweller/6a36e625-ab29-4121-ac9e-596773193f7a.jpg",
+  "sha256": "59dc723d392e32404b8730dab4fc3b709d0ca3b9c41d156a792c2a74f31a815f",
+  "set": "real",
+  "reference": "16600",
+  "dial_color": "black",
+  "creator": "EMore98",
+  "source": "https://commons.wikimedia.org/w/index.php?curid=182999541",
+  "nickname": null
+ },
+ {
+  "file": "data/realworld/test/sea_dweller/86478630-88c1-4057-aec8-fa5a0674ea1f.jpg",
+  "sha256": "cff4d11935f48fb2652cb2c27cb4b69388285d7d6d58bf75d4a95aea476ccb09",
+  "set": "real",
+  "reference": "116660",
+  "dial_color": "black",
+  "creator": "Johntorcasio",
+  "source": "https://commons.wikimedia.org/w/index.php?curid=25791372",
+  "nickname": null
+ },
+ {
+  "file": "data/realworld/test/submariner/4b9f7e3b-7281-4495-b762-684867c9ae1c.jpg",
+  "sha256": "7b93d571bccea8c3a5615e07765fb76c6717a3091aef9566d25a404e2a72b881",
+  "set": "real",
+  "reference": "16618",
+  "dial_color": "champagne",
+  "creator": "EMore98",
+  "source": "https://commons.wikimedia.org/w/index.php?curid=165374657",
+  "nickname": null
+ },
+ {
+  "file": "data/realworld/test/submariner/7ce4f92f-7aad-422c-9f8f-cd78fe50843a.jpg",
+  "sha256": "d2c8d68aa1090d64929e850f39343734cb01bd0ef1409b6fc0af6d807bb6a90f",
+  "set": "real",
+  "reference": "14060M",
+  "dial_color": "black",
+  "creator": "Clyde94",
+  "source": "https://commons.wikimedia.org/w/index.php?curid=125463135",
+  "nickname": null
+ },
+ {
+  "file": "data/realworld/test/submariner/b51b63c0-8151-4944-8450-dfb0da72b14a.jpg",
+  "sha256": "3e67d0115d4ade68417c0cb30711f8c77d9370defd9cb5c839195714a340767f",
+  "set": "real",
+  "reference": "16610",
+  "dial_color": "black",
+  "creator": "TravisRockPhotography",
+  "source": "https://www.flickr.com/photos/50143412@N05/17882008736",
+  "nickname": null
+ },
+ {
+  "file": "data/realworld/test/submariner/da73750f-f1ef-4ab1-afc0-acab996c12fe.jpg",
+  "sha256": "0d6815eebb23b071125c6e93730cbcfdbe9dd11d6b33e3b6db8bdcb9e54e3cf5",
+  "set": "real",
+  "reference": "1680",
+  "dial_color": "black",
+  "creator": "section215",
+  "source": "https://www.flickr.com/photos/25646902@N00/15646852533",
+  "nickname": null
+ },
+ {
+  "file": "data/realworld/test/submariner/fe63fef2-9d39-4090-b209-6b1855ba736c.jpg",
+  "sha256": "120aaec437e05a422353bc4ef6319c0773f1b336cc9dac6740cb92bc155e1aa2",
+  "set": "real",
+  "reference": "116613LN",
+  "dial_color": "black",
+  "creator": "Beijinglaoda",
+  "source": "https://www.flickr.com/photos/15271289@N00/6098668373",
+  "nickname": null
+ },
+ {
+  "file": "data/commons/yacht_master/Rolex_Yacht-Master_II_ref._116688_risalente_al_2007.jpg",
+  "sha256": "699949c6a0563ce32320ab4fc5622376489be520a97dc94f8c1818adc3ac12f9",
+  "set": "real",
+  "reference": "116688",
+  "dial_color": "white",
+  "creator": "EMore98",
+  "source": "https://commons.wikimedia.org/wiki/File:Rolex_Yacht-Master_II_ref._116688_risalente_al_2007.jpg",
+  "nickname": null
+ },
+ {
+  "file": "data/commons/yacht_master/Rolex_Yachtmaster_II_116680.jpg",
+  "sha256": "1576675878b9c62218de99e62191a59dc838723874e745607e03ca5e38c29893",
+  "set": "real",
+  "reference": "116680",
+  "dial_color": "white",
+  "creator": "Carolyn Maria Adams",
+  "source": "https://commons.wikimedia.org/wiki/File:Rolex_Yachtmaster_II_116680.JPG",
+  "nickname": null
+ },
+ {
+  "file": "data/reference_test/luxury_bazaar/321770.jpg",
+  "sha256": "9697f6ff90e059e4783e91045be84757190d5614bbf521c16ca2ea0bef540453",
+  "set": "shop",
+  "reference": "126334",
+  "dial_color": "blue",
+  "creator": "luxurybazaar.com",
+  "source": "https://www.luxurybazaar.com/product/rolex-datejust-41-blue-dial-steel-jubilee-watch-126334-5/",
+  "nickname": null
+ },
+ {
+  "file": "data/reference_test/luxury_bazaar/320427.jpg",
+  "sha256": "e88cb13001e0f4e59e22d929ad53ba6d96264d014606e12575db2bd591493548",
+  "set": "shop",
+  "reference": "16233",
+  "dial_color": "champagne",
+  "creator": "luxurybazaar.com",
+  "source": "https://www.luxurybazaar.com/product/rolex-datejust-36-champagne-dial-two-tone-jubilee-watch-16233-5/",
+  "nickname": null
+ },
+ {
+  "file": "data/reference_test/luxury_bazaar/321418.jpg",
+  "sha256": "63e016ad0c3787dffa04cd150f1d9e3283374586f0368c71aecdb5c46ca3b07b",
+  "set": "shop",
+  "reference": "126234",
+  "dial_color": "blue",
+  "creator": "luxurybazaar.com",
+  "source": "https://www.luxurybazaar.com/product/rolex-datejust-36-blue-fluted-dial-steel-oyster-watch-126234/",
+  "nickname": null
+ },
+ {
+  "file": "data/reference_test/luxury_bazaar/324075.jpg",
+  "sha256": "092d67f0ba2e794cd9a8af9e844f0768b032655c5fdce5644fbfd52c33a63f87",
+  "set": "shop",
+  "reference": "126333",
+  "dial_color": "green",
+  "creator": "luxurybazaar.com",
+  "source": "https://www.luxurybazaar.com/product/rolex-datejust-41-olive-green-roman-dial-two-tone-jubilee-watch-126333-0024/",
+  "nickname": null
+ },
+ {
+  "file": "data/reference_test/luxury_bazaar/316069.jpg",
+  "sha256": "25bc00ef812f36fd9b294314ad692be72026b44e465520b21dce958ca84e1ef0",
+  "set": "shop",
+  "reference": "16622",
+  "dial_color": "silver",
+  "creator": "luxurybazaar.com",
+  "source": "https://www.luxurybazaar.com/product/rolex-yacht-master-40-platinum-dial-steel-and-platinum-watch-16622/",
+  "nickname": null
+ },
+ {
+  "file": "data/reference_test/luxury_bazaar/313062.jpg",
+  "sha256": "a2813aa0b3ceaa0c572104234ce4e265765253787493d1469a97ef6718f7a310",
+  "set": "shop",
+  "reference": "336935",
+  "dial_color": "grey",
+  "creator": "luxurybazaar.com",
+  "source": "https://www.luxurybazaar.com/product/rolex-sky-dweller-slate-dial-everose-gold-oyster-watch-336935/",
+  "nickname": null
+ },
+ {
+  "file": "data/reference_test/luxury_bazaar/315343.jpg",
+  "sha256": "9900ce58b51bf771a13dc4eb3294eec63377222f323ed842eee24612b1179edb",
+  "set": "shop",
+  "reference": "277200",
+  "dial_color": "green",
+  "creator": "luxurybazaar.com",
+  "source": "https://www.luxurybazaar.com/product/rolex-oyster-perpetual-31-pistachio-dial-steel-watch-277200/",
+  "nickname": null
+ },
+ {
+  "file": "data/reference_test/luxury_bazaar/315276.jpg",
+  "sha256": "cc418ca79e3902fdf7416429b07fb394584522955d0752fb0980a48b00bb074d",
+  "set": "shop",
+  "reference": "126233",
+  "dial_color": "champagne",
+  "creator": "luxurybazaar.com",
+  "source": "https://www.luxurybazaar.com/product/rolex-datejust-36-champagne-diamond-dial-two-tone-jubilee-watch-126233/",
+  "nickname": null
+ },
+ {
+  "file": "data/reference_test/luxury_bazaar/324361.jpg",
+  "sha256": "ef09cc2c9d59805b5686ac9a59e06430f229dd868608f09d5fa84f508b5a7e4b",
+  "set": "shop",
+  "reference": "126500LN",
+  "dial_color": "white",
+  "creator": "luxurybazaar.com",
+  "source": "https://www.luxurybazaar.com/product/rolex-daytona-panda-white-dial-steel-watch-126500ln-0001/",
+  "nickname": "Panda"
+ },
+ {
+  "file": "data/reference_test/luxury_bazaar/317674.jpg",
+  "sha256": "f20ebdef38bbc39bcec56d37a651708ab436aa628ff0e92e29c411161c1a02c2",
+  "set": "shop",
+  "reference": "326934",
+  "dial_color": "black",
+  "creator": "luxurybazaar.com",
+  "source": "https://www.luxurybazaar.com/product/rolex-sky-dweller-bright-black-dial-steel-jubilee-watch-326934/",
+  "nickname": null
+ },
+ {
+  "file": "data/reference_test/luxury_bazaar/316577.jpg",
+  "sha256": "b5eee4f03eb8eb9beaaf4634c79ff2e6b1273efc1c3816e73c8e0208fcaf4551",
+  "set": "shop",
+  "reference": "228238",
+  "dial_color": "black",
+  "creator": "luxurybazaar.com",
+  "source": "https://www.luxurybazaar.com/product/rolex-day-date-diamond-set-onyx-dial-yellow-gold-president-watch-228238/",
+  "nickname": null
+ },
+ {
+  "file": "data/reference_test/luxury_bazaar/317821.jpg",
+  "sha256": "8c619ed77f7fbc0848173b73e526be95e47cb6cd7abe73ad4c4aaff8d71aa544",
+  "set": "shop",
+  "reference": "128235",
+  "dial_color": "brown",
+  "creator": "luxurybazaar.com",
+  "source": "https://www.luxurybazaar.com/product/rolex-day-date-36-brown-ombre-diamond-dial-everose-gold-president-watch-128235/",
+  "nickname": null
+ },
+ {
+  "file": "data/reference_test/luxury_bazaar/315966.jpg",
+  "sha256": "b063511299a38520a5a5090b387f12355598c437ea1e95ead96d522a1c6132e8",
+  "set": "shop",
+  "reference": "16610",
+  "dial_color": "black",
+  "creator": "luxurybazaar.com",
+  "source": "https://www.luxurybazaar.com/product/rolex-submariner-date-watch-16610-7/",
+  "nickname": null
+ },
+ {
+  "file": "data/reference_test/luxury_bazaar/321758.jpg",
+  "sha256": "0c1a2247a8d5c54dba7a8662fb5024dae6599b5bb2a9c92dcde9306a613e0310",
+  "set": "shop",
+  "reference": "126610LV",
+  "dial_color": "black",
+  "creator": "luxurybazaar.com",
+  "source": "https://www.luxurybazaar.com/product/rolex-submariner-date-starbucks-steel-watch-126610lv-16/",
+  "nickname": "Starbucks"
+ },
+ {
+  "file": "data/reference_test/luxury_bazaar/319930.jpg",
+  "sha256": "a58c3ce97d9a183ec4e7413c56301d93d262b2d2f51ab678e816b4a3917e028c",
+  "set": "shop",
+  "reference": "126719BLRO",
+  "dial_color": "meteorite",
+  "creator": "luxurybazaar.com",
+  "source": "https://www.luxurybazaar.com/product/rolex-gmt-master-ii-meteorite-dial-white-gold-oyster-watch-126719blro-2/",
+  "nickname": "Pepsi"
+ },
+ {
+  "file": "data/reference_test/luxury_bazaar/318850.jpg",
+  "sha256": "3f8fc0d13188a40c3723dace10034f69b33ba1ce0844fb349125491febea060f",
+  "set": "shop",
+  "reference": "224270",
+  "dial_color": "black",
+  "creator": "luxurybazaar.com",
+  "source": "https://www.luxurybazaar.com/product/rolex-explorer-40-black-dial-steel-watch-224270/",
+  "nickname": null
+ },
+ {
+  "file": "data/reference_test/luxury_bazaar/309960.jpg",
+  "sha256": "b34fd0bbcde360e30c74980987f9388e26f3f02c6151857ad7ec2f3a1ebe409c",
+  "set": "shop",
+  "reference": "126621",
+  "dial_color": "brown",
+  "creator": "luxurybazaar.com",
+  "source": "https://www.luxurybazaar.com/product/rolex-yacht-master-40-watch-126621/",
+  "nickname": null
+ },
+ {
+  "file": "data/reference_test/luxury_bazaar/322432.jpg",
+  "sha256": "3b2cf0f7ee1a7add16f47129f3f991100b0c7d2706e2e97b8176ee0e3b2feb33",
+  "set": "shop",
+  "reference": "127234",
+  "dial_color": "white",
+  "creator": "luxurybazaar.com",
+  "source": "https://www.luxurybazaar.com/product/rolex-land-dweller-36-steel-flat-jubilee-watch-127234-4/",
+  "nickname": null
+ },
+ {
+  "file": "data/reference_test/luxury_bazaar/318708.jpg",
+  "sha256": "e2c243bd221ac84132de56d95e651400a35ef3d52b5541f445e9b14f2ec99a2c",
+  "set": "shop",
+  "reference": "124300",
+  "dial_color": "green",
+  "creator": "luxurybazaar.com",
+  "source": "https://www.luxurybazaar.com/product/rolex-oyster-perpetual-41-green-dial-steel-watch-124300-3/",
+  "nickname": null
+ },
+ {
+  "file": "data/reference_test/luxury_bazaar/315340.jpg",
+  "sha256": "671c731949fc5cf2eb99719ab417de9e31fed806dbae1622ee7eb848ef817506",
+  "set": "shop",
+  "reference": "116618LN",
+  "dial_color": "black",
+  "creator": "luxurybazaar.com",
+  "source": "https://www.luxurybazaar.com/product/rolex-submariner-date-yellow-gold-watch-116618ln/",
+  "nickname": null
+ },
+ {
+  "file": "data/reference_test/luxury_bazaar/323946.jpg",
+  "sha256": "9d820e7774238e29398b6b43d8713c57fff81edfbd19c8544437157a4e39aa40",
+  "set": "shop",
+  "reference": "126655",
+  "dial_color": "black",
+  "creator": "luxurybazaar.com",
+  "source": "https://www.luxurybazaar.com/product/rolex-yacht-master-40-everose-gold-watch-126655-5/",
+  "nickname": null
+ },
+ {
+  "file": "data/reference_test/luxury_bazaar/311449.jpg",
+  "sha256": "a33c5b7c13bc499b66c837618be1b37c1b6f91be075732413c5f0ce7f0b69e82",
+  "set": "shop",
+  "reference": "126713GRNR",
+  "dial_color": "black",
+  "creator": "luxurybazaar.com",
+  "source": "https://www.luxurybazaar.com/product/rolex-gmt-master-ii-watch-126713grnr-9/",
+  "nickname": null
+ },
+ {
+  "file": "data/reference_test/luxury_bazaar/323030.jpg",
+  "sha256": "97d37bc9a45f3e5957b7b9e733cfb83bb628901254009cff4d0357a917164164",
+  "set": "shop",
+  "reference": "218206",
+  "dial_color": "ice blue",
+  "creator": "luxurybazaar.com",
+  "source": "https://www.luxurybazaar.com/product/rolex-day-date-ii-glacier-blue-dial-platinum-president-watch-218206/",
+  "nickname": null
+ },
+ {
+  "file": "data/reference_test/luxury_bazaar/304331.jpg",
+  "sha256": "6cd4df22b4a363b0c95d47c471f8bf1e093d0c83ce2d5aa8fbe2b1d523257fb7",
+  "set": "shop",
+  "reference": "126660",
+  "dial_color": "blue",
+  "creator": "luxurybazaar.com",
+  "source": "https://www.luxurybazaar.com/product/rolex-sea-dweller-deepsea-watch-126661/",
+  "nickname": "James Cameron"
+ },
+ {
+  "file": "data/reference_test/luxury_bazaar/319980.jpg",
+  "sha256": "5e11eb2e07edab022575fbd26b2c9a5a8f14f1e0f9f4c289a97bd99d53fa3451",
+  "set": "shop",
+  "reference": "126900",
+  "dial_color": "black",
+  "creator": "luxurybazaar.com",
+  "source": "https://www.luxurybazaar.com/product/rolex-air-king-steel-watch-126900-5/",
+  "nickname": null
+ },
+ {
+  "file": "data/reference_test/luxury_bazaar/309869.jpg",
+  "sha256": "1fea798c5169798f459021292dca827b95c920a71239401aa1748aa8b7b5c35b",
+  "set": "shop",
+  "reference": "226659",
+  "dial_color": "black",
+  "creator": "luxurybazaar.com",
+  "source": "https://www.luxurybazaar.com/product/rolex-yacht-master-42-watch-226659-3/",
+  "nickname": null
+ },
+ {
+  "file": "data/reference_test/luxury_bazaar/321907.jpg",
+  "sha256": "4c081da4de57802c2a1672da5ee6b49128a6d756d281443ed810eea92d62c1c6",
+  "set": "shop",
+  "reference": "126331",
+  "dial_color": "pink",
+  "creator": "luxurybazaar.com",
+  "source": "https://www.luxurybazaar.com/product/rolex-datejust-41-sundust-dial-two-tone-jubilee-watch-126331/",
+  "nickname": null
+ },
+ {
+  "file": "data/reference_test/luxury_bazaar/315152.jpg",
+  "sha256": "38a56c4f254963c1d0cce91971b50e64454be3bfcb7a340957e54e4cf0744d30",
+  "set": "shop",
+  "reference": "116610",
+  "dial_color": "black",
+  "creator": "luxurybazaar.com",
+  "source": "https://www.luxurybazaar.com/product/rolex-submariner-date-steel-oyster-watch-116610/",
+  "nickname": null
+ },
+ {
+  "file": "data/reference_test/luxury_bazaar/311924.jpg",
+  "sha256": "19f328fa11a74b3cb5c4029630417c40bb5dd4726fe28d8c5d24c443d8a51bb9",
+  "set": "shop",
+  "reference": "116519LN",
+  "dial_color": "grey",
+  "creator": "luxurybazaar.com",
+  "source": "https://www.luxurybazaar.com/product/rolex-cosmograph-daytona-40mm-watch-116519ln-2/",
+  "nickname": null
+ },
+ {
+  "file": "data/reference_test/luxury_bazaar/322325.jpg",
+  "sha256": "23a4b7140c78e38c50b5e63a976db0a63b215aaf6b68f540fc3e2ab7fcbaf63c",
+  "set": "shop",
+  "reference": "126613LB",
+  "dial_color": "blue",
+  "creator": "luxurybazaar.com",
+  "source": "https://www.luxurybazaar.com/product/rolex-submariner-date-two-tone-watch-126613lb-9/",
+  "nickname": "Bluesy"
+ },
+ {
+  "file": "data/reference_test/luxury_bazaar/308650.jpg",
+  "sha256": "e043e0bbe905eabef28ec2ad5e5472e3a92caf1f9a9e8a6f78782cb79c162203",
+  "set": "shop",
+  "reference": "16030",
+  "dial_color": "silver",
+  "creator": "luxurybazaar.com",
+  "source": "https://www.luxurybazaar.com/product/rolex-vintage-datejust-36-watch-16030/",
+  "nickname": null
+ },
+ {
+  "file": "data/reference_test/luxury_bazaar/313563.jpg",
+  "sha256": "7819813b9572113ff78b2b870112cba0a517095c5f31f9183f55a6d5e64493e4",
+  "set": "shop",
+  "reference": "226570",
+  "dial_color": "black",
+  "creator": "luxurybazaar.com",
+  "source": "https://www.luxurybazaar.com/product/rolex-explorer-ii-black-dial-steel-oyster-watch-226570/",
+  "nickname": null
+ },
+ {
+  "file": "data/reference_test/luxury_bazaar/302390.jpg",
+  "sha256": "19836b19667fac5aa4eb8cd2bd1dc304bb0b92af4ac5f0ab3cda9aca470bd16d",
+  "set": "shop",
+  "reference": "116680",
+  "dial_color": "white",
+  "creator": "luxurybazaar.com",
+  "source": "https://www.luxurybazaar.com/product/rolex-yacht-master-ii-watch-116680-9/",
+  "nickname": null
+ },
+ {
+  "file": "data/reference_test/luxury_bazaar/308811.jpg",
+  "sha256": "eab13c7418293f07189fb67f8bbf464f0fa0980797f950b71fe5e774aa6c985a",
+  "set": "shop",
+  "reference": "126067",
+  "dial_color": "black",
+  "creator": "luxurybazaar.com",
+  "source": "https://www.luxurybazaar.com/product/rolex-deepsea-challenge-rlx-titanium-watch-126067/",
+  "nickname": null
+ },
+ {
+  "file": "data/reference_test/luxury_bazaar/313079.jpg",
+  "sha256": "c855c501c0dcdc23e8db18b566ccdb1f1fc3a9d9ce8f794942c4f7ddcee88632",
+  "set": "shop",
+  "reference": "336235",
+  "dial_color": "grey",
+  "creator": "luxurybazaar.com",
+  "source": "https://www.luxurybazaar.com/product/rolex-sky-dweller-slate-dial-everose-gold-oysterflex-watch-336235/",
+  "nickname": null
+ },
+ {
+  "file": "data/reference_test/luxury_bazaar/312249.jpg",
+  "sha256": "ec7c683d284bae90c68512caf45c7be2220353b6cc0fea6c8275d3abde33e622",
+  "set": "shop",
+  "reference": "116244",
+  "dial_color": "pink",
+  "creator": "luxurybazaar.com",
+  "source": "https://www.luxurybazaar.com/product/rolex-datejust-36-pink-floral-dial-diamond-bezel-watch-116244/",
+  "nickname": null
+ },
+ {
+  "file": "data/reference_test/luxury_bazaar/205294.jpg",
+  "sha256": "de0063df3f885f288a8170f250411d28a658b5d1efcb00bfadddc423abe6354d",
+  "set": "shop",
+  "reference": "18238",
+  "dial_color": "champagne",
+  "creator": "luxurybazaar.com",
+  "source": "https://www.luxurybazaar.com/product/rolex-day-date-yg-18238/",
+  "nickname": null
+ },
+ {
+  "file": "data/reference_test/luxury_bazaar/316472.jpg",
+  "sha256": "66af9f7ebbb655acac00a8f4b4c48b528a27866a178e0734b70f04873ac4a1f7",
+  "set": "shop",
+  "reference": "116710LN",
+  "dial_color": "black",
+  "creator": "luxurybazaar.com",
+  "source": "https://www.luxurybazaar.com/product/rolex-gmt-master-ii-steel-oyster-watch-116710ln-2/",
+  "nickname": null
+ },
+ {
+  "file": "data/reference_test/luxury_bazaar/307407.jpg",
+  "sha256": "83b95b1a2e974ff2f06a8881ca58c6c2e6b249a6b8b67d45780de136669b2f5f",
+  "set": "shop",
+  "reference": "116518LN",
+  "dial_color": "black",
+  "creator": "luxurybazaar.com",
+  "source": "https://www.luxurybazaar.com/product/rolex-daytona-watch-116518ln-3/",
+  "nickname": null
+ },
+ {
+  "file": "data/reference_test/luxury_bazaar/314957.jpg",
+  "sha256": "faf6ca145a7b9bcc54914f4bc2b9bc05a91c2421b0f3566ce1976bf7d66ab954",
+  "set": "shop",
+  "reference": "116576TBR",
+  "dial_color": "diamond",
+  "creator": "luxurybazaar.com",
+  "source": "https://www.luxurybazaar.com/product/rolex-daytona-diamond-pave-dial-platinum-watch-116576tbr/",
+  "nickname": null
+ },
+ {
+  "file": "data/reference_test/luxury_bazaar/315792.jpg",
+  "sha256": "7da177b26a5fea0d6d4a548038c869801b30365fffde0e503cffe13ce543cfde",
+  "set": "shop",
+  "reference": "126518LN",
+  "dial_color": "black",
+  "creator": "luxurybazaar.com",
+  "source": "https://www.luxurybazaar.com/product/rolex-daytona-black-dial-yellow-gold-oysterflex-watch-126518ln/",
+  "nickname": null
+ },
+ {
+  "file": "data/reference_test/luxury_bazaar/315486.jpg",
+  "sha256": "5b6ef07f4fae308d44d7103981e78b6cd63d0584c73598501da0304aefab6c1e",
+  "set": "shop",
+  "reference": "17013",
+  "dial_color": "champagne",
+  "creator": "luxurybazaar.com",
+  "source": "https://www.luxurybazaar.com/product/rolex-datejust-oysterquartz-two-tone-watch-17013/",
+  "nickname": null
+ },
+ {
+  "file": "data/reference_test/luxury_bazaar/316689.jpg",
+  "sha256": "bb56af374224d9a180b28d881a01250b14cda859a8f2188f9f9f4e2d80f2fe22",
+  "set": "shop",
+  "reference": "179174",
+  "dial_color": "silver",
+  "creator": "luxurybazaar.com",
+  "source": "https://www.luxurybazaar.com/product/rolex-lady-datejust-silver-diamond-dial-steel-jubilee-179174/",
+  "nickname": null
+ },
+ {
+  "file": "data/reference_test/luxury_bazaar/313653.jpg",
+  "sha256": "d38ae978d9d990e3819210e3c831781c6f463f6aad3f6231dcd0d6e07fc3b269",
+  "set": "shop",
+  "reference": "116264",
+  "dial_color": "white",
+  "creator": "luxurybazaar.com",
+  "source": "https://www.luxurybazaar.com/product/rolex-datejust-turn-o-graph-white-dial-steel-oyster-watch-116264/",
+  "nickname": null
+ },
+ {
+  "file": "data/reference_test/luxury_bazaar/313334.jpg",
+  "sha256": "f7a5dbf3875240857ea583b2b1256c1d06509b0e76ad7afbc81d0bcce94285c7",
+  "set": "shop",
+  "reference": "116509",
+  "dial_color": "grey",
+  "creator": "luxurybazaar.com",
+  "source": "https://www.luxurybazaar.com/product/rolex-cosmograph-daytona-40mm-watch-116509-2/",
+  "nickname": null
+ },
+ {
+  "file": "data/reference_test/luxury_bazaar/322143.jpg",
+  "sha256": "561e4ee3be795779e111e4f3964640334e57f708975a10e7b58cef22cf3611b6",
+  "set": "shop",
+  "reference": "126718GRNR",
+  "dial_color": "black",
+  "creator": "luxurybazaar.com",
+  "source": "https://www.luxurybazaar.com/product/rolex-gmt-master-ii-yellow-gold-jubilee-watch-126718grnr-5/",
+  "nickname": null
+ },
+ {
+  "file": "data/reference_test/luxury_bazaar/317245.jpg",
+  "sha256": "fae63ca760eac74abc6d902971a2a386c76613674eab6b233fb174255c1ccb9d",
+  "set": "shop",
+  "reference": "116500LN",
+  "dial_color": "black",
+  "creator": "luxurybazaar.com",
+  "source": "https://www.luxurybazaar.com/product/rolex-daytona-black-dial-steel-watch-116500ln-4/",
+  "nickname": null
+ },
+ {
+  "file": "data/reference_test/luxury_bazaar/309808.jpg",
+  "sha256": "44e286c0141f036376b144570812f09f15e1803e538567fdce7716c0b2449b63",
+  "set": "shop",
+  "reference": "126600",
+  "dial_color": "black",
+  "creator": "luxurybazaar.com",
+  "source": "https://www.luxurybazaar.com/product/rolex-sea-dweller-watch-126600-12/",
+  "nickname": null
+ },
+ {
+  "file": "data/reference_test/luxury_bazaar/309855.jpg",
+  "sha256": "faf60e5d772f398adc4fbb06682837a89d92686d86ef4827ede412e8a19e1822",
+  "set": "shop",
+  "reference": "216570",
+  "dial_color": "black",
+  "creator": "luxurybazaar.com",
+  "source": "https://www.luxurybazaar.com/product/rolex-explorer-ii-black-dial-watch-216570/",
+  "nickname": null
+ },
+ {
+  "file": "data/reference_test/luxury_bazaar/323593.jpg",
+  "sha256": "e18075427515235ad8670dc9616d2d7109ed0ed98a150036ab50b35616ff4d89",
+  "set": "shop",
+  "reference": "116000",
+  "dial_color": "white",
+  "creator": "luxurybazaar.com",
+  "source": "https://www.luxurybazaar.com/product/rolex-oyster-perpetual-36-white-dial-steel-watch-116000-0012/",
+  "nickname": null
+ },
+ {
+  "file": "data/reference_test/luxury_bazaar/304488.jpg",
+  "sha256": "9015d09be434f5b336f8a13c8f362dc6829180d3aedebc554afdd0ee6970523f",
+  "set": "shop",
+  "reference": "178344",
+  "dial_color": "grey",
+  "creator": "luxurybazaar.com",
+  "source": "https://www.luxurybazaar.com/product/rolex-datejust-31-floral-dial-diamond-ladies-watch-178344/",
+  "nickname": null
+ },
+ {
+  "file": "data/reference_test/luxury_bazaar/323452.jpg",
+  "sha256": "8fcd2ac10050f307bf21233a7f55f62b960275d4f1797f992ac608a1dbad951b",
+  "set": "shop",
+  "reference": "126231",
+  "dial_color": "green",
+  "creator": "luxurybazaar.com",
+  "source": "https://www.luxurybazaar.com/product/rolex-datejust-36-green-roman-dial-two-tone-jubilee-watch-126231-0051/",
+  "nickname": null
+ },
+ {
+  "file": "data/reference_test/luxury_bazaar/309078.jpg",
+  "sha256": "16f897e7207c125949915f0662e4e52cdc2a67d3ca5e110cde5e64fface8ea08",
+  "set": "shop",
+  "reference": "268655",
+  "dial_color": "black",
+  "creator": "luxurybazaar.com",
+  "source": "https://www.luxurybazaar.com/product/rolex-yacht-master-37-18k-everose-gold-watch-268655/",
+  "nickname": null
+ },
+ {
+  "file": "data/reference_test/luxury_bazaar/323767.jpg",
+  "sha256": "9839b028af8a8813345e30042dd1eebdc3863ad13750c916648920aff49469ea",
+  "set": "shop",
+  "reference": "228239",
+  "dial_color": "meteorite",
+  "creator": "luxurybazaar.com",
+  "source": "https://www.luxurybazaar.com/product/rolex-day-date-40-meteorite-diamond-dial-white-gold-watch/",
+  "nickname": null
+ },
+ {
+  "file": "data/reference_test/luxury_bazaar/313474.jpg",
+  "sha256": "eef4266a66ee40d1507421b1e6b9e6e84aea6600dce42d919b065618737f82a4",
+  "set": "shop",
+  "reference": "16234",
+  "dial_color": "blue",
+  "creator": "luxurybazaar.com",
+  "source": "https://www.luxurybazaar.com/product/rolex-datejust-36-blue-roman-dial-oystersteel-jubilee-watch-16234/",
+  "nickname": null
+ },
+ {
+  "file": "data/reference_test/luxury_bazaar/312255.jpg",
+  "sha256": "ef32feea32a35337c81fa61fb73197014e9444050333b10ef415215fc9c1a303",
+  "set": "shop",
+  "reference": "126622",
+  "dial_color": "grey",
+  "creator": "luxurybazaar.com",
+  "source": "https://www.luxurybazaar.com/product/rolex-yacht-master-40-slate-dial-watch-126622-2/",
+  "nickname": null
+ },
+ {
+  "file": "data/reference_test/luxury_bazaar/311798.jpg",
+  "sha256": "41ddfca6e7a4729b199aea882c9e50be586c01e297171adee6595333ed9ea4d2",
+  "set": "shop",
+  "reference": "126500LN",
+  "dial_color": "black",
+  "creator": "luxurybazaar.com",
+  "source": "https://www.luxurybazaar.com/product/rolex-daytona-black-dial-watch-126500ln-5/",
+  "nickname": null
+ },
+ {
+  "file": "data/reference_test/luxury_bazaar/319941.jpg",
+  "sha256": "33fdc299a3d35da3771b74c01a9f0a0672b1d57b7bc5c42d61c5a2f92a833766",
+  "set": "shop",
+  "reference": "79173",
+  "dial_color": "champagne",
+  "creator": "luxurybazaar.com",
+  "source": "https://www.luxurybazaar.com/product/rolex-lady-datejust-tapestry-dial-two-tone-jubilee-watch-79173/",
+  "nickname": null
+ },
+ {
+  "file": "data/reference_test/luxury_bazaar/315738.jpg",
+  "sha256": "001ba432a373f5185c4120a23a8ab1e963c6a6529658597603f27b1f0d058dc1",
+  "set": "shop",
+  "reference": "126603",
+  "dial_color": "black",
+  "creator": "luxurybazaar.com",
+  "source": "https://www.luxurybazaar.com/product/rolex-sea-dweller-two-tone-watch-126603/",
+  "nickname": null
+ },
+ {
+  "file": "data/reference_test/luxury_bazaar/303006.jpg",
+  "sha256": "27d646a2a7e03fd8f1948a2e63af0a6b3b46d9a938341768fcaa5f4acf6b9c0b",
+  "set": "shop",
+  "reference": "116505",
+  "dial_color": "black",
+  "creator": "luxurybazaar.com",
+  "source": "https://www.luxurybazaar.com/product/rolex-daytona-18k-everose-gold-watch-116505/",
+  "nickname": null
+ },
+ {
+  "file": "data/reference_test/luxury_bazaar/313582.jpg",
+  "sha256": "dfb221dfa8ed8a47a69f16b856f6856002fff30be209c4647cea2bc13b94e72b",
+  "set": "shop",
+  "reference": "16613LB",
+  "dial_color": "silver",
+  "creator": "luxurybazaar.com",
+  "source": "https://www.luxurybazaar.com/product/rolex-submariner-date-silver-serti-dial-two-tone-watch-watch-16613lb/",
+  "nickname": null
+ },
+ {
+  "file": "data/reference_test/luxury_bazaar/320403.jpg",
+  "sha256": "f88e75c4458e66ca0dbb024e81abd43f615efb2b23824c7c97a42f648f619f85",
+  "set": "shop",
+  "reference": "136660",
+  "dial_color": "black",
+  "creator": "luxurybazaar.com",
+  "source": "https://www.luxurybazaar.com/product/rolex-sea-dweller-deepsea-black-dial-steel-watch-136660/",
+  "nickname": null
+ },
+ {
+  "file": "data/reference_test/luxury_bazaar/321710.jpg",
+  "sha256": "608e223f55d28c9205e818640f8326c8cd845d349005b1ba657224e2bb0b52bd",
+  "set": "shop",
+  "reference": "116900",
+  "dial_color": "black",
+  "creator": "luxurybazaar.com",
+  "source": "https://www.luxurybazaar.com/product/rolex-air-king-steel-watch-116900/",
+  "nickname": null
+ },
+ {
+  "file": "data/reference_test/luxury_bazaar/324284.jpg",
+  "sha256": "0186a296d72f0532bd5b0d1318350769229100a1df0c9f46919fb3cf2f9d8528",
+  "set": "shop",
+  "reference": "16220",
+  "dial_color": "blue",
+  "creator": "luxurybazaar.com",
+  "source": "https://www.luxurybazaar.com/product/rolex-datejust-36-blue-dial-steel-jubilee-watch-16220-2/",
+  "nickname": null
+ },
+ {
+  "file": "data/reference_test/luxury_bazaar/316460.jpg",
+  "sha256": "39c649ff5fac0a5009fbfa644ba8957778940cd944336cb6f44149db8954528f",
+  "set": "shop",
+  "reference": "116334",
+  "dial_color": "black",
+  "creator": "luxurybazaar.com",
+  "source": "https://www.luxurybazaar.com/product/rolex-datejust-ii-black-dial-white-gold-and-steel-oyster-watch-116334/",
+  "nickname": null
+ },
+ {
+  "file": "data/reference_test/luxury_bazaar/324398.jpg",
+  "sha256": "1866970b7d48cf5f6a6f524e06fafb8dc9160898b238648b0fde0d716646815b",
+  "set": "shop",
+  "reference": "114200",
+  "dial_color": "silver",
+  "creator": "luxurybazaar.com",
+  "source": "https://www.luxurybazaar.com/product/rolex-oyster-perpetual-34-silver-dial-steel-watch-114200/",
+  "nickname": null
+ },
+ {
+  "file": "data/reference_test/luxury_bazaar/300157.jpg",
+  "sha256": "5baf2fee7e2b743531bdb0b6e6a58622da9391d49a8773a50e7d06de89c1c8c8",
+  "set": "shop",
+  "reference": "4325",
+  "dial_color": "cream",
+  "creator": "luxurybazaar.com",
+  "source": "https://www.luxurybazaar.com/product/rolex-watch-1-9039/",
+  "nickname": null
+ },
+ {
+  "file": "data/reference_test/luxury_bazaar/312279.jpg",
+  "sha256": "bbdd23d3ee7340f9d279d5e187561363375cb74dd7a8949d723af5970fbb1fc1",
+  "set": "shop",
+  "reference": "116200",
+  "dial_color": "black",
+  "creator": "luxurybazaar.com",
+  "source": "https://www.luxurybazaar.com/product/rolex-datejust-36-black-dial-watch-116200/",
+  "nickname": null
+ },
+ {
+  "file": "data/reference_test/luxury_bazaar/316351.jpg",
+  "sha256": "5fcdc493e627003117082a88224b27a09b5b7124ee917f34ad0ce04bb8471e69",
+  "set": "shop",
+  "reference": "326135",
+  "dial_color": "white",
+  "creator": "luxurybazaar.com",
+  "source": "https://www.luxurybazaar.com/product/rolex-sky-dweller-white-dial-everose-gold-watch-326135-0005/",
+  "nickname": null
+ },
+ {
+  "file": "data/reference_test/luxury_bazaar/314732.jpg",
+  "sha256": "934920ddd5fa4452762c6bfd7899edc304cd5953cfe4e28ac1aee005cf875570",
+  "set": "shop",
+  "reference": "126231",
+  "dial_color": "white",
+  "creator": "luxurybazaar.com",
+  "source": "https://www.luxurybazaar.com/product/rolex-datejust-36-white-roman-dial-two-tone-jubilee-watch-126231/",
+  "nickname": null
+ },
+ {
+  "file": "data/reference_test/luxury_bazaar/320113.jpg",
+  "sha256": "ee5a7dcb99456cfbc64757e5a41ab1d3c8752982a3956189a840cc1310cbdcea",
+  "set": "shop",
+  "reference": "118348",
+  "dial_color": "diamond",
+  "creator": "luxurybazaar.com",
+  "source": "https://www.luxurybazaar.com/product/rolex-day-date-36-sapphire-and-pave-diamond-dial-yellow-gold-president-watch-118348/",
+  "nickname": null
+ },
+ {
+  "file": "data/reference_test/luxury_bazaar/317715.jpg",
+  "sha256": "5fe123ba739091fe363e416ef4171a95457580f6dcadc698289ffac2203c7514",
+  "set": "shop",
+  "reference": "336238",
+  "dial_color": "black",
+  "creator": "luxurybazaar.com",
+  "source": "https://www.luxurybazaar.com/product/rolex-sky-dweller-black-dial-yellow-gold-oysterflex-watch-336238/",
+  "nickname": null
+ },
+ {
+  "file": "data/reference_test/luxury_bazaar/316183.jpg",
+  "sha256": "b73bffe222d544ec141e111be27765a7fe5788b35827ea2f0a48b0e05f84f42c",
+  "set": "shop",
+  "reference": "5042",
+  "dial_color": "champagne",
+  "creator": "luxurybazaar.com",
+  "source": "https://www.luxurybazaar.com/product/rolex-cellini-yellow-gold-watch-5042/",
+  "nickname": null
+ },
+ {
+  "file": "data/reference_test/luxury_bazaar/323662.jpg",
+  "sha256": "0f6ba52e4b267905005656ae4340d54e757435f13a55059d0357af75f2e275e0",
+  "set": "shop",
+  "reference": "116689",
+  "dial_color": "white",
+  "creator": "luxurybazaar.com",
+  "source": "https://www.luxurybazaar.com/product/rolex-yacht-master-ii-white-gold-watch-116689/",
+  "nickname": null
+ },
+ {
+  "file": "data/reference_test/luxury_bazaar/316193.jpg",
+  "sha256": "743eb349c7dc61837413d17e1589a1cfc946d87a75d3e157f72af7ff4381ae61",
+  "set": "shop",
+  "reference": "126283RBR",
+  "dial_color": "green",
+  "creator": "luxurybazaar.com",
+  "source": "https://www.luxurybazaar.com/product/rolex-datejust-36-olive-roman-dial-two-tone-jubilee-watch-126283rbr-0011-126283rbr/",
+  "nickname": null
+ },
+ {
+  "file": "data/reference_test/luxury_bazaar/317814.jpg",
+  "sha256": "7c57c8a8dc40d102f765181acfffd41619850c84e85fa1756e7834ce2dc2530d",
+  "set": "shop",
+  "reference": "128348RBR",
+  "dial_color": "green",
+  "creator": "luxurybazaar.com",
+  "source": "https://www.luxurybazaar.com/product/rolex-day-date-36-green-ombre-diamond-bezel-yellow-gold-president-watch-128238/",
+  "nickname": null
+ },
+ {
+  "file": "data/reference_test/luxury_bazaar/309810.jpg",
+  "sha256": "b7154466a6838d4e34882bc20166d419a46eb09445f6c3b2f7362653c3783629",
+  "set": "shop",
+  "reference": "126231",
+  "dial_color": "mother of pearl",
+  "creator": "luxurybazaar.com",
+  "source": "https://www.luxurybazaar.com/product/rolex-datejust-36-mother-of-pearl-diamond-dial-watch-126231-0021/",
+  "nickname": null
+ },
+ {
+  "file": "data/reference_test/luxury_bazaar/313042.jpg",
+  "sha256": "74df09c66892de7cd9d5c65c936a69c78c355515c9f380f5342f2761d8b3370c",
+  "set": "shop",
+  "reference": "126508",
+  "dial_color": "champagne",
+  "creator": "luxurybazaar.com",
+  "source": "https://www.luxurybazaar.com/product/rolex-daytona-champagne-and-black-dial-watch-126508/",
+  "nickname": null
+ },
+ {
+  "file": "data/reference_test/luxury_bazaar/313081.jpg",
+  "sha256": "6050bbf4062b84a52bea7a6de20960a5bb2a25575e0e5af5323c6e2828665347",
+  "set": "shop",
+  "reference": "228236",
+  "dial_color": "ice blue",
+  "creator": "luxurybazaar.com",
+  "source": "https://www.luxurybazaar.com/product/rolex-day-date-40-ice-blue-dial-platinum-watch-228236/",
+  "nickname": null
+ },
+ {
+  "file": "data/reference_test/luxury_bazaar/314559.jpg",
+  "sha256": "debd1dddaa54339f533b9e72410e79eaf0bbe2b5ac0dd8746c69a7eef28f0fa0",
+  "set": "shop",
+  "reference": "52508",
+  "dial_color": "black",
+  "creator": "luxurybazaar.com",
+  "source": "https://www.luxurybazaar.com/product/rolex-1908-black-dial-yellow-gold-watch-52508/",
+  "nickname": null
+ },
+ {
+  "file": "data/reference_test/luxury_bazaar/313047.jpg",
+  "sha256": "1c2bb25c6bc002d835fd87d46702d77d36f5c1e95f95814b0c49aeffabf0781e",
+  "set": "shop",
+  "reference": "126535TBR",
+  "dial_color": "pink",
+  "creator": "luxurybazaar.com",
+  "source": "https://www.luxurybazaar.com/product/rolex-daytona-sundust-diamond-dial-everose-gold-oysterflex-watch-126535tbr/",
+  "nickname": null
+ },
+ {
+  "file": "data/reference_test/luxury_bazaar/310273.jpg",
+  "sha256": "2fe67b82027efb586adf4bcba91bf1bcdb9e6f409de3aca8d1db77eb2f962d1e",
+  "set": "shop",
+  "reference": "278285RBR",
+  "dial_color": "silver",
+  "creator": "luxurybazaar.com",
+  "source": "https://www.luxurybazaar.com/product/rolex-datejust-31mm-ladies-diamond-watch-278285rbr/",
+  "nickname": null
+ },
+ {
+  "file": "data/reference_test/luxury_bazaar/310552.jpg",
+  "sha256": "23ef31f7a6c78e56a5485191af3c8e6f8335eb4fb10dd59ca764870cbe6d1c34",
+  "set": "shop",
+  "reference": "126528LN",
+  "dial_color": "black",
+  "creator": "luxurybazaar.com",
+  "source": "https://www.luxurybazaar.com/product/rolex-daytona-le-mans-100th-anniversary-watch-126528ln/",
+  "nickname": null
+ },
+ {
+  "file": "data/reference_test/luxury_bazaar/322435.jpg",
+  "sha256": "256b5899d5b9efd0e3f2b0e13c883b3d15e17c5e67c9a1878434b6bb34b30352",
+  "set": "shop",
+  "reference": "278343RBR",
+  "dial_color": "green",
+  "creator": "luxurybazaar.com",
+  "source": "https://www.luxurybazaar.com/product/rolex-datejust-31-olive-green-floral-dial-two-tone-watch-278343rbr-0031/",
+  "nickname": null
+ },
+ {
+  "file": "data/reference_test/luxury_bazaar/308669.jpg",
+  "sha256": "5ce1acd354fade36c63ffa6714f5a6f674637b393a29a590a26baa693eca0569",
+  "set": "shop",
+  "reference": "326935",
+  "dial_color": "pink",
+  "creator": "luxurybazaar.com",
+  "source": "https://www.luxurybazaar.com/product/rolex-sky-dweller-everose-gold-watch-326935-5/",
+  "nickname": null
+ },
+ {
+  "file": "data/reference_test/luxury_bazaar/319017.jpg",
+  "sha256": "ff2ca0624df19f215eca11e4b21d3fb7e5b7014e31c4bbd33262bf13ad0e61dd",
+  "set": "shop",
+  "reference": "278275",
+  "dial_color": "pink",
+  "creator": "luxurybazaar.com",
+  "source": "https://www.luxurybazaar.com/product/rolex-datejust-31-rose-diamond-dial-everose-gold-president-watch-278275/",
+  "nickname": null
+ },
+ {
+  "file": "data/reference_test/luxury_bazaar/319086.jpg",
+  "sha256": "03d3dff0feb2f5d9e76675c9231f3cd67936f5bbc246503333bea0cebd2c2090",
+  "set": "shop",
+  "reference": "116759SANR",
+  "dial_color": "black",
+  "creator": "luxurybazaar.com",
+  "source": "https://www.luxurybazaar.com/product/rolex-gmt-master-ii-diamond-set-white-gold-watch-116759sanr/",
+  "nickname": null
+ }
+]
