@@ -25,6 +25,10 @@ export function displayName(key = "") {
   return k.replaceAll("_", " ").replace(/\b\w/g, (c) => c.toUpperCase());
 }
 
+export function watchFullName({ model, reference, look }) {
+  return [model, reference, look].filter(Boolean).join(" ");
+}
+
 // 0-1 -> "93%", "4.9%", "<0.1%". No fake 4-decimal precision.
 export function formatPct(value) {
   const pct = value * 100;

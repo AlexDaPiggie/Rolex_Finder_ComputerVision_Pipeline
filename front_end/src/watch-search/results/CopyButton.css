@@ -1,0 +1,51 @@
+.copy-control {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid #D6CEB9;
+  border-radius: 2px;
+  background: none;
+  color: #0B2F23;
+  font: 500 13px/1 Inter, sans-serif;
+  min-height: 30px;
+  padding: 4px 10px;
+  cursor: pointer;
+  touch-action: manipulation;
+  flex-shrink: 0;
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+.copy-btn:hover {
+  border-color: #B8923A;
+  background: #EFEADF;
+}
+
+.copy-btn[data-copied="true"] {
+  border-color: #0B2F23;
+  background: #0B2F23;
+  color: #F6F2E8;
+}
+
+.copy-btn:focus-visible {
+  outline: 2px solid #0B2F23;
+  outline-offset: 2px;
+}
+
+@media (pointer: coarse) {
+  .copy-btn {
+    min-height: 44px;
+    padding: 6px 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .copy-btn {
+    transition: none;
+  }
+}

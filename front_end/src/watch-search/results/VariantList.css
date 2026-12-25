@@ -1,3 +1,17 @@
+.variants-titled {
+  padding-top: 24px;
+  border-top: 1px solid #DED8CA;
+}
+
+.variants-title {
+  font-family: "Tienne", serif;
+  font-weight: 400;
+  font-size: 24px;
+  color: #1E1E1E;
+  margin: 0 0 12px;
+  text-wrap: balance;
+}
+
 .variant-rows { list-style: none; margin: 0; padding: 0; }
 
 .variant {
@@ -6,6 +20,13 @@
   align-items: flex-start;
   padding: 20px 0;
   border-bottom: 1px solid #DED8CA;
+}
+
+.variant-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
 }
 
 .variant h3 {
@@ -73,20 +94,25 @@
 }
 
 .variant-photo figcaption { margin-top: 8px; font-size: 12px; line-height: 1.35; overflow-wrap: anywhere; }
-.variant-photo figcaption a { display: block; color: #56665f; text-decoration: none; }
+.variant-photo figcaption a { display: block; color: #56665f; text-decoration: none; overflow-wrap: break-word; }
 .variant-photo figcaption a:hover { text-decoration: underline; }
 .mount-label { display: block; font-size: 14px; font-weight: 600; color: #0B2F23; }
 
 /* ---------- Text, references ---------- */
 
-.variant-text { min-width: 0; }
+.variant-text {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
 
 .variant-refs {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  margin: 12px 0 0;
+  margin: 0;
   font-size: 15px;
 }
 .variant-refs > span { color: #56665f; }
@@ -100,26 +126,34 @@
   min-height: 34px;
   padding: 4px 10px;
   cursor: pointer;
+  touch-action: manipulation;
   transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
 }
 .variant-refs button:hover { border-color: #B8923A; }
-.variant-refs button[aria-pressed="true"] { border-color: #0B2F23; background: #E9E3D1; }
-.variant.best .variant-refs button[aria-pressed="true"] { background: #0B2F23; color: #F6F2E8; }
+.variant-refs button[aria-pressed="true"] { border-color: #0B2F23; background: #0B2F23; color: #F6F2E8; }
 .variant-refs button:focus-visible { outline: 2px solid #0B2F23; outline-offset: 2px; }
 
-.variant-shown { margin: 10px 0 0; font-size: 14px; color: #56665f; }
+.variant-shown { margin: 0; font-size: 14px; color: #56665f; }
 .variant-shown a { color: #0B2F23; text-underline-offset: 3px; text-decoration-color: #B8923A; }
-.variant-note { margin: 10px 0 0; max-width: 62ch; font-size: 14px; line-height: 1.5; color: #56665f; }
+.variant-note { margin: 0; max-width: 62ch; font-size: 14px; line-height: 1.55; color: #56665f; }
 
 @media (pointer: coarse) {
   .variant-refs button { min-height: 44px; }
 }
 
 @media (max-width: 520px) {
-  .variant { gap: 14px; }
+  .variant { gap: 16px; padding: 24px 0; }
   .variant-photo { width: 96px; }
+  .variant-photo figcaption a {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
   .mount { padding: 5px; }
   .variant.best h3 { font-size: 25px; }
+  .variant-text { gap: 12px; }
+  .variant-refs { gap: 10px; }
+  .variant-note { font-size: 15px; line-height: 1.6; }
 }
 
 @media (prefers-reduced-motion: reduce) {

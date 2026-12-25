@@ -108,7 +108,11 @@
   .nav-bar.page-home .nav-link:hover,
   .nav-bar.page-home .nav-link[aria-current="page"] { color: #F6F2E8; }
   .nav-bar.page-home .nav-marker { background: #DBB255; }
-  .prediction-panel { scroll-margin-top: 44px; }
+  .home .upload-panel { padding: 68px 20px 32px !important; }
+  .home .prediction-panel {
+    scroll-margin-top: 44px;
+    padding: 32px 20px max(48px, env(safe-area-inset-bottom)) !important;
+  }
 }
 
 @media (pointer: coarse) {

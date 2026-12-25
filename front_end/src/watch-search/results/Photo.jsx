@@ -11,7 +11,7 @@ function Photo({ photo, alt, label, onError }) {
       <figcaption>
         {label && <span className="mount-label">{label}</span>}
         {photo.credit && (
-          <a href={photo.page} target="_blank" rel="noopener noreferrer">
+          <a href={photo.page} target="_blank" rel="noopener noreferrer" title={photo.credit}>
             {photo.credit}
           </a>
         )}

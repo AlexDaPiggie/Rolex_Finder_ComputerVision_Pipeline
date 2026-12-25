@@ -1,4 +1,4 @@
-.likely { display: flex; flex-direction: column; gap: 18px; padding: 6px 0 8px; }
+.likely { display: flex; flex-direction: column; gap: 20px; padding: 4px 0 8px; }
 
 .likely-missing {
   display: grid;
@@ -16,19 +16,26 @@
   display: grid;
   grid-template-columns: 150px minmax(0, 1fr);
   align-items: center;
-  padding: 10px 0;
+  padding: 12px 0;
   border-bottom: 1px solid #DED8CA;
 }
 .likely-facts dt { font-size: 15px; color: #56665f; }
 .likely-facts dd { margin: 0; }
+.likely-facts .variant-refs { margin: 0; }
 .likely-facts .variant-refs button[aria-pressed="true"] { background: #0B2F23; color: #F6F2E8; }
-.likely-color { font-family: "Tienne", serif; font-size: 20px; color: #1E1E1E; }
 
 .likely .variant-note { margin: 0; }
 .likely .variant-note a { color: #0B2F23; text-underline-offset: 3px; text-decoration-color: #B8923A; }
 
-.variants-title { font-family: "Tienne", serif; font-weight: 400; font-size: 24px; color: #1E1E1E; }
-
 @media (max-width: 520px) {
-  .likely-facts > div { grid-template-columns: 112px minmax(0, 1fr); }
+  .likely { gap: 22px; }
+  .likely-facts > div {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 14px 0;
+  }
+  .likely-facts dt {
+    font-size: 13px;
+    letter-spacing: 0.02em;
+  }
 }

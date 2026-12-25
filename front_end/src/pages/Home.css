@@ -69,8 +69,8 @@
 @media (max-width: 520px) {
     .upload-panel,
     .prediction-panel {
-        padding-left: 14px;
-        padding-right: 14px;
+        padding-left: 18px;
+        padding-right: 18px;
     }
 }
 

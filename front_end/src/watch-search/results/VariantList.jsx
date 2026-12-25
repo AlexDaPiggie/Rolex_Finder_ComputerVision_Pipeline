@@ -2,6 +2,7 @@ import { useState } from "react";
 import "./VariantList.css";
 import Photo from "./Photo";
 import SearchLink from "./SearchLink";
+import CopyButton from "./CopyButton";
 import { photoSrc } from "./photoSrc";
 import variantPhotos from "../../data/variantPhotos.json";
 import referencePhotoMatches from "../../data/referencePhotoMatches.json";
@@ -64,7 +65,10 @@ function Variant({ match, refs, best, image, note }) {
         </div>
       ) : picture}
       <div className="variant-text">
-        <h3>{match.model}</h3>
+        <div className="variant-heading">
+          <h3>{match.model}</h3>
+          <CopyButton text={match.model} label={`Copy ${match.model}`} />
+        </div>
         {refs.length > 0 && (
           <p className="variant-refs">
             <span>Reference </span>
@@ -100,7 +104,7 @@ function Variant({ match, refs, best, image, note }) {
 function VariantList({ matches, note, image, title }) {
   const rows = matches.map((match) => ({ match, refs: referencePhotos(match) }));
   return (
-    <section className="variants" aria-label="Closest catalog variants">
+    <section className={title ? "variants variants-titled" : "variants"} aria-label="Closest catalog variants">
       <h2 className={title ? "variants-title" : "visually-hidden"}>{title ?? "Closest variants"}</h2>
 
       <ol className="variant-rows">

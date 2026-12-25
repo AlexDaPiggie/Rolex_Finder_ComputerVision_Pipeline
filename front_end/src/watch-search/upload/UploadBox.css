@@ -174,7 +174,7 @@
 }
 
 @media (max-width: 520px) {
-    .upload-box { gap: 18px; }
+    .upload-box { gap: 22px; }
     .logo span { letter-spacing: 8px; }
     .drop-zone { min-height: 220px; }
     .browse-btn, .find-btn { padding: 14px 22px; }

@@ -1,3 +1,4 @@
+import { useState } from "react";
 import "./PredictionPanel.css";
 import "../status/States.css";
 
@@ -5,9 +6,14 @@ import Header from "./Header";
 import LikelyWatch from "./LikelyWatch";
 import VariantList from "./VariantList";
 import ProbabilityTable from "./ProbabilityTable";
-import { displayName, formatPct, confidenceLevel, closeCall, VERDICT } from "../../utils/format";
+import { displayName, formatPct, confidenceLevel, closeCall, watchFullName } from "../../utils/format";
 
 function PredictionPanel({ prediction, image }) {
+  const likely = prediction.likely?.references?.length ? prediction.likely : null;
+  const scanKey = likely?.references?.[0]?.ref ?? image ?? "";
+  const [picked, setPicked] = useState({ key: scanKey, ref: null });
+  const activeRef = picked.key === scanKey ? picked.ref : null;
+
   const matches = (prediction.variant_candidates ?? []).map((candidate) => ({
     id: candidate.id,
     model: candidate.display_name,
@@ -21,16 +27,29 @@ function PredictionPanel({ prediction, image }) {
     .map(([key, value]) => ({ key, name: displayName(key), value: formatPct(value), raw: value }));
 
   // Saved results and the older engine have no exact guess; they keep the variant comparison.
-  const likely = prediction.likely?.references?.length ? prediction.likely : null;
   const familyName = displayName(likely?.family ?? prediction.predicted_class);
   const modelName = likely?.nickname ? `${familyName} "${likely.nickname}"` : familyName;
   const level = confidenceLevel(prediction.confidence);
   const close = closeCall(probabilities);
   const others = probabilities.filter((item) => item.key !== prediction.predicted_class);
 
+  let current = null;
+  let model = null;
+  let look = null;
+  let fullName = null;
+
+  if (likely) {
+    const [first] = likely.references;
+    current = likely.references.find(({ ref }) => ref === activeRef) ?? first;
+    model = `Rolex ${displayName(current.family)}`;
+    // The nickname belongs to the first reference only.
+    look = (current === first && likely.nickname) || (likely.dial_color && `${displayName(likely.dial_color)} Dial`);
+    fullName = watchFullName({ model, reference: current.ref, look });
+  }
+
   return (
     <div className="prediction-wrapper">
-      <Header prediction={{ model: modelName, verdict: likely ? `Family: ${VERDICT[level].toLowerCase()}` : VERDICT[level] }} />
+      <Header title={fullName ?? modelName} copyText={fullName} />
 
       {level === "low" && (
         <p className="plain-note" role="status">
@@ -45,7 +64,17 @@ function PredictionPanel({ prediction, image }) {
         </p>
       )}
 
-      {likely && <LikelyWatch likely={likely} image={image} />}
+      {likely && (
+        <LikelyWatch
+          key={scanKey}
+          likely={likely}
+          current={current}
+          model={model}
+          look={look}
+          onPickRef={(ref) => setPicked({ key: scanKey, ref })}
+          image={image}
+        />
+      )}
 
       {matches.length > 0 && (likely
         ? <VariantList matches={matches} title="Similar catalog models" />

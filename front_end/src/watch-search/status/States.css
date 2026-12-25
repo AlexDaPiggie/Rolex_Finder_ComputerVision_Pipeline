@@ -91,17 +91,17 @@
 }
 
 .disclaimer {
-  margin-top: 8px;
-  padding-top: 16px;
+  margin-top: 4px;
+  padding-top: 22px;
   border-top: 1px solid #DED8CA;
   text-wrap: pretty;
   font-size: 13px;
   color: #56665f;
-  line-height: 1.5;
+  line-height: 1.6;
 }
 
 .show-all {
-  margin-top: 12px;
+  margin-top: 16px;
   background: none;
   border: none;
   padding: 0 0 2px;

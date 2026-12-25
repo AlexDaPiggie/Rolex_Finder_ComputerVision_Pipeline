@@ -1,4 +1,9 @@
-.probability-table { max-width: 520px; margin-top: 8px; }
+.probability-table {
+  max-width: 520px;
+  margin-top: 0;
+  padding-top: 22px;
+  border-top: 1px solid #DED8CA;
+}
 
 .probability-table h2 {
   font-family: "Tienne", serif;
