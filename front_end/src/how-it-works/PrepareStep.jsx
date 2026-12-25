@@ -12,7 +12,8 @@ function PrepareStep() {
       <h3>1. Prepare the photo</h3>
       <p>
         The photo is turned upright and shrunk if it is very large. The model then gets two views of it: the
-        whole frame, and the middle {data.crop * 100}%. The second one helps when the watch is small.
+        whole frame, and the middle {data.crop * 100}%. If the watch
+        fills less than a quarter of the photo, a small detector finds it, and the cropped watch is read instead.
       </p>
 
       <figure className="figure prepare" ref={ref}>
@@ -65,10 +66,11 @@ function PrepareStep() {
         <summary>Details</summary>
         <ul>
           <li>Phone photos store their rotation in EXIF data. It is applied first.</li>
-          <li>The long side is capped at 768 px.</li>
+          <li>The long side is capped at 768 px. A small watch is cut from the full-size photo, so it stays sharp.</li>
+          <li>The detector is a YOLO11n. For a small watch, the two views are the cropped watch and its centre.</li>
           <li>The centre crop keeps {data.crop * 100}% of the width and of the height, about half the area.</li>
           <li>Resizing is bicubic, with no padding. Pixels are scaled to [−1, 1]: x / 127.5 − 1.</li>
-          <li>The watch check reads the whole frame only. The later steps average both views.</li>
+          <li>The watch check reads the whole frame only. The later steps average the two views.</li>
         </ul>
       </details>
     </section>

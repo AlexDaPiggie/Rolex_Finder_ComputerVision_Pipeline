@@ -27,8 +27,8 @@ function Results() {
       <h3>How well it works</h3>
       <p>
         A clean product shot is the easy case. Here the watch is held up to the camera, with a face, a hand and a
-        large clock behind it. This is that photo going through the whole pipeline. Nothing finds or cuts out the
-        watch first: the model reads the whole frame and the middle of it.
+        large clock behind it. This is that photo going through the whole pipeline. The watch
+        fills less than a quarter of the frame, so it is found and cut out first.
       </p>
 
       <Trace />

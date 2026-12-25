@@ -1,5 +1,5 @@
 """
-The fast pipeline as an API: one SigLIP2 image model on CPU, no detector, no torch.
+The fast pipeline as an API: a small watch detector and one SigLIP2 image model on CPU, no torch.
 Shares core /predict fields with the standard API; timing and health fields differ.
 
     uvicorn src.api.fast_app:app --port 8000  # needs SIGLIP_ONNX=<path to vision.onnx>
@@ -8,7 +8,7 @@ import time
 
 from fastapi import FastAPI, File, HTTPException, UploadFile
 
-from src.engines.common.siglip_onnx import load_image
+from src.engines.common.siglip_onnx import load_full_image
 from src.engines.common.timing import STARTUP, timed
 from src.api.shared import add_cors, read_upload
 from src.api.contracts import ErrorResponse, FastHealth, FastRolexPrediction
@@ -24,13 +24,13 @@ def predict(file: UploadFile = File(...)):
     timings: dict = {}
     start = time.perf_counter()
     contents = read_upload(file)
-    encoder, identifier = load_models()
+    detector, encoder, identifier = load_models()
     with timed("decode", timings):
         try:
-            image = load_image(contents)
+            photo = load_full_image(contents)
         except Exception:
             raise HTTPException(status_code=400, detail="There's something wrong with the uploaded image")
-    result = predict_image(image, encoder, identifier, timings)
+    result = predict_image(photo, detector, encoder, identifier, timings)
     timings["total"] = round((time.perf_counter() - start) * 1000, 1)
     result["timings_ms"] = timings
     return result

@@ -28,13 +28,14 @@ ENGINES: dict[str, EngineInfo] = {
     ),
     "fast": EngineInfo(
         name="fast", status="production", app="src/api/fast_app.py", deploy="deploy/modal_fast.py",
-        artifacts=(MODELS / "siglip_vision.onnx", MODELS / "siglip_head.npz", MODELS / "variant_gallery.npz", MODELS / "reference_gallery.npz",
+        artifacts=(MODELS / "watch_detector.onnx", MODELS / "siglip_vision.onnx", MODELS / "siglip_head.npz", MODELS / "variant_gallery.npz", MODELS / "reference_gallery.npz",
                    MODELS / "colour_check.npz", MODELS / "reference_search.npz", ASSETS / "rolex_variants.json", ASSETS / "referencePhotoMatches.json"),
     ),
 }
 
 # Production artifacts that are not tracked in git, and the command that makes each one.
 ARTIFACT_SOURCES: dict[Path, str] = {
+    MODELS / "watch_detector.onnx": "modal run experiments/modal/modal_detector.py::train, saved on the volume as detector/watch_yolo11n.onnx",
     MODELS / "siglip_head.npz": "python -m src.training.siglip_head",
     MODELS / "variant_gallery.npz": "modal run experiments/modal/modal_siglip.py::gallery",
     MODELS / "reference_gallery.npz": "modal run experiments/modal/modal_siglip.py::gallery",

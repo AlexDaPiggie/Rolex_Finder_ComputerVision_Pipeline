@@ -18,7 +18,7 @@ from PIL import Image, ImageDraw  # noqa: E402
 
 from src.engines.common.siglip_onnx import SIZE, centre_crop, load_image  # noqa: E402
 from src.engines.fast.identify import family_probabilities, watch_margin  # noqa: E402
-from src.engines.fast.runtime import load_models, predict_image  # noqa: E402
+from src.engines.fast.runtime import load_models, photo_views, predict_image  # noqa: E402
 from src.engines.standard.gate_prompts import NOT_WATCH_PROMPTS, WATCH_PROMPTS  # noqa: E402
 
 # The Daytona sample photo (credits in front_end/public/examples/credits.html). It is not one of the model's stored
@@ -102,17 +102,19 @@ def variant_rows(identifier, query, probs):
     return rows
 
 
-def busy_photo(encoder, identifier):
-    """A photo with a busy background, with what each stage of the pipeline makes of it."""
+def busy_photo(detector, encoder, identifier):
+    """A small watch in a busy photo, with what each stage of the pipeline makes of it."""
     photo = load_image(BUSY.read_bytes())
     photo.save(IMAGES / "busy.jpg", quality=88)
-    views = [photo, centre_crop(photo, CROP)]
-    for name, view in zip(("busy-whole", "busy-centre"), views):
+    box = detector.find(photo)
+    views = photo_views(photo, detector)  # whole photo, watch, centre of the watch
+    assert len(views) == 3, "the watch in the busy photo is no longer cropped"
+    for name, view in zip(("busy-whole", "busy-watch"), views):
         view.resize((SIZE, SIZE), Image.BICUBIC).save(IMAGES / f"{name}.jpg", quality=90)
     embeddings = encoder.embed(views)
-    probs = family_probabilities(embeddings, identifier.weight, identifier.bias, identifier.scale)
+    probs = family_probabilities(embeddings[-2:], identifier.weight, identifier.bias, identifier.scale)
     check = sentence_check(encoder, identifier, photo)
-    result = predict_image(photo, encoder, identifier, {})
+    result = predict_image(photo, detector, encoder, identifier, {})
 
     candidates = []
     for n, candidate in enumerate(result["variant_candidates"]):
@@ -125,7 +127,8 @@ def busy_photo(encoder, identifier):
     return {
         "width": photo.width,
         "height": photo.height,
-        "numbers": [[round(float(v), 4) for v in row[:NUMBERS_SHOWN]] for row in embeddings],
+        "box": [round(side, 3) for side in box],
+        "numbers": [[round(float(v), 4) for v in row[:NUMBERS_SHOWN]] for row in embeddings[:2]],
         "watchCheck": {"watch": check["watch"][0], "other": check["other"][0], "passes": check["passes"]},
         "families": [{"id": identifier.names[i], "share": round(float(probs[i]), 4)}
                      for i in np.argsort(-probs)[:3]],
@@ -139,14 +142,14 @@ def busy_photo(encoder, identifier):
 
 
 def main():
-    encoder, identifier = load_models()
+    detector, encoder, identifier = load_models()
     photo = load_image(PHOTO.read_bytes())
     views = [photo, centre_crop(photo, CROP)]
     IMAGES.mkdir(parents=True, exist_ok=True)
     photo.save(IMAGES / "photo.jpg", quality=88)
     for name, view in zip(("whole", "centre"), views):
         view.resize((SIZE, SIZE), Image.BICUBIC).save(IMAGES / f"{name}.jpg", quality=90)
-    result = predict_image(photo, encoder, identifier, {})
+    result = predict_image(photo, detector, encoder, identifier, {})
     top = result["variant_candidates"][0]
     # the stored photo of the winning variant that is closest to this one
     shutil.copy(GALLERY / "variant_gallery" / top["photo"]["file"], IMAGES / "match.jpg")
@@ -192,7 +195,7 @@ def main():
         "variant": top["display_name"],
         "candidates": candidates,
         "photoCredit": "Shuntfield, CC BY-SA 4.0",
-        "busy": busy_photo(encoder, identifier),
+        "busy": busy_photo(detector, encoder, identifier),
         "tests": json.loads(TESTS.read_text(encoding="utf-8")),
         "reference": top["reference_examples"][0],
         "matchCredit": top["photo"]["credit"],

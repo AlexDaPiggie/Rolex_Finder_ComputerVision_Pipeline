@@ -85,7 +85,7 @@ def pipeline():
     top = f"""<div class="row">
       <div class="box">{pic(HOW / "photo.jpg", 100, 124)}<b style="margin-top:10px">1. Your photo</b>
         <small>Turned upright, long side capped at 768 px</small></div><div class="arrow"></div>
-      <div class="box">{views}<b>2. Two views</b><small>Whole photo + the centre 70%, both resized to 256 px</small></div>
+      <div class="box">{views}<b>2. Two views</b><small>Whole photo + the centre 70%. A small watch is found and cropped first</small></div>
       <div class="arrow"></div>
       <div class="box model"><div style="font:400 30px Tienne,serif;margin-bottom:10px">SigLIP2</div><b>3. Image model</b>
         <small>Pretrained, frozen. Turns each view into 768 numbers</small></div><div class="arrow"></div>
@@ -101,7 +101,7 @@ def pipeline():
       <div class="arrow"></div>
       <div class="box answer">{pic(HOW / "match.jpg", 96, 96)}<b style="margin-top:10px">7. Daytona Panda</b>
         <small>Ref. 126500LN, with a real photo to compare by eye</small></div></div>"""
-    return sheet("How a photo becomes an answer", "One pass through today's pipeline, on a CPU, no object detector.",
+    return sheet("How a photo becomes an answer", "One pass through today's pipeline, on a CPU.",
                  top + turn(725, 126) + bottom,
                  f"Sample photo: {DEMO['photoCredit']}. Variant photos: 1stdibs.com, swisswatchexpo.com.")
 
@@ -121,10 +121,10 @@ def attention():
 
     body = ('<div style="display:flex;justify-content:space-between">'
             + panel(pic(HOW / "whole.jpg", side, side), "Whole photo", "Squashed to a square, so no part of the watch is cut off.")
-            + panel(pic(HOW / "centre.jpg", side, side), "Centre 70%", "A cheap zoom, for when the watch is small in the frame.")
+            + panel(pic(HOW / "centre.jpg", side, side), "Centre 70%", "A cheap zoom. A watch under a quarter of the photo is cropped instead.")
             + panel(grid, "What the model reacts to", "Brighter = hiding that patch changes the 768 numbers more.")
             + "</div>")
-    return sheet("No detector, just two views", "The heatmap is measured: cover one patch at a time, re-run the model.",
+    return sheet("Two views of every photo", "The heatmap is measured: cover one patch at a time, re-run the model.",
                  body, f"Sample photo: {DEMO['photoCredit']}.")
 
 
@@ -187,14 +187,14 @@ def busy():
     families = "".join(bar(family_name(f["id"]), f["share"], best=n == 0) for n, f in enumerate(b["families"]))
     variants = "".join(bar(c["name"], c["share"], c["image"], n == 0) for n, c in enumerate(b["candidates"]))
     body = (f'<div style="display:flex;gap:30px">{pic(HOW / "busy.jpg", 225, 400)}<div style="flex:1">'
-            f'{label("Family classifier: not very sure")}{families}<div style="height:16px"></div>'
+            f'{label("Family classifier, on the cropped watch")}{families}<div style="height:16px"></div>'
             f'{label("Variant matching: Rainbow bezel, found")}{variants}'
             f'<div class="box answer" style="margin-top:14px;flex-direction:row;gap:14px;justify-content:flex-start;text-align:left">'
             f'{pic(HOW / "busy-reference.jpg", 62, 62)}<div><b>Daytona Rainbow, ref. {b["reference"]}</b><br>'
             f'<small>The reference photo shown next to yours</small></div></div></div></div>')
     return sheet("A harder one: Kevin O'Leary and a busy room",
-                 "Small watch, odd angle, a giant clock face behind it. No detector to crop it out.", body,
-                 "Photo: video frame of Kevin O'Leary. Variant photos: chrono24.co.uk, 1stdibs.com, Matt C (CC BY 2.0).")
+                 "Small watch, odd angle, a giant clock face behind it. The detector crops it out first.", body,
+                 "Photo: video frame of Kevin O'Leary. Variant photos: chrono24.co.uk, Matt C (CC BY 2.0), swisswatchexpo.com.")
 
 
 def version_one():

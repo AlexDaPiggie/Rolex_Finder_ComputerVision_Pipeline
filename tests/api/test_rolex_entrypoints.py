@@ -20,7 +20,7 @@ def test_training_and_inference_share_eval_preprocessing():
 
 def test_fast_route_loads_before_decode_and_maps_invalid_upload(monkeypatch):
     calls = []
-    monkeypatch.setattr(rolex_fast, "load_models", lambda: calls.append("load") or (object(), object()))
+    monkeypatch.setattr(rolex_fast, "load_models", lambda: calls.append("load") or (object(), object(), object()))
     monkeypatch.setattr(rolex_fast, "predict_image", lambda *args: calls.append("predict") or {"predicted_class": "test"})
     client = TestClient(rolex_fast.app)
     response = client.post("/predict", files={"file": ("bad.jpg", b"bad", "image/jpeg")})

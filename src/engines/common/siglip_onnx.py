@@ -12,12 +12,26 @@ from PIL import Image, ImageOps
 SIZE = 256
 
 
+MAX_SIDE = 768
+
+
+def shrink(img: Image.Image) -> Image.Image:
+    """A copy with the long side capped at 768 px, or the photo itself when it is already small enough."""
+    if max(img.size) <= MAX_SIDE:
+        return img
+    small = img.copy()
+    small.thumbnail((MAX_SIDE, MAX_SIDE), Image.BICUBIC)
+    return small
+
+
+def load_full_image(contents: bytes) -> Image.Image:
+    """Decode a photo upright (phone photos store rotation in EXIF), at its full size."""
+    return ImageOps.exif_transpose(Image.open(BytesIO(contents))).convert("RGB")
+
+
 def load_image(contents: bytes) -> Image.Image:
-    """Decode a photo upright (phone photos store rotation in EXIF), capped at 768 px on the long side."""
-    img = ImageOps.exif_transpose(Image.open(BytesIO(contents))).convert("RGB")
-    if max(img.size) > 768:
-        img.thumbnail((768, 768), Image.BICUBIC)
-    return img
+    """Decode a photo upright, capped at 768 px on the long side."""
+    return shrink(load_full_image(contents))
 
 
 def centre_crop(img: Image.Image, fraction: float = 0.7) -> Image.Image:

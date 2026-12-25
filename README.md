@@ -35,10 +35,10 @@ I designed the website in Figma, Huy built the first version of it from that des
 |---|---|
 | Names the right family on real-world photos | **91%** first guess, **98%** in the top 3 (294 photos) |
 | Names the exact variant, out of 99 | **25 of 31** first guess, 27 of 31 in the top 3 |
-| Neural networks it runs | **1** (SigLIP2, pretrained, never fine-tuned) |
+| Neural networks it runs | SigLIP2 (pretrained, never fine-tuned), plus a 10 MB detector that crops small watches |
 | What I trained | one linear layer, about 12,000 numbers |
 | Hardware | CPU only |
-| Answer time | about 0.4 s warm, about 6 s from a cold start |
+| Answer time | about 0.5 s warm, about 6 s from a cold start |
 
 Version 1 used three neural networks and a GPU, took about 40 s to wake up, and got **38%** on real photos. [Here is how it went from there to here.](#how-i-got-here)
 
@@ -58,7 +58,14 @@ Phone photos often store their rotation as a hidden tag, so first the photo is t
 
 ![Two views and a heatmap of what the model reacts to](docs/readme/views.png)
 
-There is no step that "finds the watch" first. Version 1 had one, and it was the heaviest part of the system. It turned out that a good enough image model doesn't need it: people point their camera *at* the watch, so a centre crop does the job for free.
+Most people point their camera *at* the watch, so a centre crop is enough. The exception is a small watch in a busy photo, where the model also reacts to rings, cars and furniture. So a tiny detector (YOLO11n, about 50 ms on a CPU) looks for the watch first. If it covers less than a quarter of the photo, the watch is cut out of the full-size photo, and that crop and its centre are identified instead.
+
+| Shop photos shrunk onto busy backgrounds (87) | Without the crop | With the crop |
+|---|---|---|
+| Right family | 41 | **86** |
+| Right reference in the top 3 | 17 | **67** |
+
+Larger watches are left alone, because cropping them didn't help.
 
 The heatmap on the right is my sanity check. I cover one small square of the photo, run the model again, and measure how much its output changed. It reacts most to the dial, not to the green cloth.
 
@@ -148,7 +155,7 @@ Clean photos are easy. Here's Kevin O'Leary holding a very loud watch in a very 
 
 ![The pipeline on a photo of Kevin O'Leary holding a Rainbow Daytona](docs/readme/busy-photo.png)
 
-The family classifier is only 39% sure it's a Daytona. The variant matching sees the rainbow bezel, and together they get it right.
+On the whole photo, the family classifier is only 39% sure it's a Daytona. On the cropped watch it's 77% sure, and the variant matching picks out the rainbow bezel.
 
 ---
 
@@ -216,9 +223,11 @@ The real fix came from the bake-off above. With SigLIP2, the plain uncropped pho
 
 So I deleted it. No detector, no rotation, no dial crop, no CNN. One model, a CPU, and variants matched against photos instead of descriptions.
 
+Later, one piece came back. Small watches in busy photos were still going wrong, and the tiny YOLO model is good at *where* the watch is, even if it's bad at *whether* there is one. So now it only does the cropping, and SigLIP2 still decides if there's a watch at all.
+
 | | Before | After |
 |---|---|---|
-| Neural networks | 3 | 1 |
+| Neural networks | 3 | 1, plus a tiny detector |
 | Hardware | GPU | CPU |
 | Cold start | about 40 s | about 6 s |
 | Right family, real photos | about 70% | 91% |

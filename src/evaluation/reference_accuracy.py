@@ -30,9 +30,11 @@ from pathlib import Path
 import numpy as np
 
 from src.config import get_settings
-from src.engines.common.siglip_onnx import ImageEncoder, centre_crop, load_image
+from src.engines.common.siglip_onnx import ImageEncoder, load_full_image
+from src.engines.fast.crop import WatchDetector
 from src.engines.fast.identify import Identifier, family_probabilities
 from src.engines.fast.references import digits
+from src.engines.fast.runtime import DETECTOR_PATH, photo_views
 from src.evaluation.fast_served import NEAR, SKY_WEIGHT
 from src.training import siglip_head as sh
 from src.training.reference_search import SOURCE, retailer_photos, title_reference
@@ -133,16 +135,20 @@ def held_out_families(features: Path) -> tuple[np.ndarray, np.ndarray]:
 
 
 def query_views(queries: list[dict]) -> np.ndarray:
-    """(photos, 2, 768): whole photo and centre crop. Saved after the first run."""
-    saved, files = Path("features_out/enc/reference_queries.npz"), [q["sha256"] for q in queries]
+    """(photos, 3, 768): the whole photo, then the two views the engine identifies. Saved after the first run."""
+    saved, files = Path("features_out/enc/reference_queries_watch.npz"), [q["sha256"] for q in queries]
     if saved.exists():
         with np.load(saved) as data:
             if data["files"].tolist() == files:
                 return data["views"]
     settings = get_settings()
     encoder = ImageEncoder(str(settings.siglip_onnx), settings.ort_threads)
-    photos = [load_image(Path(q["file"]).read_bytes()) for q in queries]
-    views = np.stack([encoder.embed([photo, centre_crop(photo)]) for photo in photos])
+    detector = WatchDetector(DETECTOR_PATH, settings.ort_threads)
+    views = []
+    for query in queries:
+        found = encoder.embed(photo_views(load_full_image(Path(query["file"]).read_bytes()), detector))
+        views.append(np.concatenate([found[:1], found[-2:]]))
+    views = np.stack(views)
     np.savez(saved, files=files, views=views)
     return views
 
@@ -204,8 +210,8 @@ def main():
             probs = held_out[row_of[Path(q["file"]).name]]
             m.gallery, m.references = without_copies(gallery, e[0]), without_copies(saved_references, e[0])
         else:
-            probs = family_probabilities(e, m.weight, m.bias, m.scale)
-        query = sh.unit(e.mean(axis=0))
+            probs = family_probabilities(e[1:], m.weight, m.bias, m.scale)
+        query = sh.unit(e[1:].mean(axis=0))
         ids = m.rank(query, probs)[2]
         today = list(dict.fromkeys(digits(item["ref"]) for i in ids for item in m.order_references(i, query)))
         likely = m.likely_references(query, probs, m.search.vectors @ e[0] > NEAR if real else None)

@@ -3,9 +3,10 @@ import uuid
 
 from src.config import get_settings
 
+from src.engines.fast.crop import WatchDetector, crop_small_watch
 from src.engines.fast.identify import Identifier
 from src.engines.common.summary import format_model_name
-from src.engines.common.siglip_onnx import ImageEncoder, centre_crop
+from src.engines.common.siglip_onnx import ImageEncoder, centre_crop, shrink
 from src.engines.common.timing import STARTUP, timed
 
 _settings = get_settings()
@@ -16,19 +17,32 @@ GALLERY_PATH = PROJECT_ROOT / "models/variant_gallery.npz"
 REFERENCE_PATH = PROJECT_ROOT / "models/reference_gallery.npz"
 COLOUR_PATH = PROJECT_ROOT / "models/colour_check.npz"
 SEARCH_PATH = PROJECT_ROOT / "models/reference_search.npz"
+DETECTOR_PATH = PROJECT_ROOT / "models/watch_detector.onnx"
 
 
 _models = None
 _container = {"id": None}
 
 
-def predict_image(image, encoder, identifier, timings):
-    """Run the fast image pipeline using already-loaded dependencies."""
+def photo_views(photo, detector) -> list:
+    """Whole photo and its centre. For a small watch: whole photo, then the watch and its centre.
+
+    The last two are identified; the first one decides whether there is a watch at all.
+    """
+    whole = shrink(photo)
+    watch = crop_small_watch(photo, detector.find(whole))
+    return [whole, centre_crop(whole)] if watch is None else [whole, watch, centre_crop(watch)]
+
+
+def predict_image(photo, detector, encoder, identifier, timings):
+    """Run the fast image pipeline using already-loaded dependencies. photo: at full size, so a small watch stays sharp."""
+    with timed("find_watch", timings):
+        views = photo_views(photo, detector)
     with timed("embed", timings):
-        embeddings = encoder.embed([image, centre_crop(image)])
+        embeddings = encoder.embed(views)
     with timed("identify", timings):
         if identifier.is_watch(embeddings[0]):
-            result = identifier.identify(embeddings)
+            result = identifier.identify(embeddings[-2:])
             result["model_name"] = format_model_name(result)
         else:
             result = identifier.no_watch()
@@ -36,7 +50,7 @@ def predict_image(image, encoder, identifier, timings):
 
 
 def load_models():
-    """Load the image model and head once, and push one blank image through."""
+    """(detector, encoder, identifier), loaded once, with one blank image pushed through."""
     global _models
     if _models is None:
         from PIL import Image
@@ -44,12 +58,16 @@ def load_models():
         with timed("load_image_model", STARTUP):
             settings = get_settings()
             encoder = ImageEncoder(str(settings.siglip_onnx), settings.ort_threads)
+        with timed("load_detector", STARTUP):
+            detector = WatchDetector(DETECTOR_PATH, settings.ort_threads)
         with timed("load_head", STARTUP):
             identifier = Identifier(HEAD_PATH, CATALOG_PATH, GALLERY_PATH, REFERENCE_PATH, COLOUR_PATH,
                                     SEARCH_PATH)
         with timed("dummy_pass", STARTUP):
-            encoder.embed([Image.new("RGB", (640, 480), "white")] * 2)
-        _models = encoder, identifier
+            blank = Image.new("RGB", (640, 480), "white")
+            detector.find(blank)
+            encoder.embed([blank] * 3)
+        _models = detector, encoder, identifier
     return _models
 
 

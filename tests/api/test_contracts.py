@@ -38,6 +38,12 @@ def test_rolex_contracts_preserve_optional_and_engine_specific_fields():
     assert_wire(ErrorResponse, {"detail": "Upload a readable image"})
 
 
+class NoBox:
+    """A detector that is not sure about any watch."""
+    def find(self, image):
+        return None
+
+
 def test_fast_route_no_watch_and_invalid_image_without_model_download(monkeypatch):
     class Encoder:
         def embed(self, images):
@@ -50,7 +56,7 @@ def test_fast_route_no_watch_and_invalid_image_without_model_download(monkeypatc
         def no_watch(self):
             return {"predicted_class": "No Watch Detected", "confidence": 0.0, "probabilities": {}}
 
-    monkeypatch.setattr(fast, "load_models", lambda: (Encoder(), Identifier()))
+    monkeypatch.setattr(fast, "load_models", lambda: (NoBox(), Encoder(), Identifier()))
     client = TestClient(fast.app)
     response = client.post("/predict", files={"file": ("image.png", image_bytes(), "image/png")})
     assert response.status_code == 200
@@ -75,7 +81,7 @@ def test_fast_route_identifies_watch_without_model_download(monkeypatch):
                     "probabilities": {"gmt_master": 0.9}, "variant_status": "closest_known_matches",
                     "variant_candidates": []}
 
-    monkeypatch.setattr(fast, "load_models", lambda: (Encoder(), Identifier()))
+    monkeypatch.setattr(fast, "load_models", lambda: (NoBox(), Encoder(), Identifier()))
     response = TestClient(fast.app).post(
         "/predict", files={"file": ("image.png", image_bytes(), "image/png")})
     assert response.status_code == 200

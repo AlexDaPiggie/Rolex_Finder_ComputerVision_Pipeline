@@ -46,7 +46,7 @@ function WatchStep() {
         "SigLIP2 was trained to put pictures and sentences into the same space, so a photo can be scored against text.",
         "5 watch sentences and 12 other sentences were turned into numbers once. No text model runs on the server.",
         "Only the whole frame is checked. The photo passes if its best watch sentence scores at least as high as its best other sentence.",
-        "There is no detector that finds and cuts out the watch, so a very small watch in a busy photo can be missed.",
+        "The detector that crops small watches is not used for this check: it often sees a watch where there is none.",
       ]}
     >
       <p>

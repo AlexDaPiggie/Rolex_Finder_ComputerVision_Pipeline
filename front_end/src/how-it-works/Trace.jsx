@@ -4,13 +4,14 @@ import data from "../data/howItWorks.json";
 import { useReveal } from "./useReveal";
 import { familyName, percent } from "./format";
 
-const { busy, crop, size } = data;
-const inset = `${((1 - crop) / 2) * 100}%`;
+const { busy, size } = data;
+const [left, top, right, bottom] = busy.box;
+const inset = [top, 1 - right, 1 - bottom, left].map((side) => `${side * 100}%`).join(" ");
 const strongest = Math.max(...busy.numbers.flat().map(Math.abs));
 const [best] = busy.candidates;
 const views = [
-  { id: "whole", title: "Whole frame" },
-  { id: "centre", title: `Middle ${crop * 100}%` },
+  { id: "whole", place: "whole", title: "Whole frame" },
+  { id: "watch", place: "centre", title: "The watch" },
 ];
 
 function Numbers({ values }) {
@@ -43,14 +44,14 @@ function Trace() {
 
         {views.map((view, row) => (
           <Fragment key={view.id}>
-            <div className={`trace-view ${view.id}`} style={{ "--order": 1 }}>
+            <div className={`trace-view ${view.place}`} style={{ "--order": 1 }}>
               <img src={`/how/busy-${view.id}.jpg`} alt={`${view.title}, squashed to a square`} />
               <p>
                 <strong>{view.title}</strong>
                 {size} × {size}
               </p>
             </div>
-            <div className={`trace-numbers ${view.id}`} style={{ "--order": 3 }}>
+            <div className={`trace-numbers ${view.place}`} style={{ "--order": 3 }}>
               <Numbers values={busy.numbers[row]} />
               <p>768 numbers</p>
             </div>
@@ -63,7 +64,7 @@ function Trace() {
         </div>
       </div>
 
-      <p className="trace-down">The two lists of numbers are compared with what the system knows</p>
+      <p className="trace-down">The whole frame answers the first question, the cropped watch the other two</p>
 
       <ol className="trace-compare" ref={compare}>
         <li style={{ "--order": 0 }}>

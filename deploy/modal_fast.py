@@ -40,6 +40,7 @@ image = (
     .add_local_file(APP_ROOT / "assets/referencePhotoMatches.json",
                     remote_path="/app/assets/referencePhotoMatches.json", copy=True)
     .add_local_file(APP_ROOT / "assets/rolex_variants.json", remote_path="/app/assets/rolex_variants.json", copy=True)
+    .add_local_file(APP_ROOT / "models/watch_detector.onnx", remote_path="/app/models/watch_detector.onnx", copy=True)
     .add_local_file(APP_ROOT / "models/siglip_head.npz", remote_path="/app/models/siglip_head.npz", copy=True)
     .add_local_file(APP_ROOT / "models/variant_gallery.npz", remote_path="/app/models/variant_gallery.npz", copy=True)
     .add_local_file(APP_ROOT / "models/reference_gallery.npz", remote_path="/app/models/reference_gallery.npz", copy=True)
