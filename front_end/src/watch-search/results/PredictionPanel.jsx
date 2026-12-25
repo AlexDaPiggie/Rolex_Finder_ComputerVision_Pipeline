@@ -73,6 +73,7 @@ function PredictionPanel({ prediction, image }) {
           look={look}
           onPickRef={(ref) => setPicked({ key: scanKey, ref })}
           image={image}
+          crop={prediction.watch_crop}
         />
       )}
 

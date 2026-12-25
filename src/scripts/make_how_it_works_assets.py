@@ -107,7 +107,7 @@ def busy_photo(detector, encoder, identifier):
     photo = load_image(BUSY.read_bytes())
     photo.save(IMAGES / "busy.jpg", quality=88)
     box = detector.find(photo)
-    views = photo_views(photo, detector)  # whole photo, watch, centre of the watch
+    views, _ = photo_views(photo, detector)  # whole photo, watch, centre of the watch
     assert len(views) == 3, "the watch in the busy photo is no longer cropped"
     for name, view in zip(("busy-whole", "busy-watch"), views):
         view.resize((SIZE, SIZE), Image.BICUBIC).save(IMAGES / f"{name}.jpg", quality=90)

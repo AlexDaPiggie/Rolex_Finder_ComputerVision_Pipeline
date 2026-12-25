@@ -4,9 +4,11 @@ import "./LikelyWatch.css";
 import Photo from "./Photo";
 import SearchLink from "./SearchLink";
 import { photoSrc } from "./photoSrc";
+import { useCroppedImage } from "./useCroppedImage";
 
 // The answer: the visitor's photo beside the closest photo of the chosen reference, then what we can say about it.
-function LikelyWatch({ likely, current, model, look, onPickRef, image }) {
+function LikelyWatch({ likely, current, model, look, onPickRef, image, crop }) {
+  const yourWatch = useCroppedImage(image, crop);
   const [failedSrc, setFailedSrc] = useState(null);
   const src = photoSrc(current.photo);
   const showing = Boolean(src && src !== failedSrc);
@@ -28,7 +30,7 @@ function LikelyWatch({ likely, current, model, look, onPickRef, image }) {
   return (
     <section className="likely" aria-label="Likely watch">
       <div className="compare">
-        <Photo photo={{ src: image }} alt="Your watch" label="Your photo" />
+        <Photo photo={{ src: yourWatch }} alt="Your watch" label="Your photo" />
         {showing ? (
           <Photo
             key={src}

@@ -146,7 +146,7 @@ def query_views(queries: list[dict]) -> np.ndarray:
     detector = WatchDetector(DETECTOR_PATH, settings.ort_threads)
     views = []
     for query in queries:
-        found = encoder.embed(photo_views(load_full_image(Path(query["file"]).read_bytes()), detector))
+        found = encoder.embed(photo_views(load_full_image(Path(query["file"]).read_bytes()), detector)[0])
         views.append(np.concatenate([found[:1], found[-2:]]))
     views = np.stack(views)
     np.savez(saved, files=files, views=views)

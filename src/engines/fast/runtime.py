@@ -3,7 +3,7 @@ import uuid
 
 from src.config import get_settings
 
-from src.engines.fast.crop import WatchDetector, crop_small_watch
+from src.engines.fast.crop import WatchDetector, small_watch_area
 from src.engines.fast.identify import Identifier
 from src.engines.common.summary import format_model_name
 from src.engines.common.siglip_onnx import ImageEncoder, centre_crop, shrink
@@ -24,26 +24,31 @@ _models = None
 _container = {"id": None}
 
 
-def photo_views(photo, detector) -> list:
-    """Whole photo and its centre. For a small watch: whole photo, then the watch and its centre.
+def photo_views(photo, detector) -> tuple[list, list[float] | None]:
+    """(views, cropped area). Views: whole photo and its centre. For a small watch: whole photo, then the watch and its centre.
 
     The last two are identified; the first one decides whether there is a watch at all.
+    The area is [left, top, right, bottom] as shares of the photo, or None when nothing was cropped.
     """
     whole = shrink(photo)
-    watch = crop_small_watch(photo, detector.find(whole))
-    return [whole, centre_crop(whole)] if watch is None else [whole, watch, centre_crop(watch)]
+    area = small_watch_area(photo.size, detector.find(whole))
+    if area is None:
+        return [whole, centre_crop(whole)], None
+    watch = photo.crop(area)
+    return [whole, watch, centre_crop(watch)], [side / full for side, full in zip(area, photo.size * 2)]
 
 
 def predict_image(photo, detector, encoder, identifier, timings):
     """Run the fast image pipeline using already-loaded dependencies. photo: at full size, so a small watch stays sharp."""
     with timed("find_watch", timings):
-        views = photo_views(photo, detector)
+        views, area = photo_views(photo, detector)
     with timed("embed", timings):
         embeddings = encoder.embed(views)
     with timed("identify", timings):
         if identifier.is_watch(embeddings[0]):
             result = identifier.identify(embeddings[-2:])
             result["model_name"] = format_model_name(result)
+            result["watch_crop"] = area
         else:
             result = identifier.no_watch()
     return result

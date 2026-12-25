@@ -75,7 +75,7 @@ def test_fast_prediction_formats_identified_watch(monkeypatch):
 
     monkeypatch.setattr(runtime, "format_model_name", lambda result: "Submariner")
     assert runtime.predict_image(Image.new("RGB", (20, 20)), NoBox(), Encoder(), Identifier(), {}) == {
-        "predicted_class": "submariner", "model_name": "Submariner"}
+        "predicted_class": "submariner", "model_name": "Submariner", "watch_crop": None}
 
 
 def test_fast_models_read_env_set_after_import(monkeypatch):
@@ -120,8 +120,9 @@ def test_small_watch_is_identified_from_a_full_size_crop():
             return {"predicted_class": "datejust", "variant_candidates": [{"display_name": "Rolex Datejust"}]}
 
     photo = Image.new("RGB", (4000, 3000))
-    runtime.predict_image(photo, Detector(), Encoder(), Identifier(), {})
+    result = runtime.predict_image(photo, Detector(), Encoder(), Identifier(), {})
     # the box is 400 x 300 px in the full photo, plus 8% on each side
     assert calls == [("find", (768, 576)), ("embed", [(768, 576), (464, 348), (324, 244)]),
                      ("identify", ["watch", "centre"])]
+    assert result["watch_crop"] == [1968 / 4000, 726 / 3000, 2432 / 4000, 1074 / 3000]
     assert photo.size == (4000, 3000)

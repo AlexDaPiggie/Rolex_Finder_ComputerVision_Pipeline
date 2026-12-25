@@ -71,6 +71,8 @@ class FastRolexPrediction(RolexPrediction):
     """SigLIP engine; includes timings even for no-watch responses."""
     timings_ms: dict[str, float]
     likely: LikelyWatch | None = None
+    # small watch only: the part that was identified, [left, top, right, bottom] as shares of the upright photo
+    watch_crop: list[float] | None = None
 
 
 class StandardHealth(WireModel):

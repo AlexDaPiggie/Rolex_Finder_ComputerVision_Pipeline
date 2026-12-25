@@ -49,13 +49,14 @@ class WatchDetector:
         return tuple(np.clip(corners / ([img.width, img.height] * 2), 0, 1).tolist())
 
 
-def crop_small_watch(img: Image.Image, box: tuple[float, float, float, float] | None) -> Image.Image | None:
-    """The box plus a margin, cut from the photo at its full size. None without a box, or when the watch is large."""
+def small_watch_area(size: tuple[int, int], box: tuple[float, float, float, float] | None) -> tuple[int, int, int, int] | None:
+    """The box plus a margin, in pixels of a photo of this size. None without a box, or when the watch is large."""
     if box is None or (box[2] - box[0]) * (box[3] - box[1]) >= SMALL_WATCH:
         return None
-    left, top, right, bottom = box[0] * img.width, box[1] * img.height, box[2] * img.width, box[3] * img.height
+    full_width, full_height = size
+    left, top, right, bottom = box[0] * full_width, box[1] * full_height, box[2] * full_width, box[3] * full_height
     width, height = right - left, bottom - top
     if min(width, height) < MIN_PIXELS:
         return None
-    return img.crop((max(0, round(left - MARGIN * width)), max(0, round(top - MARGIN * height)),
-                     min(img.width, round(right + MARGIN * width)), min(img.height, round(bottom + MARGIN * height))))
+    return (max(0, round(left - MARGIN * width)), max(0, round(top - MARGIN * height)),
+            min(full_width, round(right + MARGIN * width)), min(full_height, round(bottom + MARGIN * height)))

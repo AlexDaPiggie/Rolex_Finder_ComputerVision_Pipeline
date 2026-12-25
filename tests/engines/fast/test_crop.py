@@ -33,16 +33,16 @@ def test_box_is_kept_inside_the_photo():
 
 
 def test_small_watch_is_cropped_with_a_margin():
-    photo = Image.new("RGB", (1000, 1000))
-    assert crop.crop_small_watch(photo, (0.4, 0.4, 0.6, 0.6)).size == (232, 232)
-    assert crop.crop_small_watch(photo, (0, 0, 0.2, 0.2)).size == (216, 216)  # stays inside
+    size = 1000, 1000
+    assert crop.small_watch_area(size, (0.4, 0.4, 0.6, 0.6)) == (384, 384, 616, 616)
+    assert crop.small_watch_area(size, (0, 0, 0.2, 0.2)) == (0, 0, 216, 216)  # stays inside
 
 
 def test_no_crop_without_a_usable_box():
-    photo = Image.new("RGB", (1000, 1000))
-    assert crop.crop_small_watch(photo, None) is None
-    assert crop.crop_small_watch(photo, (0.5, 0.5, 0.51, 0.51)) is None
+    size = 1000, 1000
+    assert crop.small_watch_area(size, None) is None
+    assert crop.small_watch_area(size, (0.5, 0.5, 0.51, 0.51)) is None
 
 
 def test_large_watch_is_not_cropped():
-    assert crop.crop_small_watch(Image.new("RGB", (1000, 1000)), (0.1, 0.1, 0.9, 0.9)) is None
+    assert crop.small_watch_area((1000, 1000), (0.1, 0.1, 0.9, 0.9)) is None
