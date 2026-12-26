@@ -278,7 +278,8 @@ def main():
 
     args.out.parent.mkdir(exist_ok=True)
     np.savez(args.out, names=np.array(head_names), weight=head.weight.detach().numpy(), bias=head.bias.detach().numpy(),
-             scale=scale, prototype_ids=np.array(ids), prototypes=protos, text_ids=extra["text_ids"],
+             scale=scale, prototype_ids=np.array(ids), prototypes=protos,
+             single_photo_ids=np.array([i for i, s in zip(ids, source) if s == "site photo"]), text_ids=extra["text_ids"],
              text_emb=extra["text_emb"], watch_text=extra["watch_text"], other_text=extra["other_text"],
              watch_threshold=threshold, sim_scale=SIM_SCALE, family_weight=family_weight,
              temperature=TEMPERATURE, family_reference_names=np.array(bare), family_references=references)

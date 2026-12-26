@@ -27,13 +27,14 @@ NICKNAMES = {"daytona_panda": "Panda", "daytona_john_mayer": "John Mayer", "dayt
              "gmt_pepsi": "Pepsi", "gmt_batman_batgirl": "Batman", "gmt_sprite": "Sprite", "gmt_root_beer": "Root Beer",
              "gmt_bruce_wayne": "Bruce Wayne", "datejust_wimbledon": "Wimbledon", "deepsea_james_cameron": "James Cameron",
              "submariner_kermit_starbucks": "Starbucks", "submariner_hulk": "Hulk", "submariner_bluesy": "Bluesy",
-             "submariner_smurf": "Smurf", "submariner_cookie_monster": "Cookie Monster"}
+             "submariner_smurf": "Smurf", "submariner_cookie_monster": "Cookie Monster",
+             "sea_dweller_comex": "COMEX", "submariner_comex": "COMEX"}
 # One catalog variant can hold two nicknames.
 REFERENCE_NICKNAMES = {"16610LV": "Kermit", "16760": "Fat Lady"}
 # A nickname also has to fit the dial color shown, and some belong to certain references only.
 NICKNAME_COLORS = {"Panda": {"white"}, "John Mayer": {"green"}, "Polar": {"white", "cream"}, "Wimbledon": {"grey"},
                    "James Cameron": {"blue"}, "Hulk": {"green"}, "Bluesy": {"blue"}, "Smurf": {"blue"},
-                   "Cookie Monster": {"black"}, "Starbucks": {"black"}, "Kermit": {"black"}}
+                   "Cookie Monster": {"black"}, "Starbucks": {"black"}, "Kermit": {"black"}, "COMEX": {"black"}}
 NICKNAME_REFERENCES = {"Bruce Wayne": {"126710GRNR"}}
 
 
@@ -59,7 +60,10 @@ class ReferenceSearch:
             self.names = file["names"]  # as shown: "126610LV", or "126610" when the title had no letters
             self.name_of = file["name_of"]  # photo -> name
             self.exact = file["exact"]  # name -> it is a complete reference
-            self.pages = file["pages"].tobytes().decode("utf-8").split("\n")  # photo -> address
+            self.pages = file["pages"].tobytes().decode("utf-8").split("\n")  # photo -> image address
+            self.links = file["links"].tobytes().decode("utf-8").split("\n") if "links" in file else self.pages
+            self.credits = [str(c) for c in file["credits"]] if "credits" in file else [CREDIT]
+            self.credit_of = file["credit_of"] if "credit_of" in file else np.zeros(len(self.pages), dtype=np.uint8)
             self.color_names = [str(c) for c in file["color_names"]]
             self.color_weight, self.color_bias = file["color_weight"], file["color_bias"]
             families = file["families"]  # name -> family
@@ -88,7 +92,8 @@ class ReferenceSearch:
         reference = str(self.numbers[number] if row is None else self.names[self.name_of[row]])
         row = rows[0] if row is None else row
         return {"ref": reference, "family": str(self.family_of[row]),
-                "photo": {"src": self.pages[row], "page": self.pages[row], "credit": CREDIT}}
+                "photo": {"src": self.pages[row], "page": self.links[row],
+                          "credit": self.credits[int(self.credit_of[row])]}}
 
     def dial_color(self, query: np.ndarray) -> str:
         return self.color_names[int((self.color_weight @ query + self.color_bias).argmax())]

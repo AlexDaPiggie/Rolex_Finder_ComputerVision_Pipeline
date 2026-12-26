@@ -1,6 +1,13 @@
+import numpy as np
 import pytest
 
-from src.training.reference_search import shown_reference, title_color, title_reference
+from src.training.reference_search import (
+    gallery_photos,
+    retailer_credit,
+    shown_reference,
+    title_color,
+    title_reference,
+)
 
 
 @pytest.mark.parametrize("title, expected", [
@@ -27,3 +34,27 @@ def test_shown_reference_adds_letters_only_when_they_are_certain():
     assert shown_reference("16613", "blue", known) == ("16613LB", True)
     assert shown_reference("16613", "champagne", known) == ("16613", False)
     assert shown_reference("1601", None, known) == ("1601", True)
+
+
+def test_retailer_credit_preserves_existing_prefix():
+    assert retailer_credit("Photo: hodinkee.com") == "Photo: hodinkee.com"
+    assert retailer_credit("Clyde94, CC BY-SA 4.0") == "Clyde94, CC BY-SA 4.0"
+    assert retailer_credit("swisswatchexpo") == "Photo: swisswatchexpo.com"
+
+
+def test_gallery_photos_skips_retailer_and_indexes_rare(tmp_path):
+    npz_path = tmp_path / "variant_gallery.npz"
+    np.savez(
+        npz_path,
+        variant=np.array(["president_stella", "president_stella"]),
+        path=np.array(["president_stella/r_123.jpg", "president_stella/x_001.jpg"]),
+        page=np.array(["https://swe.com/1", "https://example.com/1803-stella"]),
+        credit=np.array(["Photo: swisswatchexpo.com", "Photo: example.com"]),
+        emb=np.array([[1.0, 0.0], [0.0, 1.0]], dtype="float16"),
+    )
+    catalog = {"president": [{"id": "president_stella", "reference_examples": ["1803", "18038"]}]}
+    out = gallery_photos(npz_path, catalog)
+    assert out["written"] == ["1803"]
+    assert out["page"] == ["/variant_gallery/president_stella/x_001.jpg"]
+    assert out["link"] == ["https://example.com/1803-stella"]
+    assert out["source"] == ["Photo: example.com"]

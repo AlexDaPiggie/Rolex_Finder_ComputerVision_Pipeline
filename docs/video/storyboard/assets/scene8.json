@@ -1,0 +1,201 @@
+{
+"cars": [
+{
+"slow": true,
+"tiny": false
+},
+{
+"slow": true,
+"tiny": false
+},
+{
+"slow": true,
+"tiny": false
+},
+{
+"slow": true,
+"tiny": false
+},
+{
+"slow": false,
+"tiny": false
+},
+{
+"slow": true,
+"tiny": false
+},
+{
+"slow": false,
+"tiny": false
+},
+{
+"slow": false,
+"tiny": false
+},
+{
+"slow": false,
+"tiny": false
+},
+{
+"slow": false,
+"tiny": false
+},
+{
+"slow": false,
+"tiny": true
+},
+{
+"slow": false,
+"tiny": false
+},
+{
+"slow": true,
+"tiny": false
+},
+{
+"slow": false,
+"tiny": false
+},
+{
+"slow": false,
+"tiny": false
+},
+{
+"slow": false,
+"tiny": false
+},
+{
+"slow": true,
+"tiny": false
+},
+{
+"slow": true,
+"tiny": false
+},
+{
+"slow": false,
+"tiny": false
+},
+{
+"slow": true,
+"tiny": false
+},
+{
+"slow": false,
+"tiny": false
+},
+{
+"slow": false,
+"tiny": false
+},
+{
+"slow": true,
+"tiny": false
+},
+{
+"slow": true,
+"tiny": false
+},
+{
+"slow": false,
+"tiny": false
+},
+{
+"slow": true,
+"tiny": false
+},
+{
+"slow": false,
+"tiny": false
+},
+{
+"slow": true,
+"tiny": false
+},
+{
+"slow": false,
+"tiny": false
+},
+{
+"slow": false,
+"tiny": false
+},
+{
+"slow": true,
+"tiny": false
+},
+{
+"slow": false,
+"tiny": false
+},
+{
+"slow": false,
+"tiny": false
+},
+{
+"slow": false,
+"tiny": false
+},
+{
+"slow": false,
+"tiny": false
+}
+],
+"variants": {
+"submariner": [
+"submariner_black_date",
+"submariner_kermit_starbucks",
+"submariner_hulk",
+"submariner_bluesy",
+"submariner_two_tone",
+"submariner_smurf",
+"submariner_cookie_monster",
+"submariner_comex"
+],
+"sea_dweller": [
+"sea_dweller_double_red",
+"sea_dweller_red",
+"sea_dweller_great_white",
+"sea_dweller_two_tone",
+"deepsea_james_cameron"
+]
+},
+"letter": {
+"file": "data/realworld/test/sea_dweller/e848de9b-194d-454b-bbdb-417d8bff43ec.jpg",
+"true": "sea_dweller",
+"guess": "submariner",
+"sure": 0.2346,
+"found": true,
+"who": "Hyperbaric John",
+"licence": "by-sa"
+},
+"daytonas": [
+"031",
+"032",
+"033",
+"034",
+"035",
+"036",
+"037",
+"038",
+"039",
+"040",
+"041",
+"042",
+"043",
+"044",
+"045",
+"046",
+"047",
+"048",
+"049",
+"050",
+"051",
+"052",
+"053",
+"054",
+"055",
+"056",
+"057"
+]
+}

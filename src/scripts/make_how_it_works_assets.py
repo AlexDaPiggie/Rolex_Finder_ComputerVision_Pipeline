@@ -41,6 +41,11 @@ NUMBERS_SHOWN = 48
 GALLERY_FOLDERS = {"variant": "variant_gallery", "variants": "variants", "preview": "reference_previews"}
 
 
+def stored_photo(photo):
+    """Path of a reference photo named in the engine's answer."""
+    return GALLERY / GALLERY_FOLDERS.get(photo.get("gallery"), "reference_gallery") / photo["file"]
+
+
 def attention_map(encoder, view):
     """How much the 768 numbers change when the area around each patch is hidden. 0 to 1, row by row."""
     square = view.resize((SIZE, SIZE), Image.BICUBIC)
@@ -122,8 +127,8 @@ def busy_photo(detector, encoder, identifier):
         candidates.append({"name": candidate["display_name"].removeprefix("Rolex "), "share": round(candidate["score"], 3),
                            "image": f"busy-variant-{n}.jpg", "credit": candidate["photo"]["credit"]})
     reference = result["variant_candidates"][0]["references"][0]
-    folder = GALLERY_FOLDERS.get(reference["photo"].get("gallery"), "reference_gallery")
-    shutil.copy(GALLERY / folder / reference["photo"]["file"], IMAGES / "busy-reference.jpg")
+    match = reference["photo"] or dict(result["variant_candidates"][0]["photo"], gallery="variant")
+    shutil.copy(stored_photo(match), IMAGES / "busy-reference.jpg")
     return {
         "width": photo.width,
         "height": photo.height,
@@ -136,7 +141,7 @@ def busy_photo(detector, encoder, identifier):
         "confidence": round(result["confidence"], 3),
         "candidates": candidates,
         "reference": reference["ref"],
-        "referenceCredit": reference["photo"]["credit"],
+        "referenceCredit": match["credit"],
         "otherReferences": [r["ref"] for r in result["variant_candidates"][0]["references"][1:]],
     }
 
@@ -165,13 +170,15 @@ def main():
     candidates = []
     for n, candidate in enumerate(result["variant_candidates"]):
         reference = candidate["references"][0]
-        shutil.copy(GALLERY / "reference_gallery" / reference["photo"]["file"], IMAGES / f"reference-{n}.jpg")
+        # some references have no photo of their own: use the variant's closest gallery photo
+        match = reference["photo"] or dict(candidate["photo"], gallery="variant")
+        shutil.copy(stored_photo(match), IMAGES / f"reference-{n}.jpg")
         candidates.append({
             "name": candidate["display_name"].removeprefix("Rolex "),
             "share": round(candidate["score"], 3),
             "reference": reference["ref"],
             "image": f"reference-{n}.jpg",
-            "credit": reference["photo"]["credit"].removeprefix("Photo:").strip(),
+            "credit": match["credit"].removeprefix("Photo:").strip(),
         })
 
     DATA.write_text(json.dumps({
@@ -194,6 +201,15 @@ def main():
         "confidence": round(result["confidence"], 3),
         "variant": top["display_name"],
         "candidates": candidates,
+        # what the result page puts first: closest retailer photos, loaded from the retailer as on that page
+        "likely": {
+            "nickname": result["likely"]["nickname"],
+            "dialColor": result["likely"]["dial_color"],
+            "references": [{"reference": r["ref"], "image": r["photo"]["src"], "credit": r["photo"]["credit"].removeprefix("Photo:").strip()}
+                           for r in result["likely"]["references"]],
+        },
+        "searchPhotos": len(identifier.search.name_of),
+        "searchReferences": len(identifier.search.numbers),
         "photoCredit": "Shuntfield, CC BY-SA 4.0",
         "busy": busy_photo(detector, encoder, identifier),
         "tests": json.loads(TESTS.read_text(encoding="utf-8")),

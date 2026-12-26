@@ -1,0 +1,196 @@
+panda: Shuntfield, CC BY-SA 4.0
+gmt_black: Peter Wilson / Pittigrilli, CC BY-SA 4.0
+gmt_tilt: Michael de Silva (bsodmike.com), by
+dj_gold: EMore98, CC BY-SA 4.0
+president: Clyde94, CC BY-SA 2.0
+sub: Dr.K. (talk) 17:56, 28 January 2007 (UTC), by-sa
+sub_box: Dr.K., by-sa
+deepsea: File:Rolex Deepsea Sea-Dweller 116660 Blue Dial 'James Cameron'.jpg: amh1988
+derivative work: Pittigrilli, cc0
+dj_1: hypo.physe, CC BY-SA 2.0
+dj_2: hypo.physe, CC BY-SA 2.0
+dj_3: hypo.physe, CC BY-SA 2.0
+gold_1: Alesili, CC BY-SA 3.0
+gold_2: Alesili, CC BY-SA 3.0
+gold_3: Alesili, CC BY-SA 3.0
+gold_4: Alesili, CC BY-SA 3.0
+jub_1: ajay_suresh, CC BY 2.0
+jub_2: ajay_suresh, CC BY 2.0
+jub_3: ajay_suresh, CC BY 2.0
+daytona_black: section215, CC BY 2.0
+daytona_steel: Clyde94, cc by-sa 4.0
+fail_gmt: jikatu, CC BY-SA 2.0
+oleary: video frame, rights unclear
+jensen: Anders Eidesvik, CC BY 4.0
+phong: own
+huy: own
+tudor: EMore98, CC BY-SA 4.0
+tudor_chrono: EMore98, CC BY-SA 4.0
+banana: Evan-Amos, CC BY-SA 3.0
+tiles/000: Bruno Soares., by
+tiles/001: ajay_suresh, by
+tiles/002: Eternalsleeper, by
+tiles/003: ajay_suresh, by
+tiles/004: ajay_suresh, by
+tiles/005: ajay_suresh, by
+tiles/006: Remi Mathis, by-sa
+tiles/007: EMore98, by-sa
+tiles/008: EMore98, by-sa
+tiles/009: Hinnerk11, by-sa
+tiles/010: StuivertjeWisselen, by-sa
+tiles/011: Mario A. P., by-sa
+tiles/012: Mario A. P., by-sa
+tiles/013: hypo.physe, by-sa
+tiles/014: EMore98, by-sa
+tiles/015: gabihil, by-sa
+tiles/016: Clyde94, by-sa
+tiles/017: EMore98, by-sa
+tiles/018: hypo.physe, by-sa
+tiles/019: hypo.physe, by-sa
+tiles/020: EMore98, by-sa
+tiles/021: Esperto Orologi at Italian Wikipedia, by-sa
+tiles/022: ajay_suresh, cc by 2.0
+tiles/023: hypo.physe, cc by-sa 2.0
+tiles/024: Exkalibrator, cc by-sa 3.0
+tiles/025: Espenegger, cc by-sa 3.0
+tiles/026: Norbert Pietsch Enpi48, cc by-sa 4.0
+tiles/027: Jonathan Mauer, cc by-sa 4.0
+tiles/028: Mike - Μολὼν λαβέ, cc0
+tiles/029: anna2005, cc0
+tiles/030: ErikaWittlieb, cc0
+tiles/031: char1iej, by
+tiles/032: Good_Timing, by
+tiles/033: section215, by
+tiles/034: char1iej, by
+tiles/035: section215, by
+tiles/036: section215, by
+tiles/037: LOUIS, by
+tiles/038: section215, by
+tiles/039: Clyde94, by-sa
+tiles/040: EMore98, by-sa
+tiles/041: Clyde94, by-sa
+tiles/042: EMore98, by-sa
+tiles/043: Oliya828, by-sa
+tiles/044: EMore98, by-sa
+tiles/045: Thomas Quine, cc by 2.0
+tiles/046: Matt C, cc by 2.0
+tiles/047: Alesili, cc by-sa 3.0
+tiles/048: Alesili, cc by-sa 3.0
+tiles/049: Alesili, cc by-sa 3.0
+tiles/050: Alesili, cc by-sa 3.0
+tiles/051: , cc by-sa 3.0
+tiles/052: WALLI1912 at German Wikipedia, cc by-sa 3.0
+tiles/053: Shuntfield, cc by-sa 4.0
+tiles/054: Verygoodlord, cc by-sa 4.0
+tiles/055: Rastapopoulos at English Wikipedia, public domain
+tiles/056: Sealobo at English Wikipedia, public domain
+tiles/057: en:user:Gdead, public domain
+tiles/058: section215, by
+tiles/059: Mario A. P., by-sa
+tiles/060: Mario A. P., by-sa
+tiles/061: Mario A. P., by-sa
+tiles/062: Mario A. P., by-sa
+tiles/063: Mario A. P. from San Sebastian, Spain, by-sa
+tiles/064: TheMonster17, cc by-sa 4.0
+tiles/065: Clyde94, cc by-sa 4.0
+tiles/066: File:Rolex Explorer 2.JPG: TheMonster17
+derivative work: Pittigrilli, cc by-sa 4.0
+tiles/067: EMore98, cc by-sa 4.0
+tiles/068: EMore98, cc by-sa 4.0
+tiles/069: Max3351, cc by-sa 4.0
+tiles/070: EMore98, cc by-sa 4.0
+tiles/071: Michael de Silva (bsodmike.com), by
+tiles/072: EMore98, by-sa
+tiles/073: EMore98, by-sa
+tiles/074: Museo del Bicentenario, by-sa
+tiles/075: EMore98, by-sa
+tiles/076: jikatu, by-sa
+tiles/077: Juho Eskelä, by-sa
+tiles/078: Håkan Dahlström from Malmö, Sweden, cc by 2.0
+tiles/079: Museo del Bicentenario, cc by-sa 3.0
+tiles/080: David M. 1963, cc by-sa 4.0
+tiles/081: EMore98, cc by-sa 4.0
+tiles/082: File:Rolex GMT Master II - 16710 in it sitting on top of the box.jpg: Peter WILSON
+derivative work: Pittigrilli, cc by-sa 4.0
+tiles/083: File:Rolex GMT Master II - 16710 in it sitting on top of the box.jpg: Peter WILSON
+derivative work: Pittigrilli, cc by-sa 4.0
+tiles/084: OpaleHorse, cc by-sa 4.0
+tiles/085: EMore98, cc by-sa 4.0
+tiles/086: Clyde94, cc by-sa 4.0
+tiles/087: Alesili, cc by-sa 4.0
+tiles/088: OpaleHorse, cc by-sa 4.0
+tiles/089: physician1977, cc0
+tiles/090: gabihil, public domain
+tiles/091: Johntorcasio, by
+tiles/092: section215, by
+tiles/093: WatchReviewBlog, by
+tiles/094: John Torcasio, by-sa
+tiles/095: Marc Jacob, by-sa
+tiles/096: Original uploader was Rruegger at en.wikipedia, by-sa
+tiles/097: EMore98, by-sa
+tiles/098: Johntorcasio, by-sa
+tiles/099: Verygoodlord, by-sa
+tiles/100: Hyperbaric John, by-sa
+tiles/101: amh1988, cc0
+tiles/102: amh1988, cc0
+tiles/103: File:Rolex Deepsea Sea-Dweller 116660 Blue Dial 'James Cameron'.jpg: amh1988
+derivative work: Pittigrilli, cc0
+tiles/104: foeoc kannilc, by
+tiles/105: section215, by
+tiles/106: KathaarianLifeCode, by
+tiles/107: -mtnoxx-, by
+tiles/108: EMore98, by-sa
+tiles/109: Clyde94, by-sa
+tiles/110: toufeeq, by-sa
+tiles/111: GuySie, by-sa
+tiles/112: EMore98, by-sa
+tiles/113: jikatu, by-sa
+tiles/114: toufeeq, by-sa
+tiles/115: GuySie, by-sa
+tiles/116: Clyde94, by-sa
+tiles/117: GuySie, by-sa
+tiles/118: Dr.K. (talk) 17:56, 28 January 2007 (UTC), by-sa
+tiles/119: Dr.K., by-sa
+tiles/120: Francis Flinch, cc0
+tiles/121: Mathious Ier, cc0
+nowatch/00: Level 5 Motorsports, cc by-sa 2.0
+nowatch/01: Level 5 Motorsports, cc by-sa 2.0
+nowatch/02: Anderson Silva, cc by 2.0
+nowatch/03: Jeremy Stoutamyer, cc by 2.0
+nowatch/04: Jeremy Stoutamyer, cc by 2.0
+nowatch/05: Jeremy Stoutamyer, cc by 2.0
+nowatch/06: Jeremy Stoutamyer, cc by 2.0
+nowatch/07: Jeremy Stoutamyer, cc by 2.0
+nowatch/08: Jeremy Stoutamyer, cc by 2.0
+nowatch/09: Jeremy Stoutamyer, cc by 2.0
+nowatch/10: Jeremy Stoutamyer, cc by 2.0
+nowatch/11: Jeremy Stoutamyer, cc by 2.0
+nowatch/12: crazylenny2, by-sa
+nowatch/14: Mike Maravilla from Chicago, IL, USA, cc by 2.0
+nowatch/15: Mike Maravilla from Chicago, IL, USA, cc by 2.0
+nowatch/16: Mike Maravilla from Chicago, IL, USA, cc by 2.0
+nowatch/17: Mike Maravilla from Chicago, IL, USA, cc by 2.0
+nowatch/18: Mike Maravilla from Chicago, IL, USA, cc by 2.0
+nowatch/19: Mike Maravilla from Chicago, IL, USA, cc by 2.0
+nowatch/20: Mike Maravilla from Chicago, IL, USA, cc by 2.0
+nowatch/21: Mike Maravilla from Chicago, IL, USA, cc by 2.0
+nowatch/22: Mike Maravilla from Chicago, IL, USA, cc by 2.0
+nowatch/23: Mike Maravilla from Chicago, IL, USA, cc by 2.0
+nowatch/24: Mike Maravilla from Chicago, IL, USA, cc by 2.0
+nowatch/25: Mike Maravilla from Chicago, IL, USA, cc by 2.0
+nowatch/26: Mike Maravilla from Chicago, IL, USA, cc by 2.0
+nowatch/27: Mike Maravilla from Chicago, IL, USA, cc by 2.0
+nowatch/28: Mike Maravilla from Chicago, IL, USA, cc by 2.0
+nowatch/29: Jeremy Stoutamyer, cc by 2.0
+nowatch/30: Jeremy Stoutamyer, cc by 2.0
+nowatch/31: Jeremy Stoutamyer, cc by 2.0
+nowatch/32: Jeremy Stoutamyer, cc by 2.0
+nowatch/33: Jeremy Stoutamyer, cc by 2.0
+nowatch/34: Jeremy Stoutamyer, cc by 2.0
+street: section215, by
+s8/letter: Hyperbaric John, CC BY-SA
+s8/car_*: same photos as nowatch/*
+s8/submariner_*, s8/sea_dweller_*, s8/deepsea_*: swisswatchexpo.com and the site gallery
+s10 variants, avg, comex: swisswatchexpo.com and the site gallery
+s10/test: Clyde94, EMore98, ErikaWittlieb, GuySie, Mario A. P., anna2005, char1iej, section215 (CC BY, CC BY-SA, CC0) and Wikimedia Commons (data/commons/manifest.csv)
+s10 outline of California: US Census, public domain, via PublicaMundi

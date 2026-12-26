@@ -5,6 +5,8 @@ import { percent } from "./format";
 
 const rows = data.variantRows;
 const widest = Math.max(...rows.map((row) => row.looks));
+const ACTUAL = "Daytona Panda"; // the watch in the sample photo
+const place = ["1st", "2nd", "3rd"][rows.findIndex((row) => row.name === ACTUAL)];
 const credits = [...new Set(rows.map((row) => row.credit).filter(Boolean))].join(", ");
 
 function VariantStep() {
@@ -14,7 +16,7 @@ function VariantStep() {
       id="variant"
       title="5. Find the closest variant"
       details={[
-        `${data.variantCount} variants each have one stored list of numbers, usually the average of several shop photos.`,
+        `${data.variantCount} variants each have stored numbers: the average of several shop photos, or of all their gallery photos when there are no shop photos.`,
         "A quarter of the likeness comes from the 3 closest single photos of that variant, which helps variants with few photos.",
         "Score = 50 × likeness + 6 × ln(family guess).",
         "The family of the top variant becomes the family you see, so the headline and the list cannot disagree.",
@@ -52,6 +54,7 @@ function VariantStep() {
       <p>
         The last row is the closest lookalike from another family. On looks alone it is not far behind, but the
         family guess pushes it well out of the running.
+        {rows[0].name !== ACTUAL && place && ` The sample is really a ${ACTUAL}, ${place} here by a small margin: near-identical variants are the hardest part.`}
       </p>
     </Step>
   );

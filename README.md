@@ -19,243 +19,101 @@ Rolex Finder is a Python computer vision project for watch identification and vi
 
 [Watch in full quality (MP4)](front_end/public/demo/rolex-demo.mp4)
 
-## Why I built this
-
-I love watches. A lot. And one day, while looking at them, I started wondering: how would I build a model that can search for a watch?
-
-Sure, Google can do reverse image search. But how would *I* do it, on my own? How much data does it actually take to recognise any Rolex I can think of? And what should the pipeline look like so that it takes as little effort as possible? I did not want to collect and train on every single variant. So the trick this whole project is built around is: **train only on the families (Submariner, Daytona, Datejust...), and let a pretrained model fill the gap down to the exact variant.**
-
-Why Rolex? Simply because I'm into them: cool brand, cool history, cool designs.
-
-I designed the website in Figma, Huy built the first version of it from that design and wired in the FastAPI backend, and I have kept refining it since. The machine learning is the part I'm telling you about below.
-
-## Accuracy and Speed
-
-| | Today's pipeline |
-|---|---|
-| Names the right family on real-world photos | **91%** first guess, **98%** in the top 3 (294 photos) |
-| Names the exact variant, out of 99 | **25 of 31** first guess, 27 of 31 in the top 3 |
-| Neural networks it runs | SigLIP2 (pretrained, never fine-tuned), plus a 10 MB detector that crops small watches |
-| What I trained | one linear layer, about 12,000 numbers |
-| Hardware | CPU only |
-| Answer time | about 0.5 s warm, about 6 s from a cold start |
-
-Version 1 used three neural networks and a GPU, took about 40 s to wake up, and got **38%** on real photos. [Here is how it went from there to here.](#how-i-got-here)
-
-> The numbers and diagrams here describe the new pipeline (the [`fast` engine](src/engines/fast)). The public website runs on it.
-
 ---
 
 # How it works
 
-![The pipeline, step by step](docs/readme/pipeline.png)
+![System diagram and table of model files](docs/readme/architecture.png)
 
-The whole idea fits in one sentence: **turn the photo into a list of numbers, then see which Rolex has the most similar numbers.** Everything else is detail. Let's follow one photo through.
+**Figure 1. System.** (a) Static site calls one API, which runs the [`fast`](src/engines/fast) engine on CPU. (b) Everything it needs sits in memory: no database, no PyTorch. Scales to zero when idle. Deploy file: [`modal_fast.py`](deploy/modal_fast.py).
 
-## 1 / Prepare the Photo and Crop the Center
+![Pipeline from photo to family, variants and reference numbers](docs/readme/pipeline.png)
 
-Phone photos often store their rotation as a hidden tag, so first the photo is turned upright. Then it is copied into two views: the whole thing, and the centre 70%.
+**Figure 2. Pipeline.** One photo, one pass. Each head is one matrix product with the photo's embedding. Matrix patterns are illustrative; all other figures show real output.
 
-![Two views and a heatmap of what the model reacts to](docs/readme/views.png)
+## 1 / Crop gate
 
-Most people point their camera *at* the watch, so a centre crop is enough. The exception is a small watch in a busy photo, where the model also reacts to rings, cars and furniture. So a tiny detector (YOLO11n, about 50 ms on a CPU) looks for the watch first. If it covers less than a quarter of the photo, the watch is cut out of the full-size photo, and that crop and its centre are identified instead.
+![Small watch detected and cropped; Daytona probability rises from 39% to 77%](docs/readme/crop-gate.png)
 
-| Shop photos shrunk onto busy backgrounds (87) | Without the crop | With the crop |
-|---|---|---|
-| Right family | 41 | **86** |
-| Right reference in the top 3 | 17 | **67** |
+**Figure 3. Crop gate.** (a) Red: detected box. White: crop, box + 8% margin. (b, c) Encoder input without and with the crop. (d) Daytona probability goes from 39% to 77%.
 
-Larger watches are left alone, because cropping them didn't help.
+- Crops only if the watch covers under 25% of the photo. Larger: no gain in tests, so skipped.
+- Cropped: views are the crop and its centre 70%, and the whole photo is still used for step 3. Not cropped: the whole photo and its centre 70%.
+- Code: [`crop.py`](src/engines/fast/crop.py), [`runtime.py`](src/engines/fast/runtime.py)
 
-The heatmap on the right is my sanity check. I cover one small square of the photo, run the model again, and measure how much its output changed. It reacts most to the dial, not to the green cloth.
+## 2 / Encoder
 
-## 2 / Turn Photos Into Numbers for Comparison
+![Input, patches, embedding and occlusion map of the sample photo](docs/readme/encoder.png)
 
-Both views go through **[SigLIP2](https://huggingface.co/google/siglip2-base-patch16-256)** (base size, 256 px input). It's a vision transformer from Google that was trained on an enormous number of image and text pairs. It chops the image into a 16 × 16 grid of patches and boils the whole thing down to 768 numbers, called an *embedding*.
+**Figure 4. Encoder.** [SigLIP2 base](https://huggingface.co/google/siglip2-base-patch16-256), never fine-tuned. (a, b) Photo squashed to 256 px, nothing cut off. (c) Output vector, length 1. (d) Hide one patch at a time, measure how much the vector changes: the dial matters most.
 
-Think of it as coordinates. Two photos of the same watch land close together. A Submariner and a Sea-Dweller land near each other. A Submariner and a banana land far apart.
+- Similar watches get similar vectors. Later steps read only these, never pixels.
+- Code: [`siglip_onnx.py`](src/engines/common/siglip_onnx.py)
 
-I never fine-tune this model. It's frozen, exactly as downloaded. All the Rolex knowledge lives in the cheap layers that sit on top of it.
+## 3 / Watch check
 
-<details>
-<summary><b>How Six Image Models Compared</b></summary>
+![Similarity of two photos to 5 watch sentences and 12 other sentences](docs/readme/watch-check.png)
 
-I didn't want to pick a model because it was trendy, so I ran the same test on six of them: embed the same photos, train the same linear classifier on top, score on the same real photos. I also wrote down the rule *before* running it: a new model has to beat my old one (CLIP) by at least 5 points to be worth switching.
+**Figure 5. Watch check.** SigLIP2 also embeds text, so a photo can be compared with sentences. Vertical lines: best score per group. Margin = best watch sentence minus best other sentence; below 0 means no watch.
 
-![Comparison of six image models](docs/readme/encoders.png)
+- Accepts 925 of 925 watch photos, rejects 35 of 38 others. Cut-off checked on these same photos, so slightly optimistic.
+- Code: `is_watch` in [`identify.py`](src/engines/fast/identify.py)
 
-- **SigLIP2 base at 256 px** won on value: 24 points better than CLIP, at about the same speed.
-- The 384 px version was basically tied and more than twice as slow.
-- The big one (so400m) was the most accurate, but 5.6 s per photo on a CPU is too slow for a website.
-- **DINOv2** surprised me by gaining only 4 points, so it failed the rule.
+## 4-5 / Family head and variant ranking
 
-The whole experiment cost about $2 of cloud time. Code: [`experiments/scripts/encoder_test.py`](experiments/scripts/encoder_test.py).
+![Similarity against family log-probability for all variants, and score breakdown of the top ones](docs/readme/scoring.png)
 
-One caveat: choosing the winner on the same photos you report flatters the winner a little.
-</details>
+**Figure 6. Variant ranking.** (a) Each dot is one variant; score grows toward the top right. (b) Similar-looking watches of an unlikely family lose most of their score. The sample is a Panda, ranked 2nd by a narrow margin: near-identical variants are the weak spot.
 
-## 3 / Check Whether the Photo Shows a Watch
+$$s_v = 50\,\mathrm{sim}(q, v) + 6\,\ln p_{f(v)} \qquad \mathrm{sim}(q, v) = 0.75\,(q \cdot \bar{v}) + 0.25\,\mathrm{top3}(q, G_v)$$
 
-People will upload anything. SigLIP2 was trained on images *and* text, so it can score a photo against a plain English sentence. The photo has to be closer to a sentence about a watch than to any sentence about something else.
+- $q$: photo vector. $\bar{v}$: average photo of the variant. $\mathrm{top3}(q, G_v)$: mean similarity to its 3 nearest gallery photos, shifted to the same average level. $p_{f(v)}$: probability of its family.
+- Family shown = family of the best variant, so the two never disagree.
+- Special cases: bright "Stella" photos count only if the dial passes a color check; 5 rare variants told apart by tiny dial print are never put first.
+- Code: [`identify.py`](src/engines/fast/identify.py)
 
-![The watch check on a watch photo and on a photo of Jensen Huang](docs/readme/watch-check.png)
+## 6 / Reference search
 
-No second model, no extra training, basically free. In testing it let through all 925 watch photos and caught 35 of 38 non-watch ones. (The cut-off was checked on those same photos, so read that as slightly optimistic.)
+![Similarity of the sample photo to stored Daytona photos, by reference number](docs/readme/reference-search.png)
 
-## 4 / Identify the Rolex Model Family
+**Figure 7. Reference search.** (a) Each dot is one stored photo. A reference scores as its closest photo (diamond); top 3 are returned. First 10 references shown. (b) Same scores for the whole family.
 
-This is the only part I trained: a single linear layer that takes the 768 numbers and outputs a probability for each of **16 families**. It runs on both views and the two answers are averaged.
-
-It learned from about 19,000 cleaned retailer photos, plus a few hundred real-world photos that are repeated several times in training so the clean studio shots don't drown them out. Training a layer this small takes minutes, which means adding a new family is cheap. That's how the Land-Dweller (released in 2025, after my first version) got added.
-
-## 5 / Find the Closest Rolex Variants
-
-A family isn't an answer. "Daytona" covers watches that differ by dial colour, bezel and metal, and by a lot of money. Training a classifier on every variant would need hundreds of labelled photos of each, which don't exist for the rare ones.
-
-So instead of *classifying* variants, I *match* them. Each of the 99 variants has a reference vector (the average embedding of its photos) and a small gallery of real photos, about 1,000 in total. Your photo is compared against all 99 at once, and the family guess from step 4 is added as a vote:
-
-![Scoring table for four candidate variants](docs/readme/scoring.png)
-
-Look at the last row. That GMT-Master looks a fair bit like the photo, but the family classifier is almost sure this isn't a GMT-Master, so it gets pushed far down.
-
-The family shown on the website is simply the family of the winning variant. That way the headline and the list below it can never disagree.
-
-<details>
-<summary><b>How Match Scores Are Calculated</b></summary>
-
-For each variant *v*:
-
-```
-similarity(v) = 0.75 × cos(photo, reference vector of v)
-              + 0.25 × mean cos(photo, 3 nearest gallery photos of v)
-
-score(v)      = 50 × similarity(v) + 6 × ln P(family of v)
-```
-
-The reference vector is stable but blurry. The nearest gallery photos help variants that are only known from a few pictures. A bigger gallery weight made things worse.
-
-Real data needed some special cases:
-
-- **Sky-Dweller** has no photos sorted by variant, so the family gets one shared reference vector, and written descriptions decide the order inside it.
-- **Bright "Stella" dials** have their own gallery photos, which only count when your photo passes a dial-colour check. Otherwise they stole matches from ordinary watches.
-- **Submariner COMEX** differs from a normal black Submariner only in tiny print the model can't read. Worse, every retailer photo labelled "COMEX" turned out to be an ordinary Submariner. So it can appear in the list but is never put first.
-
-Code: [`src/engines/fast/identify.py`](src/engines/fast/identify.py).
-</details>
-
-## 6 / Show Reference Numbers and Matching Photos
-
-The answer is the top 3 variants, each with its reference numbers and a real photo, picked to look as much like yours as possible. If the top two are too close to call, the site says "closest known matches" instead of pretending to be sure.
-
-This matters more than it sounds. Version 1 gave you a name and a Google Images link and told you to check yourself. Now the proof is right next to your photo.
-
-## Identifying a Daytona in a Busy Photo
-
-Clean photos are easy. Here's Kevin O'Leary holding a very loud watch in a very busy room:
-
-![The pipeline on a photo of Kevin O'Leary holding a Rainbow Daytona](docs/readme/busy-photo.png)
-
-On the whole photo, the family classifier is only 39% sure it's a Daytona. On the cropped watch it's 77% sure, and the variant matching picks out the rainbow bezel.
+- Dial color: one linear layer on the same vector. Nickname (Hulk, Pepsi...): from the catalog, shown only if the dial color fits.
+- Code: [`references.py`](src/engines/fast/references.py)
 
 ---
 
-# How I got here
+# Model files
 
-The pipeline above is not what I built first.
+![How each model file is built from data](docs/readme/training.png)
 
-## 1 / How the First Version Identified Watches
+**Figure 8. Offline build.** Grey: trained here. Black: pretrained. White: stored vectors.
 
-My first design was the obvious one: find the watch, straighten it, crop the dial, classify it.
-
-![Version 1 pipeline](docs/readme/version-1.png)
-
-**Grounding DINO** (a detector you can prompt with words) found the watch. Classic **OpenCV** code rotated it upright and cut out the dial. An **EfficientNet-B0** that I fine-tuned named the family. **CLIP** picked the variant by comparing the photo with text like "black dial, ceramic bezel".
-
-It worked, and the test score was fantastic: **99.2% accuracy**.
-
-## 2 / Why Accuracy Dropped on Real Photos
-
-Then I tried it on photos from actual people: wrists, shop windows, events. It got 24 out of 73 right. **33%.** On a larger set of 133 real photos, **38%**.
-
-The reasons, once I went looking:
-
-- **Every training photo came from one retailer.** Same white background, same lighting, same angle. The model learned what *that shop's photos* look like.
-- **The test set leaked.** I had split the data photo by photo, so different shots of the same watch landed in both training and testing. 13% of test photos had a near-twin in training.
-- **Some labels were wrong**, and the classes were lopsided: about 6,000 Datejust photos against about 150 Milgauss.
-
-A test that shares its source with the training data doesn't measure what you think it measures. This was the most useful thing the project taught me.
-
-## 3 / Clean Up the Training and Test Photos
-
-I split by listing instead of by photo, removed the near-duplicates (leak: 13% -> 0.3%), audited labels, balanced the classes, and fixed some embarrassing preprocessing bugs (ignored phone rotation, watches flipped upside down). Then I added augmentation that makes studio shots look like phone photos: blur, glare, JPEG noise, swapped backgrounds.
-
-Real-photo accuracy went from **38% to 54%**. Real progress, still bad. The full log is in [`docs/data_quality_log.md`](docs/data_quality_log.md).
-
-## 4 / Switch to CLIP and Train on Real Photos
-
-The website was already loading CLIP for the variant step, and CLIP was pretrained on every kind of photo imaginable. So: what if I throw away my fine-tuned CNN, keep CLIP frozen, and train one linear layer on top?
-
-**66%** on the same real photos. A model I barely trained crushed the one I spent hours training, because it had already seen the real world.
-
-Then I started adding real photos to the training data, and testing only on photographers the model had never seen:
-
-| On the same 133 real photos | Accuracy |
-|---|---|
-| EfficientNet, retailer photos only | 38% |
-| EfficientNet, cleaned data + augmentation | 54% |
-| CLIP + linear layer | 66% |
-| CLIP + linear layer, trained with some real photos* | 79% |
-
-<sub>*Measured by cross-validation, where the same setup without real photos scored 70%. As I collected more photos from more families, the score on the bigger, harder set settled around 72%.</sub>
-
-## 5 / Simplify Watch Matching with SigLIP2
-
-72% was a ceiling, and the reasons were built into the design:
-
-1. **One early mistake was final.** If the family was wrong, the right variant could never appear, because I only searched inside that family.
-2. **Every preprocessing step could break.** A watch seen at an angle isn't a circle, so the dial crop fails. I measured it: my rotation step actually made accuracy *worse* (62% -> 59%).
-3. **It was slow.** Three models on a GPU meant about 40 seconds of staring at a spinner after any quiet period.
-4. **It couldn't show its work.**
-
-The first fix I tried was a dead end. I replaced the huge detector with a tiny YOLO model trained on its boxes. It was 270 times faster on CPU, but it was far worse at saying "that's not a watch" (it caught 1 of 38, against 14), so it failed the bar I had set.
-
-The real fix came from the bake-off above. With SigLIP2, the plain uncropped photo scored **89%**, and all that careful dial cropping added only about a point. With CLIP it had been worth eleven. The better model had made most of my pipeline unnecessary.
-
-So I deleted it. No detector, no rotation, no dial crop, no CNN. One model, a CPU, and variants matched against photos instead of descriptions.
-
-Later, one piece came back. Small watches in busy photos were still going wrong, and the tiny YOLO model is good at *where* the watch is, even if it's bad at *whether* there is one. So now it only does the cropping, and SigLIP2 still decides if there's a watch at all.
-
-| | Before | After |
-|---|---|---|
-| Neural networks | 3 | 1, plus a tiny detector |
-| Hardware | GPU | CPU |
-| Cold start | about 40 s | about 6 s |
-| Right family, real photos | about 70% | 91% |
-| Right variant, same 31 real photos | 15 | 25 |
-
-<sub>The two family numbers come from different photo sets, so treat the gap as a rough guide. In the bake-off, on identical photos, it was 68% for CLIP against 92% for SigLIP2.</sub>
+- New variant = add photos, recompute vectors. New family = refit one linear layer.
+- Build command per file: `ARTIFACT_SOURCES` in [`registry.py`](src/engines/registry.py)
 
 ---
 
-# Where it still struggles
+<a id="how-i-got-here"></a>
 
-![Accuracy per family](docs/readme/per-family.png)
+# Accuracy
 
-- **Lookalikes.** The Datejust is the hardest big family. It comes in endless dials and bezels and borrows the looks of its siblings.
-- **Rare watches.** Some families have only a handful of real test photos, so I can't honestly say how good the model is on them.
-- **Tiny details.** At 256 px, the model can't read the small print that separates some variants.
-- **Other brands.** It checks that there's a watch, not that it's a Rolex. Show it a Tudor and it will confidently name the closest Rolex.
-- **Small test sets.** 294 photos for families and 31 for variants, with some labels taken from photo titles. Good enough to compare designs, not good enough to quote to the decimal.
+![Accuracy by task and by family with 95% intervals](docs/readme/evaluation.png)
 
-<details>
-<summary><b>How I test it</b></summary>
+**Figure 9. Accuracy on held-out photos.** Bars and lines through the points: 95% intervals (Wilson). (b) Open circles: under 10 photos, too few to judge.
 
-- 5-fold cross-validation on real photos, split by photographer or website, so the model is never tested on someone whose photos it trained on.
-- Reference photos that are near-duplicates of a test photo (cosine similarity above 0.95) are hidden for that photo.
-- The 294-photo number leaves out Land-Dweller (159 of 160) and Sky-Dweller (470 of 471), because those are mostly shop photos and would inflate it.
+- **Family:** 5-fold cross-validation, split by photographer or website. Leaves out Land-Dweller (159 of 160) and Sky-Dweller (470 of 471): mostly easy shop photos.
+- **Variant:** 31 photos, also used to pick the scoring rule, so slightly optimistic.
+- **Reference, dial color:** 50 real-world photos + 87 from a shop never used for training. References compared by digits only.
+- Real-world test photos: stored near-copies (cosine above 0.95) are hidden.
+- **Limits:** small dial print is unreadable at 256 px. Other brands get the closest Rolex.
+- Code: [`fast_served.py`](src/evaluation/fast_served.py), [`reference_accuracy.py`](src/evaluation/reference_accuracy.py). Numbers: [`readme_metrics.json`](experiments/results/readme_metrics.json)
 
-Code: [`src/evaluation/fast_served.py`](src/evaluation/fast_served.py). Raw results: [`experiments/results/fast_served.json`](experiments/results/fast_served.json).
-</details>
+# Speed
+
+![Server time split into detector, SigLIP2 and the rest](docs/readme/latency.png)
+
+**Figure 10. Server time.** Median of 10 warm requests each to the live API. Varies by host machine: another run the same day gave 427 and 535 ms. Upload and cold start not included.
 
 ---
 
@@ -269,7 +127,7 @@ cd Rolex_Finder_ComputerVision_Pipeline
 pip install -r requirements.txt
 ```
 
-**Backend.** The new `fast` engine needs the SigLIP2 image model exported to ONNX (about 370 MB, too big for git). The export code is in [`experiments/modal/modal_siglip.py`](experiments/modal/modal_siglip.py). Save the file as `models/siglip_vision.onnx`, then:
+**Backend.** The `fast` engine needs the SigLIP2 image model exported to ONNX (about 370 MB, too big for git). The export code is in [`experiments/modal/modal_siglip.py`](experiments/modal/modal_siglip.py). Save the file as `models/siglip_vision.onnx`, then:
 
 ```bash
 pip install onnxruntime
@@ -294,6 +152,6 @@ It opens at `http://localhost:5173`.
 
 ---
 
-<sub>**Photo credits.** Sample Daytona: Shuntfield, CC BY-SA 4.0. [Jensen Huang at Stanford](https://commons.wikimedia.org/wiki/File:Jensen_huang_stanford_2026-04-30_011.jpg): Anders Eidesvik, CC BY 4.0. Kevin O'Leary: video frame. Variant photos: 1stdibs.com, swisswatchexpo.com, materialgood.com, chrono24.co.uk, Matt C (CC BY 2.0). Diagrams are generated by [`src/scripts/make_readme_figures.py`](src/scripts/make_readme_figures.py).</sub>
+<sub>**Photo credits.** Sample Daytona: Shuntfield, CC BY-SA 4.0. [Jensen Huang at Stanford](https://commons.wikimedia.org/wiki/File:Jensen_huang_stanford_2026-04-30_011.jpg): Anders Eidesvik, CC BY 4.0. Kevin O'Leary: video frame. Variant photos: chrono24.co.uk, chrono24.com, 1stdibs.com, swisswatchexpo.com, thekeystone.com. Figures are generated by [`src/scripts/make_readme_figures.py`](src/scripts/make_readme_figures.py).</sub>
 
 <sub>This is a personal project and is not affiliated with Rolex.</sub>

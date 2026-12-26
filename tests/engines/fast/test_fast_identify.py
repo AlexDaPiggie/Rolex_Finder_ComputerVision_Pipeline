@@ -130,3 +130,13 @@ def test_extra_stella_photos_count_only_for_bright_dials(identifier):
         without = identifier.similarities(query)[n]
         identifier.colour = colour
         assert (with_check != pytest.approx(without)) is passes
+
+
+def test_single_photo_variant_scores_as_its_gallery_average(identifier, monkeypatch):
+    variant = "gmt_blueberry"
+    assert variant in identifier.single_photo and "gmt_pepsi" not in identifier.single_photo
+    n = identifier.prototype_ids.index(variant)
+    query = identifier.prototypes[n]
+    with_average = identifier.similarities(query)[n]
+    monkeypatch.setattr(identifier, "single_photo", set())
+    assert with_average < identifier.similarities(query)[n]  # its one photo no longer counts as a perfect match

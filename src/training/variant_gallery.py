@@ -31,19 +31,56 @@ MAX_RETAILER, FEW, SIDE = 16, 6, 360
 
 # A reference number does not fix the dial colour: where the variant's name does, the file name has to say it too.
 MUST_SAY = {
+    "airking_dominos": "domino",
+    "airking_explorer_dial": "explorer",
+    "cellini_midas_stone": "lapis|onyx|tiger|stone|malachite",
+    "datejust_buckley": "buckley",
     "datejust_champagne": "champagne",
+    "datejust_floral_motif": "floral",
+    "datejust_linen": "linen",
     "datejust_mop": "mother-of-pearl|mop",
-    "datejust_wimbledon": "wimbledon",
     "datejust_palm": "palm",
+    "datejust_tapestry": "tapestry",
+    "datejust_wide_boy": "wide-boy|wideboy",
+    "datejust_wimbledon": "wimbledon",
+    "daytona_beach": "beach|turquoise|chrysoprase|pink|yellow",
     "daytona_john_mayer": "green|john-mayer",
+    "daytona_le_mans": "le-mans|lemans",
+    "daytona_meteorite": "meteorite",
+    "daytona_platona_baguette": "baguette|platinum",
+    "daytona_zenith_porcelain": "porcelain|floating",
+    "explorer_i_albino": "albino|white|cream",
     "explorer_i_black": "black",
+    "explorer_ii_16550_cream": "cream|rail",
+    "gmt_blueberry": "blueberry",
+    "gmt_meteorite_pepsi": "meteorite",
     "gmt_pepsi": "pepsi|blue-red|blue-and-red|red-blue|red-and-blue",
+    "gmt_tiger_eye": "tiger-eye|tigereye|nipple",
     "milgauss_white": "white",
+    "op_california_dial": "california",
+    "op_tiffany_stamped": "tiffany",
+    "president_bark": "bark",
+    "president_khanjar": "khanjar|oman",
     "president_platinum_ice_blue": "ice|blue|glacier",
-    "president_white_gold_blue": "blue",
+    "president_puzzle_jigsaw": "puzzle|jigsaw",
     "president_stella": "stella",
+    "president_stone_lapis": "lapis",
+    "president_stone_malachite": "malachite",
+    "president_stone_onyx": "onyx",
+    "president_white_gold_blue": "blue",
+    "president_wood_dial": "wood|mahogany|birch|walnut|burl",
+    "sea_dweller_comex": "comex",
+    "sea_dweller_oman_khanjar": "khanjar|oman",
+    "sky_dweller_meteorite": "meteorite",
+    "sky_dweller_mint_green": "mint|green",
+    "submariner_big_crown": "big-crown|6538|6200",
+    "submariner_milsub": "milsub|military|5517",
+    "submariner_nipple_dial": "nipple",
+    "submariner_red_1680": "red-sub|red-1680|red-writing",
+    "submariner_serti": "serti",
+    "submariner_tropical_gilt": "tropical|gilt",
 }
-NO_RETAILER = ("submariner_comex",)  # mislabelled, see src/training/siglip_head.py
+NO_RETAILER = ("submariner_comex", "sea_dweller_comex")  # mislabelled, see src/training/siglip_head.py
 
 
 def spread(vectors: np.ndarray, n: int) -> list[int]:
@@ -76,6 +113,8 @@ def collect():
     keys, feats = train["keys"][clean], train["feats"][clean].astype("float32")
     site = json.loads((ROOT / "assets/variantPhotos.json").read_text(encoding="utf-8"))
     web = json.loads((ROOT / "data/variant_web/manifest.json").read_text(encoding="utf-8"))
+    rare_path = ROOT / "data/rare_web/approved.json"
+    rare_web = json.loads(rare_path.read_text(encoding="utf-8")) if rare_path.is_file() else {}
     excluded = set(json.loads(EXCLUDE.read_text())) if EXCLUDE.exists() else set()
 
     if OUT.exists():
@@ -107,6 +146,12 @@ def collect():
                 path = ROOT / "data/variant_web" / item["file"]
                 if path.exists():
                     found.append((path, f"w_{n}.jpg", item["page"], f"Photo: {item['source']}"))
+        for n, item in enumerate(rare_web.get(variant, [])):
+            path = ROOT / "data/rare_web" / item["file"]
+            if path.exists():
+                page = item.get("page", "")
+                source = item.get("source") or urlparse(page).netloc.removeprefix("www.") or "web"
+                found.append((path, f"rw_{n}.jpg", page, f"Photo: {source}"))
         if variant == "president_stella":  # checked by eye; "x_" photos count only past the dial-colour check
             folder = ROOT / "data/stella_web"
             pages = {r["file"]: r["page"] for r in csv.DictReader((folder / "manifest.csv").open(encoding="utf-8"))}
@@ -143,44 +188,80 @@ def dial_colour(file_name: str) -> str:
 
 # Require explicit source evidence for visually distinct configurations that share references.
 REFERENCE_DETAILS = {
+    "airking_dominos": r"domino",
+    "airking_explorer_dial": r"explorer",
     "cellini_moonphase_modern": r"moonphase|moon-phase",
+    "datejust_buckley": r"buckley",
     "datejust_fluted": r"fluted-bezel",
     "datejust_smooth": r"smooth(?:-bezel)?|domed-bezel",
     "datejust_champagne": r"champagne(?:-\w+){0,2}-dial",
+    "datejust_floral_motif": r"floral",
+    "datejust_linen": r"linen",
     "datejust_mop": r"mother-of-pearl|mop",
     "datejust_palm": r"palm",
+    "datejust_tapestry": r"tapestry",
+    "datejust_wide_boy": r"wide-boy|wideboy",
     "datejust_wimbledon": r"wimbledon",
+    "daytona_beach": r"beach|turquoise|chrysoprase",
     "daytona_panda": r"panda|white-dial",
     "daytona_black_dial": r"black-dial",
     "daytona_john_mayer": r"john-mayer|green-dial",
     "daytona_ice_blue": r"ice-blue|glacier-blue|blue-dial",
+    "daytona_le_mans": r"le-mans|lemans",
+    "daytona_meteorite": r"meteorite",
+    "daytona_platona_baguette": r"baguette",
+    "daytona_zenith_porcelain": r"porcelain|floating",
+    "explorer_i_albino": r"albino|white-dial|cream-dial",
     "explorer_i_black": r"black-dial",
     "explorer_ii_black": r"black-dial",
     "explorer_ii_polar": r"polar|white-dial",
+    "explorer_ii_16550_cream": r"cream|rail",
+    "gmt_blueberry": r"blueberry",
     "gmt_fat_lady": r"fat-lady|coke|red-and-black|black-and-red",
     "gmt_gold_green": r"green-dial",
+    "gmt_meteorite_pepsi": r"meteorite",
+    "gmt_tiger_eye": r"tiger-eye|tigereye|nipple",
     "milgauss_black_gv": r"black-dial",
     "milgauss_white": r"white-dial",
     "milgauss_z_blue": r"z-blue|blue-dial",
     "op_black": r"black-dial",
     "op_blue": r"(?<!turquoise-)blue-dial",
+    "op_california_dial": r"california",
     "op_celebration": r"celebration-dial",
     "op_coral_red": r"(?:coral-)?red-dial",
     "op_green": r"green-dial",
     "op_pink": r"(?:candy-)?pink-dial",
     "op_silver": r"silver-dial",
+    "op_tiffany_stamped": r"tiffany",
     "op_turquoise": r"turquoise(?:-blue)?-dial",
     "op_yellow": r"yellow-dial",
+    "president_bark": r"bark",
+    "president_khanjar": r"khanjar|oman",
     "president_platinum_ice_blue": r"ice-blue|glacier-blue|blue(?:-diamond)?-dial",
+    "president_puzzle_jigsaw": r"puzzle|jigsaw",
     "president_stella": r"stella",
+    "president_stone_lapis": r"lapis",
+    "president_stone_malachite": r"malachite",
+    "president_stone_onyx": r"onyx",
     "president_white_gold_blue": r"blue(?:-\w+){0,2}-dial",
+    "president_wood_dial": r"wood|mahogany|birch|walnut|burl",
+    "sea_dweller_comex": r"comex",
     "sea_dweller_double_red": r"double-red",
     "sea_dweller_great_white": r"black-dial",
+    "sea_dweller_oman_khanjar": r"khanjar|oman",
     "deepsea_james_cameron": r"cameron|d-blue",
+    "sky_dweller_meteorite": r"meteorite",
+    "sky_dweller_mint_green": r"mint|green-dial",
+    "submariner_big_crown": r"big-crown",
     "submariner_black_date": r"black-dial",
     "submariner_bluesy": r"bluesy|blue-dial",
+    "submariner_milsub": r"milsub|military",
+    "submariner_nipple_dial": r"nipple",
+    "submariner_red_1680": r"red-sub|red-1680",
+    "submariner_serti": r"serti",
     "submariner_smurf": r"smurf|blue-dial",
     "submariner_cookie_monster": r"cookie-monster|black-dial",
+    "submariner_tropical_gilt": r"tropical|gilt",
     "yacht_master_blue_dial": r"blue-dial",
     "yacht_master_everose_metal": r"everose|rose-gold",
     "yacht_master_yellow_gold_metal": r"yellow-gold",

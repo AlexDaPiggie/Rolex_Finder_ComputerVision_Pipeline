@@ -1,0 +1,182 @@
+{
+  "measured": "2026-12-26, 154 variants, single-photo variants scored by gallery average",
+  "how": {
+    "served": "src/evaluation/fast_served.py, with the held-out family probabilities saved by src/evaluation/reference_accuracy.py (one fit per fold)",
+    "references": "src/evaluation/reference_accuracy.py, method \"engine\"",
+    "server_ms": "median of warm requests to the live API, 4 CPU cores",
+    "attention": "occlusion heatmap of the sample photo, 16 x 16, from src/scripts/make_how_it_works_assets.py"
+  },
+  "served": {
+    "family": {
+      "real": {
+        "photos": 294,
+        "top1": 271,
+        "top3": 288
+      },
+      "land_dweller": {
+        "photos": 160,
+        "top1": 159,
+        "top3": 159
+      },
+      "sky_dweller": {
+        "photos": 471,
+        "top1": 470,
+        "top3": 470
+      }
+    },
+    "per_family": {
+      "airking": {
+        "photos": 7,
+        "top1": 6,
+        "top3": 6
+      },
+      "cellini": {
+        "photos": 6,
+        "top1": 6,
+        "top3": 6
+      },
+      "datejust": {
+        "photos": 54,
+        "top1": 46,
+        "top3": 53
+      },
+      "daytona": {
+        "photos": 40,
+        "top1": 39,
+        "top3": 39
+      },
+      "explorer": {
+        "photos": 28,
+        "top1": 27,
+        "top3": 27
+      },
+      "gmt_master": {
+        "photos": 31,
+        "top1": 31,
+        "top3": 31
+      },
+      "milgauss": {
+        "photos": 13,
+        "top1": 11,
+        "top3": 12
+      },
+      "oyster_perpetual": {
+        "photos": 15,
+        "top1": 15,
+        "top3": 15
+      },
+      "oysterquartz": {
+        "photos": 1,
+        "top1": 1,
+        "top3": 1
+      },
+      "president": {
+        "photos": 12,
+        "top1": 10,
+        "top3": 12
+      },
+      "sea_dweller": {
+        "photos": 31,
+        "top1": 28,
+        "top3": 31
+      },
+      "submariner": {
+        "photos": 45,
+        "top1": 41,
+        "top3": 44
+      },
+      "turn_o_graph": {
+        "photos": 5,
+        "top1": 4,
+        "top3": 5
+      },
+      "yacht_master": {
+        "photos": 6,
+        "top1": 6,
+        "top3": 6
+      }
+    },
+    "variant": {
+      "photos": 31,
+      "top1": 22,
+      "top3": 24,
+      "variants": 154
+    },
+    "watch_check": {
+      "watches": 925,
+      "accepted": 925,
+      "non_watches": 38,
+      "rejected": 35
+    }
+  },
+  "references": {
+    "engine": {
+      "real": {
+        "photos": 50,
+        "covered": 50,
+        "top1": 26,
+        "top3": 39,
+        "top5": 41,
+        "top10": 45
+      },
+      "shop": {
+        "photos": 87,
+        "covered": 83,
+        "top1": 48,
+        "top3": 76,
+        "top5": 79,
+        "top10": 80
+      },
+      "all": {
+        "photos": 137,
+        "covered": 133,
+        "top1": 74,
+        "top3": 115,
+        "top5": 120,
+        "top10": 125
+      }
+    },
+    "letters": {
+      "photos": 25,
+      "right": 15
+    },
+    "nickname": {
+      "photos with one": 12,
+      "right": 6,
+      "given to photos without one": 3
+    },
+    "dial_color": {
+      "real": {
+        "photos": 50,
+        "right": 41
+      },
+      "shop": {
+        "photos": 87,
+        "right": 74
+      }
+    }
+  },
+  "server_ms": {
+    "large_watch": {
+      "requests": 10,
+      "decode": 2.7,
+      "find_watch": 75.5,
+      "embed": 499.3,
+      "identify": 18.2,
+      "total": 595.1,
+      "total_min": 544.3,
+      "total_max": 696.5
+    },
+    "small_watch": {
+      "requests": 10,
+      "decode": 7.0,
+      "find_watch": 72.6,
+      "embed": 731.8,
+      "identify": 20.8,
+      "total": 865.2,
+      "total_min": 776.2,
+      "total_max": 1002.7
+    }
+  },
+  "attention": [0.064, 0.066, 0.083, 0.086, 0.09, 0.104, 0.086, 0.079, 0.097, 0.116, 0.071, 0.078, 0.078, 0.065, 0.031, 0.047, 0.051, 0.049, 0.076, 0.086, 0.095, 0.102, 0.102, 0.101, 0.108, 0.119, 0.092, 0.078, 0.091, 0.076, 0.034, 0.047, 0.089, 0.108, 0.097, 0.103, 0.122, 0.122, 0.101, 0.098, 0.1, 0.132, 0.115, 0.099, 0.118, 0.155, 0.073, 0.071, 0.083, 0.086, 0.104, 0.116, 0.097, 0.135, 0.144, 0.133, 0.15, 0.161, 0.171, 0.1, 0.101, 0.144, 0.067, 0.052, 0.085, 0.108, 0.123, 0.133, 0.142, 0.146, 0.309, 0.385, 0.287, 0.161, 0.153, 0.143, 0.145, 0.139, 0.096, 0.071, 0.085, 0.095, 0.107, 0.121, 0.139, 0.148, 0.421, 0.475, 0.492, 0.18, 0.171, 0.191, 0.16, 0.136, 0.081, 0.029, 0.088, 0.085, 0.131, 0.123, 0.141, 0.223, 1.0, 0.898, 0.95, 0.248, 0.172, 0.224, 0.201, 0.174, 0.08, 0.1, 0.07, 0.081, 0.124, 0.135, 0.162, 0.229, 0.49, 0.605, 0.568, 0.231, 0.218, 0.158, 0.162, 0.163, 0.082, 0.083, 0.092, 0.105, 0.111, 0.148, 0.149, 0.154, 0.232, 0.333, 0.27, 0.209, 0.176, 0.24, 0.227, 0.19, 0.118, 0.099, 0.056, 0.084, 0.115, 0.124, 0.143, 0.172, 0.204, 0.194, 0.196, 0.19, 0.2, 0.21, 0.184, 0.136, 0.088, 0.06, 0.079, 0.088, 0.102, 0.12, 0.147, 0.175, 0.18, 0.175, 0.179, 0.167, 0.162, 0.169, 0.178, 0.173, 0.122, 0.096, 0.041, 0.046, 0.085, 0.127, 0.133, 0.129, 0.157, 0.179, 0.177, 0.146, 0.123, 0.118, 0.129, 0.114, 0.085, 0.067, 0.055, 0.067, 0.085, 0.112, 0.117, 0.145, 0.141, 0.132, 0.136, 0.197, 0.16, 0.121, 0.121, 0.103, 0.105, 0.051, 0.059, 0.096, 0.096, 0.104, 0.114, 0.133, 0.137, 0.12, 0.127, 0.155, 0.127, 0.115, 0.119, 0.13, 0.108, 0.04, 0.046, 0.063, 0.073, 0.086, 0.121, 0.118, 0.111, 0.143, 0.109, 0.145, 0.132, 0.117, 0.136, 0.14, 0.09, 0.048, 0.053, 0.063, 0.067, 0.069, 0.085, 0.12, 0.08, 0.133, 0.099, 0.138, 0.142, 0.122, 0.124, 0.144, 0.047, 0.056]
+}

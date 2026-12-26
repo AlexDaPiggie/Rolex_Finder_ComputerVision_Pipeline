@@ -1,7 +1,8 @@
 """
 Family and variant answers from SigLIP2 image embeddings. numpy only.
 
-- Score of a variant = similarity to its reference vector (the mean of its retailer photos, or the site's photo),
+- Score of a variant = similarity to its reference vector (the mean of its retailer photos), or its average similarity
+  to its gallery photos when it has no retailer photos,
   partly to its closest gallery photos, +
   how likely a linear head finds its family (head probabilities averaged over the whole photo and a centre crop).
 - Family = the family of the best-scoring variant, so the headline and the variants listed under it cannot disagree.
@@ -31,7 +32,13 @@ GALLERY_WEIGHT, GALLERY_NEAREST = 0.25, 3
 CHECKED_PREFIX = "x_"
 # Very rare variants that look like a common one except for small dial print, which the image model cannot read.
 # They stay in the list but are never put first.
-NEVER_FIRST = ("submariner_comex",)
+NEVER_FIRST = (
+    "submariner_comex",
+    "sea_dweller_comex",
+    "sea_dweller_oman_khanjar",
+    "president_khanjar",
+    "op_tiffany_stamped",
+)
 REFERENCE_MATCHES = get_settings().assets_dir / "referencePhotoMatches.json"
 
 
@@ -79,6 +86,8 @@ class Identifier:
         self.weight, self.bias, self.scale = data["weight"], data["bias"], float(data["scale"])
         self.prototype_ids = [str(i) for i in data["prototype_ids"]]
         self.prototypes = data["prototypes"]
+        # variants whose reference vector is one site photo, not an average of retailer photos
+        self.single_photo = set(data["single_photo_ids"].tolist()) if "single_photo_ids" in data.files else set()
         self.text = dict(zip((str(i) for i in data["text_ids"]), data["text_emb"]))
         self.watch_text, self.other_text = data["watch_text"], data["other_text"]
         self.watch_threshold = float(data["watch_threshold"])
@@ -165,6 +174,10 @@ class Identifier:
                 reference[n] = vector @ query / np.linalg.norm(vector)
             else:
                 vectors = vectors[~checked]
+                # One casual photo often looks closer to a visitor's photo than a studio average does, and won too
+                # often. The average similarity to several photos is comparable with the other variants.
+                if variant in self.single_photo and len(vectors):
+                    reference[n] = (vectors @ query).mean()
             if len(vectors):
                 galleries[n] = vectors
         nearest = reference.copy()

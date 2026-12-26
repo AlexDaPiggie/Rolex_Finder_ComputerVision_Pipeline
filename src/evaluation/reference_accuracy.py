@@ -75,7 +75,7 @@ def search_pool(features: Path) -> dict:
     Extra photos that do not look like a watch front (papers, case backs, placeholders) fail the watch check and go.
     """
     check = np.load("models/siglip_head.npz")
-    ours = retailer_photos(features)
+    ours = retailer_photos(features, include_extra=False)
     names = np.array([digits(r) for r in ours["written"]])
     with np.load(features / "reference_photos.npz") as data:
         rows = data["source"] != SOURCE
