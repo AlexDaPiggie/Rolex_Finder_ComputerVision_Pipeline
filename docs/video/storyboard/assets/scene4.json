@@ -1,0 +1,1100 @@
+{
+ "000": {
+  "file": "data/realworld/test/datejust/02811950-934b-41a8-abe5-b78dd70a38ed.jpg",
+  "true": "datejust",
+  "guess": "president",
+  "sure": 0.4935,
+  "found": true,
+  "who": "Bruno Soares.",
+  "licence": "by"
+ },
+ "001": {
+  "file": "data/realworld/test/datejust/163a6e2b-b957-45d1-8017-3c4efcaaed22.jpg",
+  "true": "datejust",
+  "guess": "president",
+  "sure": 0.9866,
+  "found": true,
+  "who": "ajay_suresh",
+  "licence": "by"
+ },
+ "002": {
+  "file": "data/realworld/test/datejust/29827f0c-83c2-41d9-8f50-8fce627a79ae.jpg",
+  "true": "datejust",
+  "guess": "president",
+  "sure": 0.9714,
+  "found": true,
+  "who": "Eternalsleeper",
+  "licence": "by"
+ },
+ "003": {
+  "file": "data/realworld/test/datejust/56b32d85-b520-4a41-a5d1-87f867d93ecb.jpg",
+  "true": "datejust",
+  "guess": "president",
+  "sure": 0.9165,
+  "found": true,
+  "who": "ajay_suresh",
+  "licence": "by"
+ },
+ "004": {
+  "file": "data/realworld/test/datejust/e2c7e67f-936c-4835-bf05-3e00ec923bd4.jpg",
+  "true": "datejust",
+  "guess": "cellini",
+  "sure": 0.4873,
+  "found": true,
+  "who": "ajay_suresh",
+  "licence": "by"
+ },
+ "005": {
+  "file": "data/realworld/test/datejust/eab58dd4-7210-4c8f-9364-98e8a79c0ea1.jpg",
+  "true": "datejust",
+  "guess": "cellini",
+  "sure": 0.8932,
+  "found": true,
+  "who": "ajay_suresh",
+  "licence": "by"
+ },
+ "006": {
+  "file": "data/realworld/test/datejust/463b0b38-8fb9-4e4d-80e5-7c7630df3e31.jpg",
+  "true": "datejust",
+  "guess": "president",
+  "sure": 0.9151,
+  "found": true,
+  "who": "Remi Mathis",
+  "licence": "by-sa"
+ },
+ "007": {
+  "file": "data/realworld/test/datejust/4678d5c3-f830-40e0-84f1-687017101e81.jpg",
+  "true": "datejust",
+  "guess": "president",
+  "sure": 0.9853,
+  "found": true,
+  "who": "EMore98",
+  "licence": "by-sa"
+ },
+ "008": {
+  "file": "data/realworld/test/datejust/597a44c2-36e5-488c-b1d7-0c3d68ca5d67.jpg",
+  "true": "datejust",
+  "guess": "cellini",
+  "sure": 0.5405,
+  "found": true,
+  "who": "EMore98",
+  "licence": "by-sa"
+ },
+ "009": {
+  "file": "data/realworld/test/datejust/7d7d0231-d09c-42cb-a4b8-7bcaa5c8be4d.jpg",
+  "true": "datejust",
+  "guess": "president",
+  "sure": 0.5048,
+  "found": true,
+  "who": "Hinnerk11",
+  "licence": "by-sa"
+ },
+ "010": {
+  "file": "data/realworld/test/datejust/8e11f7a6-2c3f-4213-beca-2fbabc97e304.jpg",
+  "true": "datejust",
+  "guess": "president",
+  "sure": 0.6723,
+  "found": true,
+  "who": "StuivertjeWisselen",
+  "licence": "by-sa"
+ },
+ "011": {
+  "file": "data/realworld/test/datejust/99d5f9eb-f9a7-41cd-abb1-1fe18d451e17.jpg",
+  "true": "datejust",
+  "guess": "president",
+  "sure": 0.5975,
+  "found": true,
+  "who": "Mario A. P.",
+  "licence": "by-sa"
+ },
+ "012": {
+  "file": "data/realworld/test/datejust/9eaae35b-04f4-44e9-8db9-15ccb77dac52.jpg",
+  "true": "datejust",
+  "guess": "president",
+  "sure": 0.4729,
+  "found": true,
+  "who": "Mario A. P.",
+  "licence": "by-sa"
+ },
+ "013": {
+  "file": "data/realworld/test/datejust/b2fc72a3-c2a9-4aa2-8925-775fa90cf800.jpg",
+  "true": "datejust",
+  "guess": "oyster_perpetual",
+  "sure": 0.9873,
+  "found": true,
+  "who": "hypo.physe",
+  "licence": "by-sa"
+ },
+ "014": {
+  "file": "data/realworld/test/datejust/b5255402-829f-4fbb-a953-948e496336ec.jpg",
+  "true": "datejust",
+  "guess": "cellini",
+  "sure": 0.9686,
+  "found": true,
+  "who": "EMore98",
+  "licence": "by-sa"
+ },
+ "015": {
+  "file": "data/realworld/test/datejust/b8af6e3b-6737-4b11-a04d-099934074c65.jpg",
+  "true": "datejust",
+  "guess": "president",
+  "sure": 0.9856,
+  "found": true,
+  "who": "gabihil",
+  "licence": "by-sa"
+ },
+ "016": {
+  "file": "data/realworld/test/datejust/b941cf01-7b12-4734-a097-cc664f5719dd.jpg",
+  "true": "datejust",
+  "guess": "president",
+  "sure": 0.5645,
+  "found": true,
+  "who": "Clyde94",
+  "licence": "by-sa"
+ },
+ "017": {
+  "file": "data/realworld/test/datejust/c1e63d63-c3f9-47cd-a2c5-e2c6a61b769c.jpg",
+  "true": "datejust",
+  "guess": "president",
+  "sure": 0.5875,
+  "found": true,
+  "who": "EMore98",
+  "licence": "by-sa"
+ },
+ "018": {
+  "file": "data/realworld/test/datejust/cc0ace93-9879-4985-82f6-0e0af59ee569.jpg",
+  "true": "datejust",
+  "guess": "cellini",
+  "sure": 0.9617,
+  "found": true,
+  "who": "hypo.physe",
+  "licence": "by-sa"
+ },
+ "019": {
+  "file": "data/realworld/test/datejust/d44d7d8e-9d05-4fb2-9040-29725ff299a9.jpg",
+  "true": "datejust",
+  "guess": "president",
+  "sure": 0.9781,
+  "found": true,
+  "who": "hypo.physe",
+  "licence": "by-sa"
+ },
+ "020": {
+  "file": "data/realworld/test/datejust/dc5976dd-e189-4425-9146-25feca63559f.jpg",
+  "true": "datejust",
+  "guess": "datejust",
+  "sure": 0.9924,
+  "found": true,
+  "who": "EMore98",
+  "licence": "by-sa"
+ },
+ "021": {
+  "file": "data/realworld/test/datejust/de54cea8-88e4-4b2b-a680-3d899153fdc0.jpg",
+  "true": "datejust",
+  "guess": "datejust",
+  "sure": 0.9161,
+  "found": true,
+  "who": "Esperto Orologi at Italian Wikipedia",
+  "licence": "by-sa"
+ },
+ "022": {
+  "file": "data/commons/datejust/Rolex_Datejust_36_-_Black_Sunburst_Dial_50826887656_.jpg",
+  "true": "datejust",
+  "guess": "president",
+  "sure": 0.8579,
+  "found": true,
+  "who": "ajay_suresh",
+  "licence": "cc by 2.0"
+ },
+ "023": {
+  "file": "data/commons/datejust/Rolex_Datejust_II_116334_-_3.jpg",
+  "true": "datejust",
+  "guess": "oyster_perpetual",
+  "sure": 0.7048,
+  "found": true,
+  "who": "hypo.physe",
+  "licence": "cc by-sa 2.0"
+ },
+ "024": {
+  "file": "data/commons/datejust/DatejustII_in_showcase.jpg",
+  "true": "datejust",
+  "guess": "airking",
+  "sure": 0.546,
+  "found": true,
+  "who": "Exkalibrator",
+  "licence": "cc by-sa 3.0"
+ },
+ "025": {
+  "file": "data/commons/datejust/Rolex_Perrelet_Perrolex.jpg",
+  "true": "datejust",
+  "guess": "daytona",
+  "sure": 0.2756,
+  "found": true,
+  "who": "Espenegger",
+  "licence": "cc by-sa 3.0"
+ },
+ "026": {
+  "file": "data/commons/datejust/Rolex_Herrenuhr_Oyster_Perpetual_Datejust_mit_Turn-O-Graph_L_nette_Gold_1992_.jpg",
+  "true": "datejust",
+  "guess": "gmt_master",
+  "sure": 0.3272,
+  "found": true,
+  "who": "Norbert Pietsch Enpi48",
+  "licence": "cc by-sa 4.0"
+ },
+ "027": {
+  "file": "data/commons/datejust/Rolex_watch_ladies_Datejust_1987.jpg",
+  "true": "datejust",
+  "guess": "submariner",
+  "sure": 0.6622,
+  "found": true,
+  "who": "Jonathan Mauer",
+  "licence": "cc by-sa 4.0"
+ },
+ "028": {
+  "file": "data/commons/datejust/Rolex_Datejust.jpg",
+  "true": "datejust",
+  "guess": "turn_o_graph",
+  "sure": 0.6232,
+  "found": true,
+  "who": "Mike - Μολὼν λαβέ",
+  "licence": "cc0"
+ },
+ "029": {
+  "file": "data/commons/datejust/Rolex_Datejust_16013.jpg",
+  "true": "datejust",
+  "guess": "oyster_perpetual",
+  "sure": 0.5027,
+  "found": true,
+  "who": "anna2005",
+  "licence": "cc0"
+ },
+ "030": {
+  "file": "data/realworld/test/datejust/628b3d7e-c862-4817-96d3-1accffa14aa7.jpg",
+  "true": "datejust",
+  "guess": "oyster_perpetual",
+  "sure": 0.7089,
+  "found": true,
+  "who": "ErikaWittlieb",
+  "licence": "cc0"
+ },
+ "031": {
+  "file": "data/realworld/test/daytona/0444937e-605c-43bb-b1e1-269650c39cb7.jpg",
+  "true": "daytona",
+  "guess": "daytona",
+  "sure": 0.9987,
+  "found": true,
+  "who": "char1iej",
+  "licence": "by"
+ },
+ "032": {
+  "file": "data/realworld/test/daytona/1894a86e-3f85-4f13-8326-670dbea3c328.jpg",
+  "true": "daytona",
+  "guess": "daytona",
+  "sure": 0.7975,
+  "found": true,
+  "who": "Good_Timing",
+  "licence": "by"
+ },
+ "033": {
+  "file": "data/realworld/test/daytona/19bd92fc-bebd-4193-aa8c-53c6f90b82e0.jpg",
+  "true": "daytona",
+  "guess": "daytona",
+  "sure": 0.8251,
+  "found": true,
+  "who": "section215",
+  "licence": "by"
+ },
+ "034": {
+  "file": "data/realworld/test/daytona/3d769102-355f-4146-bd94-4cf4ebcdaee2.jpg",
+  "true": "daytona",
+  "guess": "daytona",
+  "sure": 0.9675,
+  "found": true,
+  "who": "char1iej",
+  "licence": "by"
+ },
+ "035": {
+  "file": "data/realworld/test/daytona/6a581ad3-a227-4c20-a35a-b13e19f0ba95.jpg",
+  "true": "daytona",
+  "guess": "daytona",
+  "sure": 0.9978,
+  "found": true,
+  "who": "section215",
+  "licence": "by"
+ },
+ "036": {
+  "file": "data/realworld/test/daytona/7da338dc-8f31-4cb1-a62d-8c81df91a5f3.jpg",
+  "true": "daytona",
+  "guess": "daytona",
+  "sure": 0.7796,
+  "found": true,
+  "who": "section215",
+  "licence": "by"
+ },
+ "037": {
+  "file": "data/realworld/test/daytona/8d235077-d13a-45cf-bade-93b40e74211f.jpg",
+  "true": "daytona",
+  "guess": "cellini",
+  "sure": 0.8514,
+  "found": true,
+  "who": "LOUIS",
+  "licence": "by"
+ },
+ "038": {
+  "file": "data/realworld/test/daytona/f11c3fbb-0f23-4054-b4a0-c94a2a1842c6.jpg",
+  "true": "daytona",
+  "guess": "daytona",
+  "sure": 0.6484,
+  "found": true,
+  "who": "section215",
+  "licence": "by"
+ },
+ "039": {
+  "file": "data/realworld/test/daytona/1e736ff1-5821-48f3-9f3d-6d2040fae44e.jpg",
+  "true": "daytona",
+  "guess": "daytona",
+  "sure": 0.7794,
+  "found": true,
+  "who": "Clyde94",
+  "licence": "by-sa"
+ },
+ "040": {
+  "file": "data/realworld/test/daytona/4a99b525-93f5-4847-9fc2-44d760bc052a.jpg",
+  "true": "daytona",
+  "guess": "daytona",
+  "sure": 0.9634,
+  "found": true,
+  "who": "EMore98",
+  "licence": "by-sa"
+ },
+ "041": {
+  "file": "data/realworld/test/daytona/6593c4b1-e67c-4733-aebd-ba7b42d9faee.jpg",
+  "true": "daytona",
+  "guess": "daytona",
+  "sure": 0.9294,
+  "found": true,
+  "who": "Clyde94",
+  "licence": "by-sa"
+ },
+ "042": {
+  "file": "data/realworld/test/daytona/722d61eb-6a9a-4b83-b561-db102068d0c7.jpg",
+  "true": "daytona",
+  "guess": "daytona",
+  "sure": 0.974,
+  "found": true,
+  "who": "EMore98",
+  "licence": "by-sa"
+ },
+ "043": {
+  "file": "data/realworld/test/daytona/914d8894-0568-48c0-a20a-530fb1bbad49.jpg",
+  "true": "daytona",
+  "guess": "daytona",
+  "sure": 0.9699,
+  "found": true,
+  "who": "Oliya828",
+  "licence": "by-sa"
+ },
+ "044": {
+  "file": "data/realworld/test/daytona/de1a38fe-26a1-4d85-8048-4166d423d8b5.jpg",
+  "true": "daytona",
+  "guess": "daytona",
+  "sure": 0.5097,
+  "found": true,
+  "who": "EMore98",
+  "licence": "by-sa"
+ },
+ "045": {
+  "file": "data/commons/daytona/Detailed_view_on_chronograph_pushers_and_crown_of_a_Rolex_Daytona_Black_and_diamonds_cropped_.jpg",
+  "true": "daytona",
+  "guess": "daytona",
+  "sure": 0.7113,
+  "found": true,
+  "who": "Thomas Quine",
+  "licence": "cc by 2.0"
+ },
+ "046": {
+  "file": "data/commons/daytona/Rolex_Cosmograph_Daytona.jpg",
+  "true": "daytona",
+  "guess": "daytona",
+  "sure": 0.9897,
+  "found": true,
+  "who": "Matt C",
+  "licence": "cc by 2.0"
+ },
+ "047": {
+  "file": "data/commons/daytona/Daytona_16528.jpg",
+  "true": "daytona",
+  "guess": "daytona",
+  "sure": 0.9994,
+  "found": true,
+  "who": "Alesili",
+  "licence": "cc by-sa 3.0"
+ },
+ "048": {
+  "file": "data/commons/daytona/Detail_of_Rolex_Daytona.jpg",
+  "true": "daytona",
+  "guess": "cellini",
+  "sure": 0.6108,
+  "found": true,
+  "who": "Alesili",
+  "licence": "cc by-sa 3.0"
+ },
+ "049": {
+  "file": "data/commons/daytona/Detailed_view_of_Rolex_Daytona_chronograph_watch_and_watchstrap.jpg",
+  "true": "daytona",
+  "guess": "airking",
+  "sure": 0.7852,
+  "found": true,
+  "who": "Alesili",
+  "licence": "cc by-sa 3.0"
+ },
+ "050": {
+  "file": "data/commons/daytona/Detailed_view_on_chronograph_pushers_and_crown_of_wristwatch_Rolex_Daytona_cropped_.jpg",
+  "true": "daytona",
+  "guess": "cellini",
+  "sure": 0.8511,
+  "found": true,
+  "who": "Alesili",
+  "licence": "cc by-sa 3.0"
+ },
+ "051": {
+  "file": "data/commons/daytona/RolexDaytona.jpg",
+  "true": "daytona",
+  "guess": "daytona",
+  "sure": 0.5526,
+  "found": true,
+  "who": "",
+  "licence": "cc by-sa 3.0"
+ },
+ "052": {
+  "file": "data/commons/daytona/Rolex_Daytona_Cosmograph.jpg",
+  "true": "daytona",
+  "guess": "daytona",
+  "sure": 0.9987,
+  "found": true,
+  "who": "WALLI1912 at German Wikipedia",
+  "licence": "cc by-sa 3.0"
+ },
+ "053": {
+  "file": "data/commons/daytona/Rolex_Cosmograph_Daytona_Panda.jpg",
+  "true": "daytona",
+  "guess": "daytona",
+  "sure": 0.9998,
+  "found": true,
+  "who": "Shuntfield",
+  "licence": "cc by-sa 4.0"
+ },
+ "054": {
+  "file": "data/commons/daytona/Rolex_Le_Mans_Daytona_126528LN.jpg",
+  "true": "daytona",
+  "guess": "daytona",
+  "sure": 0.8938,
+  "found": true,
+  "who": "Verygoodlord",
+  "licence": "cc by-sa 4.0"
+ },
+ "055": {
+  "file": "data/commons/daytona/Cosmo.jpg",
+  "true": "daytona",
+  "guess": "daytona",
+  "sure": 0.9422,
+  "found": true,
+  "who": "Rastapopoulos at English Wikipedia",
+  "licence": "public domain"
+ },
+ "056": {
+  "file": "data/commons/daytona/Daytona116509.jpg",
+  "true": "daytona",
+  "guess": "daytona",
+  "sure": 0.997,
+  "found": true,
+  "who": "Sealobo at English Wikipedia",
+  "licence": "public domain"
+ },
+ "057": {
+  "file": "data/commons/daytona/Illegally_copied_wristwatch_which_shall_look_like_Rolex_Daytona.jpg",
+  "true": "daytona",
+  "guess": "cellini",
+  "sure": 0.8149,
+  "found": true,
+  "who": "en:user:Gdead",
+  "licence": "public domain"
+ },
+ "058": {
+  "file": "data/realworld/test/explorer/1404760c-3918-4922-9f2d-bee3ee3fab22.jpg",
+  "true": "explorer",
+  "guess": "turn_o_graph",
+  "sure": 0.7907,
+  "found": true,
+  "who": "section215",
+  "licence": "by"
+ },
+ "059": {
+  "file": "data/realworld/test/explorer/1d64f2a8-e401-4dd0-8409-da8b77e0a5c3.jpg",
+  "true": "explorer",
+  "guess": "airking",
+  "sure": 0.7017,
+  "found": true,
+  "who": "Mario A. P.",
+  "licence": "by-sa"
+ },
+ "060": {
+  "file": "data/realworld/test/explorer/395b950d-0d5c-4a52-8e98-18fccc439938.jpg",
+  "true": "explorer",
+  "guess": "airking",
+  "sure": 0.3523,
+  "found": true,
+  "who": "Mario A. P.",
+  "licence": "by-sa"
+ },
+ "061": {
+  "file": "data/realworld/test/explorer/71b54c2c-09c9-458e-b9e5-2a6207b4fec9.jpg",
+  "true": "explorer",
+  "guess": "airking",
+  "sure": 0.6366,
+  "found": true,
+  "who": "Mario A. P.",
+  "licence": "by-sa"
+ },
+ "062": {
+  "file": "data/realworld/test/explorer/843dcceb-ca15-43e7-a5f0-9c6d2425c152.jpg",
+  "true": "explorer",
+  "guess": "cellini",
+  "sure": 0.9432,
+  "found": true,
+  "who": "Mario A. P.",
+  "licence": "by-sa"
+ },
+ "063": {
+  "file": "data/realworld/test/explorer/bc79605e-6235-44dd-b5a2-baec5833398b.jpg",
+  "true": "explorer",
+  "guess": "cellini",
+  "sure": 0.9642,
+  "found": true,
+  "who": "Mario A. P. from San Sebastian, Spain",
+  "licence": "by-sa"
+ },
+ "064": {
+  "file": "data/commons/explorer/Rolex_Explorer_2.jpg",
+  "true": "explorer",
+  "guess": "explorer",
+  "sure": 0.4769,
+  "found": true,
+  "who": "TheMonster17",
+  "licence": "cc by-sa 4.0"
+ },
+ "065": {
+  "file": "data/commons/explorer/Rolex_Explorer_II_del_1972_ref._1655_ribattezzato_Freccione_.jpg",
+  "true": "explorer",
+  "guess": "explorer",
+  "sure": 0.8166,
+  "found": true,
+  "who": "Clyde94",
+  "licence": "cc by-sa 4.0"
+ },
+ "066": {
+  "file": "data/commons/explorer/Rolex_Explorer_II_edited_.jpg",
+  "true": "explorer",
+  "guess": "cellini",
+  "sure": 0.7593,
+  "found": true,
+  "who": "File:Rolex Explorer 2.JPG: TheMonster17\nderivative work: Pittigrilli",
+  "licence": "cc by-sa 4.0"
+ },
+ "067": {
+  "file": "data/commons/explorer/Rolex_Explorer_II_ref._16550_Pannone_met_anni_Ottanta.jpg",
+  "true": "explorer",
+  "guess": "explorer",
+  "sure": 1.0,
+  "found": true,
+  "who": "EMore98",
+  "licence": "cc by-sa 4.0"
+ },
+ "068": {
+  "file": "data/commons/explorer/Rolex_Explorer_ref._5500_con_quadrante_Gilt.jpg",
+  "true": "explorer",
+  "guess": "oysterquartz",
+  "sure": 0.5183,
+  "found": true,
+  "who": "EMore98",
+  "licence": "cc by-sa 4.0"
+ },
+ "069": {
+  "file": "data/commons/explorer/Rolex_Oyster_Perpetual_Explorer_Ref._114270_Cal._3130.jpg",
+  "true": "explorer",
+  "guess": "submariner",
+  "sure": 0.2297,
+  "found": true,
+  "who": "Max3351",
+  "licence": "cc by-sa 4.0"
+ },
+ "070": {
+  "file": "data/commons/explorer/Rolex_Oyster_Perpetual_ref._116000_con_quadrante_Explorer.jpg",
+  "true": "explorer",
+  "guess": "cellini",
+  "sure": 0.7062,
+  "found": true,
+  "who": "EMore98",
+  "licence": "cc by-sa 4.0"
+ },
+ "071": {
+  "file": "data/realworld/test/gmt_master/870da725-61e9-4316-b9af-374df73ac3f0.jpg",
+  "true": "gmt_master",
+  "guess": "gmt_master",
+  "sure": 0.976,
+  "found": true,
+  "who": "Michael de Silva (bsodmike.com)",
+  "licence": "by"
+ },
+ "072": {
+  "file": "data/realworld/test/gmt_master/187d658c-9bab-4781-8d99-451ee50fc618.jpg",
+  "true": "gmt_master",
+  "guess": "gmt_master",
+  "sure": 0.9604,
+  "found": true,
+  "who": "EMore98",
+  "licence": "by-sa"
+ },
+ "073": {
+  "file": "data/realworld/test/gmt_master/3406ccb4-be31-44a1-a1ef-32b675df1c66.jpg",
+  "true": "gmt_master",
+  "guess": "gmt_master",
+  "sure": 0.996,
+  "found": true,
+  "who": "EMore98",
+  "licence": "by-sa"
+ },
+ "074": {
+  "file": "data/realworld/test/gmt_master/3761d67c-b15e-4ad3-a1db-376929fae725.jpg",
+  "true": "gmt_master",
+  "guess": "gmt_master",
+  "sure": 0.9785,
+  "found": true,
+  "who": "Museo del Bicentenario",
+  "licence": "by-sa"
+ },
+ "075": {
+  "file": "data/realworld/test/gmt_master/4984cb6f-d9e6-4909-a768-4c2570a7eb19.jpg",
+  "true": "gmt_master",
+  "guess": "cellini",
+  "sure": 0.4719,
+  "found": true,
+  "who": "EMore98",
+  "licence": "by-sa"
+ },
+ "076": {
+  "file": "data/realworld/test/gmt_master/5327b95d-ab29-4de0-96e3-962a78174df5.jpg",
+  "true": "gmt_master",
+  "guess": "cellini",
+  "sure": 0.9185,
+  "found": true,
+  "who": "jikatu",
+  "licence": "by-sa"
+ },
+ "077": {
+  "file": "data/realworld/test/gmt_master/c83b9c5e-1186-4509-b874-978c63449b1b.jpg",
+  "true": "gmt_master",
+  "guess": "gmt_master",
+  "sure": 0.4613,
+  "found": true,
+  "who": "Juho Eskelä",
+  "licence": "by-sa"
+ },
+ "078": {
+  "file": "data/commons/gmt_master/Rolex_GMT_Master_II_4657617812_.jpg",
+  "true": "gmt_master",
+  "guess": "gmt_master",
+  "sure": 0.9986,
+  "found": true,
+  "who": "Håkan Dahlström from Malmö, Sweden",
+  "licence": "cc by 2.0"
+ },
+ "079": {
+  "file": "data/commons/gmt_master/Museo_del_Bicentenario_-_Reloj_de_Carlos_Menem_Jr..jpg",
+  "true": "gmt_master",
+  "guess": "gmt_master",
+  "sure": 0.8997,
+  "found": true,
+  "who": "Museo del Bicentenario",
+  "licence": "cc by-sa 3.0"
+ },
+ "080": {
+  "file": "data/commons/gmt_master/Manual-winding_wristwatch.jpg",
+  "true": "gmt_master",
+  "guess": "cellini",
+  "sure": 0.6777,
+  "found": true,
+  "who": "David M. 1963",
+  "licence": "cc by-sa 4.0"
+ },
+ "081": {
+  "file": "data/commons/gmt_master/Rolex_GMT-Master_ref._1675_con_quadrante_sottolineato_e_spallette_proteggi_corona_a_punta._Anni_Sessanta..jpg",
+  "true": "gmt_master",
+  "guess": "daytona",
+  "sure": 0.8876,
+  "found": true,
+  "who": "EMore98",
+  "licence": "cc by-sa 4.0"
+ },
+ "082": {
+  "file": "data/commons/gmt_master/Rolex_GMT_Master_II_-_16710_without_background_.jpg",
+  "true": "gmt_master",
+  "guess": "gmt_master",
+  "sure": 0.9945,
+  "found": true,
+  "who": "File:Rolex GMT Master II - 16710 in it sitting on top of the box.jpg: Peter WILSON\nderivative work: Pittigrilli",
+  "licence": "cc by-sa 4.0"
+ },
+ "083": {
+  "file": "data/commons/gmt_master/Rolex_GMT_Master_II_-_16710_without_background_cropped_to_casing_.jpg",
+  "true": "gmt_master",
+  "guess": "gmt_master",
+  "sure": 0.9984,
+  "found": true,
+  "who": "File:Rolex GMT Master II - 16710 in it sitting on top of the box.jpg: Peter WILSON\nderivative work: Pittigrilli",
+  "licence": "cc by-sa 4.0"
+ },
+ "084": {
+  "file": "data/commons/gmt_master/Rolex_GMT_Master_II_Pepsi.jpg",
+  "true": "gmt_master",
+  "guess": "gmt_master",
+  "sure": 0.9603,
+  "found": true,
+  "who": "OpaleHorse",
+  "licence": "cc by-sa 4.0"
+ },
+ "085": {
+  "file": "data/commons/gmt_master/Rolex_GMT_Master_II_ref._16710T.jpg",
+  "true": "gmt_master",
+  "guess": "gmt_master",
+  "sure": 0.978,
+  "found": true,
+  "who": "EMore98",
+  "licence": "cc by-sa 4.0"
+ },
+ "086": {
+  "file": "data/commons/gmt_master/Rolex_GMT_Master_I_anni_80.jpg",
+  "true": "gmt_master",
+  "guess": "gmt_master",
+  "sure": 0.9962,
+  "found": true,
+  "who": "Clyde94",
+  "licence": "cc by-sa 4.0"
+ },
+ "087": {
+  "file": "data/commons/gmt_master/Rolex_GMT_sergiosili.jpg",
+  "true": "gmt_master",
+  "guess": "gmt_master",
+  "sure": 0.7891,
+  "found": true,
+  "who": "Alesili",
+  "licence": "cc by-sa 4.0"
+ },
+ "088": {
+  "file": "data/commons/gmt_master/Rolex_Submariner_and_GMT_Master_II.jpg",
+  "true": "gmt_master",
+  "guess": "gmt_master",
+  "sure": 0.876,
+  "found": true,
+  "who": "OpaleHorse",
+  "licence": "cc by-sa 4.0"
+ },
+ "089": {
+  "file": "data/realworld/test/gmt_master/50330275-2a1d-4780-8f87-5535090457be.jpg",
+  "true": "gmt_master",
+  "guess": "gmt_master",
+  "sure": 0.9987,
+  "found": true,
+  "who": "physician1977",
+  "licence": "cc0"
+ },
+ "090": {
+  "file": "data/commons/gmt_master/Rolex_GMT_Master_II_116710BLNR_Batman.jpg",
+  "true": "gmt_master",
+  "guess": "gmt_master",
+  "sure": 0.6391,
+  "found": true,
+  "who": "gabihil",
+  "licence": "public domain"
+ },
+ "091": {
+  "file": "data/realworld/test/sea_dweller/29c4abf2-6dd9-42ea-99dc-16d74777d7a3.jpg",
+  "true": "sea_dweller",
+  "guess": "sea_dweller",
+  "sure": 0.9969,
+  "found": true,
+  "who": "Johntorcasio",
+  "licence": "by"
+ },
+ "092": {
+  "file": "data/realworld/test/sea_dweller/3f8b6b33-5c00-4974-ac16-c7c70b915bcd.jpg",
+  "true": "sea_dweller",
+  "guess": "sea_dweller",
+  "sure": 0.9762,
+  "found": true,
+  "who": "section215",
+  "licence": "by"
+ },
+ "093": {
+  "file": "data/realworld/test/sea_dweller/a544069b-44db-4717-82e6-8b47db8542e1.jpg",
+  "true": "sea_dweller",
+  "guess": "sea_dweller",
+  "sure": 0.9986,
+  "found": true,
+  "who": "WatchReviewBlog",
+  "licence": "by"
+ },
+ "094": {
+  "file": "data/realworld/test/sea_dweller/25df8112-ebde-429d-a1f0-d4f9ff2e2763.jpg",
+  "true": "sea_dweller",
+  "guess": "sea_dweller",
+  "sure": 0.9991,
+  "found": true,
+  "who": "John Torcasio",
+  "licence": "by-sa"
+ },
+ "095": {
+  "file": "data/realworld/test/sea_dweller/319ae439-a8be-4698-a390-9bbbdde024f9.jpg",
+  "true": "sea_dweller",
+  "guess": "cellini",
+  "sure": 0.4253,
+  "found": true,
+  "who": "Marc Jacob",
+  "licence": "by-sa"
+ },
+ "096": {
+  "file": "data/realworld/test/sea_dweller/634b9cdf-30d5-4c63-9ba8-cba71773a273.jpg",
+  "true": "sea_dweller",
+  "guess": "sea_dweller",
+  "sure": 0.8554,
+  "found": true,
+  "who": "Original uploader was Rruegger at en.wikipedia",
+  "licence": "by-sa"
+ },
+ "097": {
+  "file": "data/realworld/test/sea_dweller/6a36e625-ab29-4121-ac9e-596773193f7a.jpg",
+  "true": "sea_dweller",
+  "guess": "sea_dweller",
+  "sure": 0.9994,
+  "found": true,
+  "who": "EMore98",
+  "licence": "by-sa"
+ },
+ "098": {
+  "file": "data/realworld/test/sea_dweller/86478630-88c1-4057-aec8-fa5a0674ea1f.jpg",
+  "true": "sea_dweller",
+  "guess": "sea_dweller",
+  "sure": 0.9966,
+  "found": true,
+  "who": "Johntorcasio",
+  "licence": "by-sa"
+ },
+ "099": {
+  "file": "data/realworld/test/sea_dweller/ab44cefe-86dc-4d0b-ac0a-3fff3ca05f8f.jpg",
+  "true": "sea_dweller",
+  "guess": "submariner",
+  "sure": 0.3905,
+  "found": true,
+  "who": "Verygoodlord",
+  "licence": "by-sa"
+ },
+ "100": {
+  "file": "data/realworld/test/sea_dweller/e848de9b-194d-454b-bbdb-417d8bff43ec.jpg",
+  "true": "sea_dweller",
+  "guess": "submariner",
+  "sure": 0.2346,
+  "found": true,
+  "who": "Hyperbaric John",
+  "licence": "by-sa"
+ },
+ "101": {
+  "file": "data/commons/sea_dweller/Rolex_Deepsea_Sea-Dweller_116660_Blue_Dial_James_Cameron_.jpg",
+  "true": "sea_dweller",
+  "guess": "sea_dweller",
+  "sure": 0.9269,
+  "found": true,
+  "who": "amh1988",
+  "licence": "cc0"
+ },
+ "102": {
+  "file": "data/commons/sea_dweller/Rolex_Deepsea_Sea-Dweller_116660_Blue_Dial_James_Cameron_cropped_and_turned_.jpg",
+  "true": "sea_dweller",
+  "guess": "sea_dweller",
+  "sure": 0.9998,
+  "found": true,
+  "who": "amh1988",
+  "licence": "cc0"
+ },
+ "103": {
+  "file": "data/commons/sea_dweller/Rolex_Deepsea_Sea-Dweller_116660_Blue_Dial_James_Cameron_without_background_upright_.jpg",
+  "true": "sea_dweller",
+  "guess": "sea_dweller",
+  "sure": 0.9983,
+  "found": true,
+  "who": "File:Rolex Deepsea Sea-Dweller 116660 Blue Dial 'James Cameron'.jpg: amh1988\nderivative work: Pittigrilli",
+  "licence": "cc0"
+ },
+ "104": {
+  "file": "data/realworld/test/submariner/c57b25ca-dde9-4da6-a375-addc56911a82.jpg",
+  "true": "submariner",
+  "guess": "submariner",
+  "sure": 0.7077,
+  "found": true,
+  "who": "foeoc kannilc",
+  "licence": "by"
+ },
+ "105": {
+  "file": "data/realworld/test/submariner/da73750f-f1ef-4ab1-afc0-acab996c12fe.jpg",
+  "true": "submariner",
+  "guess": "yacht_master",
+  "sure": 0.6374,
+  "found": true,
+  "who": "section215",
+  "licence": "by"
+ },
+ "106": {
+  "file": "data/realworld/test/submariner/dd37f401-2079-4501-b391-26c2a7d512ab.jpg",
+  "true": "submariner",
+  "guess": "cellini",
+  "sure": 0.8929,
+  "found": true,
+  "who": "KathaarianLifeCode",
+  "licence": "by"
+ },
+ "107": {
+  "file": "data/realworld/test/submariner/f1d046e6-c247-44c2-bfab-e5988a73b753.jpg",
+  "true": "submariner",
+  "guess": "cellini",
+  "sure": 0.955,
+  "found": true,
+  "who": "-mtnoxx-",
+  "licence": "by"
+ },
+ "108": {
+  "file": "data/realworld/test/submariner/0633b397-1e71-49d3-a41d-bc8a4a51480b.jpg",
+  "true": "submariner",
+  "guess": "submariner",
+  "sure": 0.9895,
+  "found": true,
+  "who": "EMore98",
+  "licence": "by-sa"
+ },
+ "109": {
+  "file": "data/realworld/test/submariner/066223a6-41a6-43d7-afa8-8e74e82e81fd.jpg",
+  "true": "submariner",
+  "guess": "oyster_perpetual",
+  "sure": 0.5569,
+  "found": true,
+  "who": "Clyde94",
+  "licence": "by-sa"
+ },
+ "110": {
+  "file": "data/realworld/test/submariner/24e5c3dd-9023-476b-a885-67d7e42f913f.jpg",
+  "true": "submariner",
+  "guess": "cellini",
+  "sure": 0.454,
+  "found": true,
+  "who": "toufeeq",
+  "licence": "by-sa"
+ },
+ "111": {
+  "file": "data/realworld/test/submariner/38a5e746-00b3-4970-93d1-458521dbb626.jpg",
+  "true": "submariner",
+  "guess": "cellini",
+  "sure": 0.477,
+  "found": true,
+  "who": "GuySie",
+  "licence": "by-sa"
+ },
+ "112": {
+  "file": "data/realworld/test/submariner/4b9f7e3b-7281-4495-b762-684867c9ae1c.jpg",
+  "true": "submariner",
+  "guess": "submariner",
+  "sure": 0.8921,
+  "found": true,
+  "who": "EMore98",
+  "licence": "by-sa"
+ },
+ "113": {
+  "file": "data/realworld/test/submariner/5eedb994-8669-4f72-abd9-dbb1d7b7a398.jpg",
+  "true": "submariner",
+  "guess": "cellini",
+  "sure": 0.7787,
+  "found": true,
+  "who": "jikatu",
+  "licence": "by-sa"
+ },
+ "114": {
+  "file": "data/realworld/test/submariner/6054d1e5-2bed-4971-bc62-7b7bc014b9c3.jpg",
+  "true": "submariner",
+  "guess": "cellini",
+  "sure": 0.9419,
+  "found": true,
+  "who": "toufeeq",
+  "licence": "by-sa"
+ },
+ "115": {
+  "file": "data/realworld/test/submariner/67382677-9d41-431c-ad83-1fb0d79a5511.jpg",
+  "true": "submariner",
+  "guess": "cellini",
+  "sure": 0.6144,
+  "found": true,
+  "who": "GuySie",
+  "licence": "by-sa"
+ },
+ "116": {
+  "file": "data/realworld/test/submariner/7ce4f92f-7aad-422c-9f8f-cd78fe50843a.jpg",
+  "true": "submariner",
+  "guess": "submariner",
+  "sure": 0.6767,
+  "found": true,
+  "who": "Clyde94",
+  "licence": "by-sa"
+ },
+ "117": {
+  "file": "data/realworld/test/submariner/8dcff8b4-85ce-45a3-91e5-12dfb1170fee.jpg",
+  "true": "submariner",
+  "guess": "cellini",
+  "sure": 0.9401,
+  "found": true,
+  "who": "GuySie",
+  "licence": "by-sa"
+ },
+ "118": {
+  "file": "data/realworld/test/submariner/c39be223-8f5f-49e7-b1f9-43756e6f2c08.jpg",
+  "true": "submariner",
+  "guess": "submariner",
+  "sure": 0.9618,
+  "found": true,
+  "who": "Dr.K. (talk) 17:56, 28 January 2007 (UTC)",
+  "licence": "by-sa"
+ },
+ "119": {
+  "file": "data/realworld/test/submariner/e930f08f-3e3a-4be3-b2d7-3fd47a602e52.jpg",
+  "true": "submariner",
+  "guess": "submariner",
+  "sure": 0.9652,
+  "found": true,
+  "who": "Dr.K.",
+  "licence": "by-sa"
+ },
+ "120": {
+  "file": "data/realworld/test/submariner/165fd44a-1ea7-4b20-96c0-bbb194246436.jpg",
+  "true": "submariner",
+  "guess": "cellini",
+  "sure": 0.5876,
+  "found": true,
+  "who": "Francis Flinch",
+  "licence": "cc0"
+ },
+ "121": {
+  "file": "data/realworld/test/submariner/afab1db5-0f8d-4e07-91e4-c63d0a68ec8a.jpg",
+  "true": "submariner",
+  "guess": "submariner",
+  "sure": 0.9695,
+  "found": true,
+  "who": "Mathious Ier",
+  "licence": "cc0"
+ }
+}
