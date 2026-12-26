@@ -1,0 +1,652 @@
+[
+{
+"img": "pts/000.jpg",
+"family": "daytona",
+"credit": "char1iej, by",
+"xyz": [
+0.019999999552965164,
+-0.303600013256073,
+-0.18029999732971191
+]
+},
+{
+"img": "pts/001.jpg",
+"family": "daytona",
+"credit": "Good_Timing, by",
+"xyz": [
+-0.017799999564886093,
+-0.05959999933838844,
+0.10689999908208847
+]
+},
+{
+"img": "pts/002.jpg",
+"family": "daytona",
+"credit": "section215, by",
+"xyz": [
+0.03720000013709068,
+-0.06859999895095825,
+0.22030000388622284
+]
+},
+{
+"img": "pts/003.jpg",
+"family": "daytona",
+"credit": "Clyde94, by-sa",
+"xyz": [
+-0.008999999612569809,
+-0.17839999496936798,
+0.038600001484155655
+]
+},
+{
+"img": "pts/004.jpg",
+"family": "daytona",
+"credit": "char1iej, by",
+"xyz": [
+0.042500000447034836,
+-0.24459999799728394,
+-0.11089999973773956
+]
+},
+{
+"img": "pts/005.jpg",
+"family": "daytona",
+"credit": "EMore98, by-sa",
+"xyz": [
+0.029899999499320984,
+-0.1509999930858612,
+0.061799999326467514
+]
+},
+{
+"img": "pts/006.jpg",
+"family": "daytona",
+"credit": "Clyde94, by-sa",
+"xyz": [
+-0.005799999926239252,
+-0.22020000219345093,
+-0.009800000116229057
+]
+},
+{
+"img": "pts/007.jpg",
+"family": "daytona",
+"credit": "section215, by",
+"xyz": [
+-0.0608999989926815,
+0.06539999693632126,
+0.1728000044822693
+]
+},
+{
+"img": "pts/008.jpg",
+"family": "daytona",
+"credit": "EMore98, by-sa",
+"xyz": [
+0.04500000178813934,
+-0.303600013256073,
+-0.12210000306367874
+]
+},
+{
+"img": "pts/009.jpg",
+"family": "daytona",
+"credit": "section215, by",
+"xyz": [
+0.030400000512599945,
+-0.00430000014603138,
+0.19339999556541443
+]
+},
+{
+"img": "pts/010.jpg",
+"family": "daytona",
+"credit": "LOUIS, by",
+"xyz": [
+0.06809999793767929,
+-0.09690000116825104,
+0.24709999561309814
+]
+},
+{
+"img": "pts/011.jpg",
+"family": "daytona",
+"credit": "Oliya828, by-sa",
+"xyz": [
+0.01769999973475933,
+0.026499999687075615,
+0.05810000002384186
+]
+},
+{
+"img": "pts/012.jpg",
+"family": "daytona",
+"credit": "Rastapopoulos at English Wikipedia, public domain",
+"xyz": [
+0.07119999825954437,
+-0.20800000429153442,
+0.10220000147819519
+]
+},
+{
+"img": "pts/013.jpg",
+"family": "daytona",
+"credit": "Sealobo at English Wikipedia, public domain",
+"xyz": [
+-0.016300000250339508,
+-0.06949999928474426,
+0.16609999537467957
+]
+},
+{
+"img": "pts/014.jpg",
+"family": "daytona",
+"credit": "Alesili, cc by-sa 3.0",
+"xyz": [
+0.0035000001080334187,
+-0.27469998598098755,
+-0.18649999797344208
+]
+},
+{
+"img": "pts/015.jpg",
+"family": "daytona",
+"credit": "Alesili, cc by-sa 3.0",
+"xyz": [
+0.07620000094175339,
+-0.13850000500679016,
+-0.051500000059604645
+]
+},
+{
+"img": "pts/016.jpg",
+"family": "daytona",
+"credit": "Alesili, cc by-sa 3.0",
+"xyz": [
+0.009399999864399433,
+-0.16429999470710754,
+-0.01979999989271164
+]
+},
+{
+"img": "pts/017.jpg",
+"family": "daytona",
+"credit": "Thomas Quine, cc by 2.0",
+"xyz": [
+0.13950000703334808,
+-0.2485000044107437,
+0.05909999832510948
+]
+},
+{
+"img": "pts/018.jpg",
+"family": "daytona",
+"credit": "Alesili, cc by-sa 3.0",
+"xyz": [
+0.06769999861717224,
+-0.21220000088214874,
+-0.06430000066757202
+]
+},
+{
+"img": "pts/019.jpg",
+"family": "daytona",
+"credit": "en:user:Gdead, public domain",
+"xyz": [
+0.0031999999191612005,
+-0.16599999368190765,
+0.09449999779462814
+]
+},
+{
+"img": "pts/020.jpg",
+"family": "daytona",
+"credit": "EMore98, cc by-sa 4.0",
+"xyz": [
+0.03550000116229057,
+-0.16050000488758087,
+0.16979999840259552
+]
+},
+{
+"img": "pts/021.jpg",
+"family": "daytona",
+"credit": ", cc by-sa 3.0",
+"xyz": [
+0.013000000268220901,
+-0.17399999499320984,
+0.06599999964237213
+]
+},
+{
+"img": "pts/022.jpg",
+"family": "daytona",
+"credit": "Matt C, cc by 2.0",
+"xyz": [
+-0.014299999922513962,
+-0.19840000569820404,
+-0.10679999738931656
+]
+},
+{
+"img": "pts/023.jpg",
+"family": "daytona",
+"credit": "Shuntfield, cc by-sa 4.0",
+"xyz": [
+0.00930000003427267,
+-0.22689999639987946,
+0.04769999906420708
+]
+},
+{
+"img": "pts/024.jpg",
+"family": "daytona",
+"credit": "WALLI1912 at German Wikipedia, cc by-sa 3.0",
+"xyz": [
+-0.056699998676776886,
+-0.24199999868869781,
+-0.07320000231266022
+]
+},
+{
+"img": "pts/025.jpg",
+"family": "daytona",
+"credit": "EMore98, cc by-sa 4.0",
+"xyz": [
+0.06360000371932983,
+-0.30309998989105225,
+0.005799999926239252
+]
+},
+{
+"img": "pts/026.jpg",
+"family": "daytona",
+"credit": "Verygoodlord, cc by-sa 4.0",
+"xyz": [
+0.006500000134110451,
+-0.2070000022649765,
+0.12780000269412994
+]
+},
+{
+"img": "pts/027.jpg",
+"family": "daytona",
+"credit": "section215, by",
+"xyz": [
+0.04149999842047691,
+-0.02930000051856041,
+0.16120000183582306
+]
+},
+{
+"img": "pts/028.jpg",
+"family": "sea_dweller",
+"credit": "John Torcasio, by-sa",
+"xyz": [
+-0.04650000110268593,
+0.1071000024676323,
+-0.1467999964952469
+]
+},
+{
+"img": "pts/029.jpg",
+"family": "sea_dweller",
+"credit": "Johntorcasio, by",
+"xyz": [
+-0.07090000063180923,
+0.14920000731945038,
+-0.053300000727176666
+]
+},
+{
+"img": "pts/030.jpg",
+"family": "sea_dweller",
+"credit": "amh1988, cc0",
+"xyz": [
+-0.059700001031160355,
+0.2669000029563904,
+-0.030899999663233757
+]
+},
+{
+"img": "pts/031.jpg",
+"family": "sea_dweller",
+"credit": "section215, by",
+"xyz": [
+-0.033900000154972076,
+0.13490000367164612,
+-0.07739999890327454
+]
+},
+{
+"img": "pts/032.jpg",
+"family": "sea_dweller",
+"credit": "Original uploader was Rruegger at en.wikipedia, by-sa",
+"xyz": [
+-0.045899998396635056,
+0.2743000090122223,
+-0.01549999974668026
+]
+},
+{
+"img": "pts/033.jpg",
+"family": "sea_dweller",
+"credit": "EMore98, by-sa",
+"xyz": [
+-0.050599999725818634,
+0.17229999601840973,
+-0.065700002014637
+]
+},
+{
+"img": "pts/034.jpg",
+"family": "sea_dweller",
+"credit": "Johntorcasio, by-sa",
+"xyz": [
+-0.03480000048875809,
+0.14569999277591705,
+-0.026100000366568565
+]
+},
+{
+"img": "pts/035.jpg",
+"family": "sea_dweller",
+"credit": "Marc Jacob, cc by-sa 4.0",
+"xyz": [
+0.005200000014156103,
+-0.08479999750852585,
+-0.17669999599456787
+]
+},
+{
+"img": "pts/036.jpg",
+"family": "sea_dweller",
+"credit": "Verygoodlord, cc by-sa 4.0",
+"xyz": [
+-0.04580000042915344,
+0.10589999705553055,
+-0.12839999794960022
+]
+},
+{
+"img": "pts/037.jpg",
+"family": "sea_dweller",
+"credit": "Johntorcasio, cc by 4.0",
+"xyz": [
+-0.07699999958276749,
+0.14550000429153442,
+-0.05009999871253967
+]
+},
+{
+"img": "pts/038.jpg",
+"family": "sea_dweller",
+"credit": "Johntorcasio, cc by-sa 3.0",
+"xyz": [
+-0.05510000139474869,
+0.14399999380111694,
+-0.01979999989271164
+]
+},
+{
+"img": "pts/039.jpg",
+"family": "sea_dweller",
+"credit": "amh1988, cc0",
+"xyz": [
+-0.04800000041723251,
+0.2727000117301941,
+-0.03709999844431877
+]
+},
+{
+"img": "pts/040.jpg",
+"family": "sea_dweller",
+"credit": "amh1988, cc0",
+"xyz": [
+-0.05990000069141388,
+0.17229999601840973,
+-0.20559999346733093
+]
+},
+{
+"img": "pts/041.jpg",
+"family": "sea_dweller",
+"credit": "File:Rolex Deepsea Sea-Dweller 116660 Blue Dial 'James Cameron'.jpg: amh1988\nderivative work: Pittigrilli, cc0",
+"xyz": [
+-0.06300000101327896,
+0.18629999458789825,
+-0.16130000352859497
+]
+},
+{
+"img": "pts/042.jpg",
+"family": "sea_dweller",
+"credit": "EMore98, cc by-sa 4.0",
+"xyz": [
+-0.06080000102519989,
+0.17509999871253967,
+-0.08139999955892563
+]
+},
+{
+"img": "pts/043.jpg",
+"family": "sea_dweller",
+"credit": "John Torcasio, cc by-sa 3.0",
+"xyz": [
+-0.03920000046491623,
+0.12470000237226486,
+-0.12610000371932983
+]
+},
+{
+"img": "pts/044.jpg",
+"family": "sea_dweller",
+"credit": "Original uploader was Rruegger at en.wikipedia, cc by-sa 3.0",
+"xyz": [
+-0.045899998396635056,
+0.2743000090122223,
+-0.01549999974668026
+]
+},
+{
+"img": "pts/045.jpg",
+"family": "sea_dweller",
+"credit": "WatchReviewBlog, by",
+"xyz": [
+-0.051600001752376556,
+0.24130000174045563,
+-0.13410000503063202
+]
+},
+{
+"img": "pts/046.jpg",
+"family": "sea_dweller",
+"credit": "Verygoodlord, by-sa",
+"xyz": [
+-0.03359999880194664,
+0.1005999967455864,
+-0.13779999315738678
+]
+},
+{
+"img": "pts/047.jpg",
+"family": "sea_dweller",
+"credit": "File:Rolex Deepsea Sea-Dweller 116660 Blue Dial 'James Cameron'.jpg: amh1988 derivative work: Pittigrilli, cc0",
+"xyz": [
+-0.07199999690055847,
+0.18569999933242798,
+-0.15209999680519104
+]
+},
+{
+"img": "pts/048.jpg",
+"family": "submariner",
+"credit": "EMore98, by-sa",
+"xyz": [
+-0.05220000073313713,
+0.19750000536441803,
+0.005799999926239252
+]
+},
+{
+"img": "pts/049.jpg",
+"family": "submariner",
+"credit": "Clyde94, by-sa",
+"xyz": [
+-0.04100000113248825,
+0.1469999998807907,
+-0.04729999974370003
+]
+},
+{
+"img": "pts/050.jpg",
+"family": "submariner",
+"credit": "Francis Flinch, cc0",
+"xyz": [
+0.027000000700354576,
+0.08420000225305557,
+0.05900000035762787
+]
+},
+{
+"img": "pts/051.jpg",
+"family": "submariner",
+"credit": "toufeeq, by-sa",
+"xyz": [
+0.043800000101327896,
+0.03420000150799751,
+0.053199999034404755
+]
+},
+{
+"img": "pts/052.jpg",
+"family": "submariner",
+"credit": "GuySie, by-sa",
+"xyz": [
+0.061799999326467514,
+0.2937999963760376,
+0.23880000412464142
+]
+},
+{
+"img": "pts/053.jpg",
+"family": "submariner",
+"credit": "Kinchan1, by",
+"xyz": [
+0.20260000228881836,
+0.03269999846816063,
+0.1720999926328659
+]
+},
+{
+"img": "pts/054.jpg",
+"family": "submariner",
+"credit": "EMore98, by-sa",
+"xyz": [
+0.029100000858306885,
+-0.1800999939441681,
+-0.16869999468326569
+]
+},
+{
+"img": "pts/055.jpg",
+"family": "submariner",
+"credit": "jikatu, by-sa",
+"xyz": [
+-0.05270000174641609,
+-0.2694000005722046,
+-0.18320000171661377
+]
+},
+{
+"img": "pts/056.jpg",
+"family": "submariner",
+"credit": "toufeeq, by-sa",
+"xyz": [
+0.13930000364780426,
+-0.0794999971985817,
+0.3790999948978424
+]
+},
+{
+"img": "pts/057.jpg",
+"family": "submariner",
+"credit": "GuySie, by-sa",
+"xyz": [
+0.0617000013589859,
+0.23680000007152557,
+0.24390000104904175
+]
+},
+{
+"img": "pts/058.jpg",
+"family": "submariner",
+"credit": "Clyde94, by-sa",
+"xyz": [
+-0.027000000700354576,
+0.0020000000949949026,
+0.016300000250339508
+]
+},
+{
+"img": "pts/059.jpg",
+"family": "submariner",
+"credit": "GuySie, by-sa",
+"xyz": [
+-0.0027000000700354576,
+0.24690000712871552,
+0.18219999969005585
+]
+},
+{
+"img": "pts/060.jpg",
+"family": "submariner",
+"credit": "Dr.K. (talk) 17:56, 28 January 2007 (UTC), by-sa",
+"xyz": [
+-0.02500000037252903,
+0.0877000018954277,
+-0.13259999454021454
+]
+},
+{
+"img": "pts/061.jpg",
+"family": "submariner",
+"credit": "foeoc kannilc, by",
+"xyz": [
+-0.019600000232458115,
+0.0066999997943639755,
+-0.11649999767541885
+]
+},
+{
+"img": "pts/062.jpg",
+"family": "submariner",
+"credit": "section215, by",
+"xyz": [
+-0.01360000018030405,
+0.18490000069141388,
+0.037300001829862595
+]
+},
+{
+"img": "pts/063.jpg",
+"family": "submariner",
+"credit": "KathaarianLifeCode, by",
+"xyz": [
+0.07169999927282333,
+0.1429000049829483,
+-0.039400000125169754
+]
+},
+{
+"img": "pts/064.jpg",
+"family": "submariner",
+"credit": "Dr.K., by-sa",
+"xyz": [
+-0.06400000303983688,
+0.09920000284910202,
+-0.03220000118017197
+]
+}
+]
