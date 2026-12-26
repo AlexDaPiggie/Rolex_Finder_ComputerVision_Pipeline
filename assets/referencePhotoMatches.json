@@ -372,6 +372,22 @@
       }
     ]
   },
+  "airking_dominos": {
+    "5500": [],
+    "14000": [],
+    "14000M": [],
+    "114200": []
+  },
+  "airking_explorer_dial": {
+    "5500": [
+      {
+        "file": "airking_explorer_dial.jpg",
+        "page": "https://alexstevensvintage.com/products/rolex-air-king-5500-w-honeycomb-explorer-3-6-9-dial-1960",
+        "credit": "Photo: alexstevensvintage.com",
+        "gallery": "variants"
+      }
+    ]
+  },
   "cellini_time_modern_round": {
     "50505": [
       {
@@ -1078,6 +1094,11 @@
       }
     ]
   },
+  "cellini_midas_stone": {
+    "4017": [],
+    "4315": [],
+    "9630": []
+  },
   "datejust_fluted": {
     "126234": [
       {
@@ -1439,6 +1460,101 @@
     ],
     "278273": [],
     "278274": []
+  },
+  "datejust_tapestry": {
+    "16014": [],
+    "16234": [
+      {
+        "file": "a272ffcf7f12400687faf30c26a384d1.jpg",
+        "page": "https://cdn.swisswatchexpo.com/productphotos/9/4/rolex-datejust-36-steel-white-gold-tapestry-dial-mens-watch-16234-73048_bfe30_sm.jpg",
+        "credit": "Photo: swisswatchexpo.com",
+        "gallery": "preview"
+      }
+    ],
+    "16233": [
+      {
+        "file": "d2a9e586790444ef818788b259e4369c.jpg",
+        "page": "https://cdn.swisswatchexpo.com/productphotos/1/21/rolex-datejust-36-steel-yellow-gold-champagne-tapestry-dial-mens-watch-16233-67637_236e3_sm.jpg",
+        "credit": "Photo: swisswatchexpo.com",
+        "gallery": "preview"
+      }
+    ]
+  },
+  "datejust_linen": {
+    "1601": [
+      {
+        "file": "ce0ea1b4ee614641ba2b2a395b32ca5c.jpg",
+        "page": "https://cdn.swisswatchexpo.com/productphotos/5/5/rolex-datejust-36-steel-yellow-gold-champagne-linen-dial-vintage-mens-watch-1601-79974_ca535_sm.jpg",
+        "credit": "Photo: swisswatchexpo.com",
+        "gallery": "preview"
+      }
+    ],
+    "1603": [
+      {
+        "file": "2ed4e50c5079444eb3523edee37cf2f9.jpg",
+        "page": "https://cdn.swisswatchexpo.com/productphotos/6/30/rolex-datejust-steel-yellow-gold-linen-dial-vintage-mens-watch-1603-71003_8c39b_sm.jpg",
+        "credit": "Photo: swisswatchexpo.com",
+        "gallery": "preview"
+      }
+    ],
+    "16014": [
+      {
+        "file": "564e67f1a0bd4c9bafd59936a8385dd3.jpg",
+        "page": "https://cdn.swisswatchexpo.com/productphotos/10/3/rolex-datejust-36-steel-white-gold-linen-dial-vintage-mens-watch-16014-73452_06c3b_sm.jpg",
+        "credit": "Photo: swisswatchexpo.com",
+        "gallery": "preview"
+      }
+    ],
+    "16234": [
+      {
+        "file": "53babeb625034912867a624a5c008322.jpg",
+        "page": "https://cdn.swisswatchexpo.com/productphotos/8/29/rolex-datejust-36-steel-white-gold-silver-linen-dial-mens-watch-16234-63698_7baf2_sm.jpg",
+        "credit": "Photo: swisswatchexpo.com",
+        "gallery": "preview"
+      }
+    ]
+  },
+  "datejust_floral_motif": {
+    "278274": [
+      {
+        "file": "datejust_floral_motif.jpg",
+        "page": "https://dixonwatchco.com.au/product/rolex-278274-datejust-blue-floral-diamond-dial-31mm-2023-box-papers-unworn/",
+        "credit": "Photo: dixonwatchco.com.au",
+        "gallery": "variants"
+      }
+    ],
+    "278271": [],
+    "278273": []
+  },
+  "datejust_buckley": {
+    "1601": [
+      {
+        "file": "datejust_buckley.jpg",
+        "page": "https://loft.watches/products/rolex-datejust-1601-buckley-dial-two-tone-jubilee-36mm",
+        "credit": "Photo: loft.watches",
+        "gallery": "variants"
+      }
+    ],
+    "16014": [],
+    "16030": [
+      {
+        "file": "c2672b50ea834be692704448315cf43e.jpg",
+        "page": "https://cdn.swisswatchexpo.com/productphotos/7/12/rolex-datejust-white-buckley-dial-steel-vintage-mens-watch-16030-71780_09b9c_sm.jpg",
+        "credit": "Photo: swisswatchexpo.com",
+        "gallery": "preview"
+      }
+    ]
+  },
+  "datejust_wide_boy": {
+    "1601": [
+      {
+        "file": "16eccf4e51854a729e5592f1681f4cee.jpg",
+        "page": "https://cdn.swisswatchexpo.com/productphotos/2/21/rolex-datejust-steel-yellow-gold-wide-boy-sigma-dial-vintage-mens-watch-1601-49670_56717_sm.jpg",
+        "credit": "Photo: swisswatchexpo.com",
+        "gallery": "preview"
+      }
+    ],
+    "1603": []
   },
   "daytona_panda": {
     "116500LN": [
@@ -1893,78 +2009,7 @@
         "credit": "Photo: swisswatchexpo.com"
       }
     ],
-    "116519LN": [
-      {
-        "file": "2c8d93e82476461d.jpg",
-        "page": "https://cdn.swisswatchexpo.com/productphotos/11/29/rolex-cosmograph-daytona-white-gold-black-diamond-dial-watch-116519-66435_18136_sm.jpg",
-        "credit": "Photo: swisswatchexpo.com"
-      },
-      {
-        "file": "db332fb281d84ccb.jpg",
-        "page": "https://cdn.swisswatchexpo.com/productphotos/8/8/rolex-cosmograph-daytona-white-gold-black-dial-mens-watch-116519-nos-unworn-63611_36b17_sm.jpg",
-        "credit": "Photo: swisswatchexpo.com"
-      },
-      {
-        "file": "de632acf0d3943ec.jpg",
-        "page": "https://cdn.swisswatchexpo.com/productphotos/4/22/rolex-cosmograph-daytona-white-gold-grey-dial-mens-watch-116519-unworn-42666_cf193_sm.jpg",
-        "credit": "Photo: swisswatchexpo.com"
-      },
-      {
-        "file": "a50bb7e8a8fe4e17.jpg",
-        "page": "https://cdn.swisswatchexpo.com/productphotos/5/9/rolex-cosmograph-daytona-white-gold-grey-dial-mens-watch-116519-box-card-43005_1b8b0_sm.jpg",
-        "credit": "Photo: swisswatchexpo.com"
-      },
-      {
-        "file": "88c5aa5c18b949d4.jpg",
-        "page": "https://cdn.swisswatchexpo.com/productphotos/11/14/rolex-daytona-white-gold-meteorite-dial-mens-watch-116519-box-papers-75541_b8318_sm.jpg",
-        "credit": "Photo: swisswatchexpo.com"
-      },
-      {
-        "file": "f8345c2046c54681.jpg",
-        "page": "https://cdn.swisswatchexpo.com/productphotos/9/11/rolex-daytona-white-gold-meteorite-dial-mens-watch-116519-box-card-73282_928b3_sm.jpg",
-        "credit": "Photo: swisswatchexpo.com"
-      },
-      {
-        "file": "e7966dea90b54f6a.jpg",
-        "page": "https://cdn.swisswatchexpo.com/productphotos/4/29/rolex-cosmograph-daytona-white-gold-mop-diamond-dial-mens-watch-116519-box-card-80171_15ead_sm.jpg",
-        "credit": "Photo: swisswatchexpo.com"
-      },
-      {
-        "file": "1af0b0cde4bc40c4.jpg",
-        "page": "https://cdn.swisswatchexpo.com/productphotos/11/26/rolex-cosmograph-daytona-white-gold-mother-of-pearl-diamond-dial-mens-watch-116519-box-card-66298_4f94f_sm.jpg",
-        "credit": "Photo: swisswatchexpo.com"
-      },
-      {
-        "file": "cf57f0a113564789.jpg",
-        "page": "https://cdn.swisswatchexpo.com/productphotos/4/27/rolex-daytona-white-gold-mother-of-pearl-diamond-dial-mens-watch-116519-box-card-61337_8e449_sm.jpg",
-        "credit": "Photo: swisswatchexpo.com"
-      },
-      {
-        "file": "c52313a9b7754455.jpg",
-        "page": "https://cdn.swisswatchexpo.com/productphotos/9/10/rolex-daytona-cosmograph-white-gold-chronograph-mens-watch-116519-64309_e348c_sm.jpg",
-        "credit": "Photo: swisswatchexpo.com"
-      },
-      {
-        "file": "b089138030894eb4.jpg",
-        "page": "https://cdn.swisswatchexpo.com/productphotos/31/19496/rolex-daytona-white-gold-black-strap-mens-watch-116519-box-papers_19496_f_sm.jpg",
-        "credit": "Photo: swisswatchexpo.com"
-      },
-      {
-        "file": "afaeeacfaea04a4e.jpg",
-        "page": "https://cdn.swisswatchexpo.com/productphotos/9/20/rolex-cosmograph-daytona-white-gold-silver-dial-mens-watch-116519-box-card-64683_64ac5_sm.jpg",
-        "credit": "Photo: swisswatchexpo.com"
-      },
-      {
-        "file": "501a4c5622a6416c.jpg",
-        "page": "https://cdn.swisswatchexpo.com/productphotos/4/1/rolex-daytona-white-gold-silver-racing-dial-mens-watch-116519-79335_5bea9_sm.jpg",
-        "credit": "Photo: swisswatchexpo.com"
-      },
-      {
-        "file": "6b51656b8d70496d.jpg",
-        "page": "https://cdn.swisswatchexpo.com/productphotos/8/4/rolex-daytona-white-gold-sodalite-diamond-dial-mens-watch-116519-box-card-44978_2f708_sm.jpg",
-        "credit": "Photo: swisswatchexpo.com"
-      }
-    ],
+    "116519LN": [],
     "126515LN": [
       {
         "file": "9007906b99aa40ef.jpg",
@@ -2011,6 +2056,61 @@
     "6263": [],
     "6264": [],
     "6265": []
+  },
+  "daytona_eye_of_the_tiger": {
+    "116588TBR": []
+  },
+  "daytona_le_mans": {
+    "126529LN": [
+      {
+        "file": "daytona_le_mans.jpg",
+        "page": "https://www.chrono24.co.uk/rolex/le-mans-cosmograph-daytona-126529ln-0001--id31659709.htm",
+        "credit": "Photo: chrono24.co.uk",
+        "gallery": "variants"
+      }
+    ],
+    "126528LN": [],
+    "126525LN": []
+  },
+  "daytona_meteorite": {
+    "116519LN": [
+      {
+        "file": "daytona_meteorite.jpg",
+        "page": "https://www.chrono24.com/rolex/cosmograph-daytona-40mm-meteorite-dial-watch-ref-116519ln-0038--id50630273.htm",
+        "credit": "Photo: chrono24.com",
+        "gallery": "variants"
+      }
+    ],
+    "116509": [
+      {
+        "file": "601e8d7fa2a44f90a4bb5d91bb291e5e.jpg",
+        "page": "https://cdn.swisswatchexpo.com/productphotos/10/10/rolex-daytona-white-gold-meteorite-dial-chronograph-mens-watch-116509-74333_9ca17_sm.jpg",
+        "credit": "Photo: swisswatchexpo.com",
+        "gallery": "preview"
+      }
+    ],
+    "116508": [],
+    "116505": []
+  },
+  "daytona_leopard": {
+    "116598SACO": [
+      {
+        "file": "daytona_leopard.jpg",
+        "page": "https://www.jaztime.com/rolex-daytona-yellow-gold-diamonds-leopard-orange-baguette-sapphires-bezel-116598saco",
+        "credit": "Photo: jaztime.com",
+        "gallery": "variants"
+      }
+    ]
+  },
+  "daytona_beach": {
+    "116519": []
+  },
+  "daytona_zenith_porcelain": {
+    "16520": []
+  },
+  "daytona_platona_baguette": {
+    "116506": [],
+    "126506": []
   },
   "explorer_i_black": {
     "124270": [
@@ -2175,6 +2275,38 @@
         "file": "f2d91ded429d48e7.jpg",
         "page": "https://cdn.swisswatchexpo.com/productphotos/5/13/rolex-explorer-ii-steve-mcqueen-vintage-steel-mens-watch-1655-70379_95d0c_sm.jpg",
         "credit": "Photo: swisswatchexpo.com"
+      }
+    ]
+  },
+  "explorer_i_1016_gilt": {
+    "1016": [
+      {
+        "file": "explorer_i_1016_gilt.jpg",
+        "page": "https://amsterdamvintagewatches.com/shop/rolex-explorer-1016-gilt-mk1/",
+        "credit": "Photo: amsterdamvintagewatches.com",
+        "gallery": "variants"
+      }
+    ],
+    "6610": []
+  },
+  "explorer_i_albino": {
+    "6610": [
+      {
+        "file": "explorer_i_albino.jpg",
+        "page": "https://www.1stdibs.com/jewelry/watches/wrist-watches/rolex-explorer-albino-off-white-ivory-creamy-6610-steel-automatic-watch-1956/id-j_16141882/",
+        "credit": "Photo: 1stdibs.com",
+        "gallery": "variants"
+      }
+    ],
+    "1016": []
+  },
+  "explorer_ii_16550_cream": {
+    "16550": [
+      {
+        "file": "explorer_ii_16550_cream.jpg",
+        "page": "https://www.swisswatchexpo.com/watches/rolex-explorer-ii-gmt-transitional-lemon-cream-dial-vintage-steel-mens-watch-16550-box-papers-51613/",
+        "credit": "Photo: swisswatchexpo.com",
+        "gallery": "variants"
       }
     ]
   },
@@ -2447,6 +2579,12 @@
     "126710GRNR": [],
     "126713GRNR": [
       {
+        "file": "gmt_bruce_wayne.jpg",
+        "page": "https://cdn.swisswatchexpo.com/productphotos/2/9/rolex-gmt-master-ii-zombie-black-grey-steel-yellow-gold-watch-126713-box-card-77161_416d7_sm.jpg",
+        "credit": "Photo: swisswatchexpo.com",
+        "gallery": "variants"
+      },
+      {
         "file": "a8ae8a61e1054409.jpg",
         "page": "https://cdn.swisswatchexpo.com/productphotos/7/15/rolex-gmt-master-ii-yellow-gold-steel-black-grey-bezel-watch-126713-box-card-72054_8dce7_sm.jpg",
         "credit": "Photo: swisswatchexpo.com"
@@ -2458,6 +2596,41 @@
       }
     ],
     "126718GRNR": []
+  },
+  "gmt_meteorite_pepsi": {
+    "126719BLRO": [
+      {
+        "file": "fa82dfa250914514a3641756fb11c53f.jpg",
+        "page": "https://cdn.swisswatchexpo.com/productphotos/5/21/rolex-gmt-master-ii-white-gold-pepsi-bezel-meteorite-dial-watch-126719-box-card-80637_d3465_sm.jpg",
+        "credit": "Photo: swisswatchexpo.com",
+        "gallery": "preview"
+      }
+    ]
+  },
+  "gmt_blueberry": {
+    "1675": [
+      {
+        "file": "gmt_blueberry.jpg",
+        "page": "https://www.bobswatches.com/vintage-1971-rolex-gmt-master-1675-blueberry.html",
+        "credit": "Photo: bobswatches.com",
+        "gallery": "variants"
+      }
+    ],
+    "16750": []
+  },
+  "gmt_bakelite_6542": {
+    "6542": []
+  },
+  "gmt_tiger_eye": {
+    "1675/3": [],
+    "16753": [],
+    "1675/8": [],
+    "16758": []
+  },
+  "gmt_saru": {
+    "116758SARU": [],
+    "116759SARU": [],
+    "126755SARU": []
   },
   "milgauss_z_blue": {
     "116400GV": [
@@ -2498,6 +2671,26 @@
         "file": "1028eaee5e2647b5.jpg",
         "page": "https://cdn.swisswatchexpo.com/productphotos/9/22/rolex-milgauss-white-dial-steel-automatic-mens-watch-116400-73772_ce32a_sm.jpg",
         "credit": "Photo: swisswatchexpo.com"
+      }
+    ]
+  },
+  "milgauss_6541_honeycomb": {
+    "6541": [
+      {
+        "file": "milgauss_6541_honeycomb.jpg",
+        "page": "https://www.1stdibs.com/en-gb/jewelry/watches/wrist-watches/rolex-milgauss-anti-magnetic-tropical-honeycomb-dial-6541-automatic-watch-1958/id-j_16381562/",
+        "credit": "Photo: 1stdibs.com",
+        "gallery": "variants"
+      }
+    ]
+  },
+  "milgauss_1019_vintage": {
+    "1019": [
+      {
+        "file": "milgauss_1019_vintage.jpg",
+        "page": "https://amsterdamvintagewatches.com/shop/rolex-milgauss-1019-black/",
+        "credit": "Photo: amsterdamvintagewatches.com",
+        "gallery": "variants"
       }
     ]
   },
@@ -2727,6 +2920,16 @@
     ],
     "277200": []
   },
+  "op_tiffany_stamped": {
+    "1002": [],
+    "1005": [],
+    "1024": []
+  },
+  "op_california_dial": {
+    "3131": [],
+    "3372": [],
+    "5015": []
+  },
   "oysterquartz_datejust": {
     "17000": [
       {
@@ -2883,6 +3086,16 @@
         "file": "1ca2b25dc3bb4c68.jpg",
         "page": "https://cdn.swisswatchexpo.com/productphotos/10/15/rolex-oysterquartz-president-day-date-white-gold-silver-dial-mens-watch-19019-29991_89f52_sm.jpg",
         "credit": "Photo: swisswatchexpo.com"
+      }
+    ]
+  },
+  "oysterquartz_beta21_5100": {
+    "5100": [
+      {
+        "file": "oysterquartz_beta21_5100.jpg",
+        "page": "https://momentum-dubai.com/products/1970-rolex-texano-beta-21-ref-5100",
+        "credit": "Photo: momentum-dubai.com",
+        "gallery": "variants"
       }
     ]
   },
@@ -3420,6 +3633,111 @@
       }
     ]
   },
+  "president_puzzle_jigsaw": {
+    "128238": [
+      {
+        "file": "president_puzzle_jigsaw.jpg",
+        "page": "https://lombard-perspectiva.com/clock/rolex-day-date-128238-puzzle-01110651/",
+        "credit": "Photo: lombard-perspectiva.com",
+        "gallery": "variants"
+      }
+    ],
+    "128239": [],
+    "128235": []
+  },
+  "president_stone_onyx": {
+    "18038": [
+      {
+        "file": "president_stone_onyx.jpg",
+        "page": "https://momentum-dubai.com/products/1986-rolex-day-date-onyx-dial-ref-18038",
+        "credit": "Photo: momentum-dubai.com",
+        "gallery": "variants"
+      }
+    ],
+    "18238": [],
+    "118238": [],
+    "128238": []
+  },
+  "president_stone_lapis": {
+    "18038": [
+      {
+        "file": "president_stone_lapis.jpg",
+        "page": "https://www.ssongwatches.com/products/rolex-day-date-18038-lapis-lazuli-2",
+        "credit": "Photo: ssongwatches.com",
+        "gallery": "variants"
+      }
+    ],
+    "18238": [],
+    "18039": []
+  },
+  "president_stone_malachite": {
+    "18038": [],
+    "18238": [],
+    "118238": []
+  },
+  "president_wood_dial": {
+    "18038": [
+      {
+        "file": "d415f48a041c4131b21abb37d53ab1ae.jpg",
+        "page": "https://cdn.swisswatchexpo.com/productphotos/8/30/rolex-president-day-date-yellow-gold-burl-wood-dial-mens-watch-18038-36440_80ab1_sm.jpg",
+        "credit": "Photo: swisswatchexpo.com",
+        "gallery": "preview"
+      }
+    ],
+    "18238": [],
+    "1803": []
+  },
+  "president_khanjar": {
+    "1803": [],
+    "18038": [],
+    "18238": [],
+    "118238": []
+  },
+  "president_tridor": {
+    "18039B": [],
+    "18239B": [
+      {
+        "file": "89f1af10fb5147d684a6a840cc974644.jpg",
+        "page": "https://cdn.swisswatchexpo.com/productphotos/2/27/rolex-president-day-date-white-gold-silver-dial-mens-watch-18239-69547_c5798_sm.jpg",
+        "credit": "Photo: swisswatchexpo.com",
+        "gallery": "preview"
+      }
+    ],
+    "18948": [
+      {
+        "file": "53dc0da1893444fab21c20abf9c57008.jpg",
+        "page": "https://cdn.swisswatchexpo.com/productphotos/4/30/rolex-day-date-masterpiece-special-edition-yellow-gold-diamond-watch-18948-27319_35066_sm.jpg",
+        "credit": "Photo: swisswatchexpo.com",
+        "gallery": "preview"
+      }
+    ]
+  },
+  "president_bark": {
+    "1807": [
+      {
+        "file": "93b812ea205e4351a6360d3d9db61977.jpg",
+        "page": "https://cdn.swisswatchexpo.com/productphotos/8/1/rolex-president-day-date-yellow-gold-vintage-bark-mens-watch-1807-box-papers-72328_756b1_sm.jpg",
+        "credit": "Photo: swisswatchexpo.com",
+        "gallery": "preview"
+      }
+    ],
+    "18078": [
+      {
+        "file": "b2c12a554f1044539c4d73efc207c4ff.jpg",
+        "page": "https://cdn.swisswatchexpo.com/productphotos/12/23/rolex-president-day-date-yellow-gold-bark-finish-mens-watch-18078-66901_d6f7b_sm.jpg",
+        "credit": "Photo: swisswatchexpo.com",
+        "gallery": "preview"
+      }
+    ],
+    "18248": [
+      {
+        "file": "873ce9bae48c47ad82d7e9cc086ef847.jpg",
+        "page": "https://cdn.swisswatchexpo.com/productphotos/12/23/rolex-president-day-date-yellow-gold-bark-diamond-mens-watch-18248-76235_d5e9d_sm.jpg",
+        "credit": "Photo: swisswatchexpo.com",
+        "gallery": "preview"
+      }
+    ]
+  },
   "sea_dweller_red": {
     "126600": [
       {
@@ -3577,6 +3895,39 @@
       }
     ]
   },
+  "sea_dweller_comex": {
+    "1665": [
+      {
+        "file": "sea_dweller_comex.jpg",
+        "page": "https://www.1stdibs.com/jewelry/watches/wrist-watches/rolex-stainless-steel-comex-sea-dweller-wristwatch-ref-1665/id-j_872322/",
+        "credit": "Photo: 1stdibs.com",
+        "gallery": "variants"
+      }
+    ],
+    "16660": [],
+    "16600": []
+  },
+  "sea_dweller_oman_khanjar": {
+    "1665": [
+      {
+        "file": "sea_dweller_oman_khanjar.jpg",
+        "page": "https://danielbourn.com/rolex-ref-1665-oman-khanjar-qaboos-sea-dwellers/",
+        "credit": "Photo: danielbourn.com",
+        "gallery": "variants"
+      }
+    ],
+    "16660": []
+  },
+  "deepsea_challenge_titanium": {
+    "126067": [
+      {
+        "file": "a2a2bebf5b3c4b5aa7facf0491f5c4fd.jpg",
+        "page": "https://cdn.swisswatchexpo.com/productphotos/1/19/rolex-seadweller-deepsea-challenge-black-dial-titanium-mens-watch-126067-76754_63165_sm.jpg",
+        "credit": "Photo: swisswatchexpo.com",
+        "gallery": "preview"
+      }
+    ]
+  },
   "submariner_black_date": {
     "16610": [
       {
@@ -3731,6 +4082,73 @@
     ],
     "5514": [],
     "16610": []
+  },
+  "submariner_red_1680": {
+    "1680": []
+  },
+  "submariner_milsub": {
+    "5513": [
+      {
+        "file": "submariner_milsub.jpg",
+        "page": "https://www.sothebys.com/en/buy/auction/2022/fine-watches/milsub-submariner-ref-5513-a-stainless-steel",
+        "credit": "Photo: sothebys.com",
+        "gallery": "variants"
+      }
+    ],
+    "5517": []
+  },
+  "submariner_big_crown": {
+    "6538": [
+      {
+        "file": "submariner_big_crown.jpg",
+        "page": "https://www.1stdibs.com/jewelry/watches/wrist-watches/rolex-stainless-steel-submariner-4-line-ghost-dial-big-crown-wristwatch-ref-6538/id-j_721102/",
+        "credit": "Photo: 1stdibs.com",
+        "gallery": "variants"
+      }
+    ],
+    "5510": [],
+    "6200": []
+  },
+  "submariner_serti": {
+    "16613": [
+      {
+        "file": "b160b256d7fb48c1b22a8a8ede2e2229.jpg",
+        "page": "https://cdn.swisswatchexpo.com/productphotos/6/15/rolex-submariner-champagne-diamond-serti-dial-steel-yellow-gold-mens-watch-16613-80909_188f0_sm.jpg",
+        "credit": "Photo: swisswatchexpo.com",
+        "gallery": "preview"
+      }
+    ],
+    "16618": [
+      {
+        "file": "5bbaad6a0c884ed7b473d623410c0153.jpg",
+        "page": "https://cdn.swisswatchexpo.com/productphotos/3/22/rolex-submariner-yellow-gold-diamond-sapphire-serti-dial-watch-16618-42047_3127a_sm.jpg",
+        "credit": "Photo: swisswatchexpo.com",
+        "gallery": "preview"
+      }
+    ]
+  },
+  "submariner_nipple_dial": {
+    "1680/8": [
+      {
+        "file": "15578dbb7d1647d9a422fa8d3f2ab415.jpg",
+        "page": "https://cdn.swisswatchexpo.com/productphotos/5/28/rolex-submariner-18k-yellow-gold-nipple-dial-vintage-mens-watch-16808-34141_daa3a_sm.jpg",
+        "credit": "Photo: swisswatchexpo.com",
+        "gallery": "preview"
+      }
+    ],
+    "16808": [
+      {
+        "file": "15578dbb7d1647d9a422fa8d3f2ab415.jpg",
+        "page": "https://cdn.swisswatchexpo.com/productphotos/5/28/rolex-submariner-18k-yellow-gold-nipple-dial-vintage-mens-watch-16808-34141_daa3a_sm.jpg",
+        "credit": "Photo: swisswatchexpo.com",
+        "gallery": "preview"
+      }
+    ]
+  },
+  "submariner_tropical_gilt": {
+    "5512": [],
+    "5513": [],
+    "6536": []
   },
   "turn_o_graph_yellow_gold_thunderbird": {
     "1625": [
@@ -4337,6 +4755,27 @@
       }
     ]
   },
+  "yacht_master_haribo_sats": {
+    "116695SATS": [
+      {
+        "file": "yacht_master_haribo_sats.jpg",
+        "page": "https://www.1stdibs.com/jewelry/watches/wrist-watches/rolex-yacht-master-40-rose-gold-haribo-bezel-pave-dial-watch-116695sats/id-j_8327482/",
+        "credit": "Photo: 1stdibs.com",
+        "gallery": "variants"
+      }
+    ],
+    "126695SATS": []
+  },
+  "yacht_master_falcon_eye": {
+    "226659": [
+      {
+        "file": "095eab5b9dfe497dbdeb672ac3f1421a.jpg",
+        "page": "https://cdn.swisswatchexpo.com/productphotos/4/17/rolex-yachtmaster-white-gold-oysterflex-bracelet-mens-watch-226659-79238_639a4_sm.jpg",
+        "credit": "Photo: swisswatchexpo.com",
+        "gallery": "preview"
+      }
+    ]
+  },
   "land_dweller_steel_white_gold": {
     "127234": [],
     "127334": []
@@ -4370,15 +4809,36 @@
     ]
   },
   "sky_dweller_steel": {
-    "326934": [],
+    "326934": [
+      {
+        "file": "sky_dweller_steel.jpg",
+        "page": "https://www.chrono24.co.nz/rolex/326934-sky-dweller-ss-blue-dial--id50621081.htm",
+        "credit": "Photo: chrono24.co.nz",
+        "gallery": "variants"
+      }
+    ],
     "336934": []
   },
   "sky_dweller_two_tone_yellow": {
-    "326933": [],
+    "326933": [
+      {
+        "file": "sky_dweller_two_tone_yellow.jpg",
+        "page": "https://www.catawiki.com/es/l/109534264-rolex-sky-dweller-326933-hombre-2010-2020",
+        "credit": "Photo: catawiki.com",
+        "gallery": "variants"
+      }
+    ],
     "336933": []
   },
   "sky_dweller_two_tone_everose": {
-    "326935": [],
+    "326935": [
+      {
+        "file": "sky_dweller_two_tone_everose.jpg",
+        "page": "https://www.chrono24.at/rolex/sky-dweller-326935-rhodium-dial-rose-gold-42mm-2023--id50614281.htm",
+        "credit": "Photo: chrono24.at",
+        "gallery": "variants"
+      }
+    ],
     "336935": []
   },
   "sky_dweller_yellow_gold": {
@@ -4386,11 +4846,26 @@
     "336938": []
   },
   "sky_dweller_everose_gold": {
-    "326135": [],
+    "326135": [
+      {
+        "file": "sky_dweller_everose_gold.jpg",
+        "page": "https://www.swisswatchexpo.com/watches/rolex-sky-dweller-slate-everose-gold-silver-dial-mens-watch-326135-card-62065/",
+        "credit": "Photo: swisswatchexpo.com",
+        "gallery": "variants"
+      }
+    ],
     "336235": []
   },
   "sky_dweller_white_gold": {
     "326139": [],
+    "336239": []
+  },
+  "sky_dweller_mint_green": {
+    "336934": [],
+    "336935": []
+  },
+  "sky_dweller_meteorite": {
+    "326939": [],
     "336239": []
   }
 }
