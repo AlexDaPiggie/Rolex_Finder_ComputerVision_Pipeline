@@ -6,6 +6,12 @@
   gap: 28px;
 }
 
+.prediction-notes {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
 @media (max-width: 900px) {
   .prediction-wrapper {
     gap: 34px;

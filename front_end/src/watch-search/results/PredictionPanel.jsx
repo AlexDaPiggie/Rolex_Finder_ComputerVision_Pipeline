@@ -51,17 +51,20 @@ function PredictionPanel({ prediction, image }) {
     <div className="prediction-wrapper">
       <Header title={fullName ?? modelName} copyText={fullName} />
 
-      {level === "low" && (
-        <p className="plain-note" role="status">
-          No clear winner. These are the closest references. A sharper, front-facing photo with the whole
-          watch in frame usually helps.
-        </p>
-      )}
+      {(level === "low" || close) && (
+        <div className="prediction-notes">
+          {level === "low" && (
+            <p className="plain-note" role="status">
+              Low confidence - closest matches shown. Try a sharper, front-facing photo.
+            </p>
+          )}
 
-      {close && (
-        <p className="plain-note" role="status">
-          Close call: {close}
-        </p>
+          {close && (
+            <p className="plain-note" role="status">
+              Close call: {close}
+            </p>
+          )}
+        </div>
       )}
 
       {likely && (
@@ -71,6 +74,7 @@ function PredictionPanel({ prediction, image }) {
           current={current}
           model={model}
           look={look}
+          fullName={fullName}
           onPickRef={(ref) => setPicked({ key: scanKey, ref })}
           image={image}
           crop={prediction.watch_crop}

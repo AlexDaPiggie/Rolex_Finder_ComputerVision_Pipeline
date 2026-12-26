@@ -121,7 +121,7 @@
 /* Left panel: samples and server note */
 .samples {
   width: min(390px, 100%);
-  color: rgba(255, 255, 255, 0.8);
+  color: rgba(246, 242, 232, 0.82);
 }
 
 .samples p {
@@ -170,7 +170,7 @@
   width: min(390px, 100%);
   font-size: 13px;
   line-height: 1.5;
-  color: rgba(255, 255, 255, 0.7);
+  color: rgba(246, 242, 232, 0.72);
   text-align: center;
   margin: 0;
 }
@@ -192,7 +192,7 @@
   margin-top: 8px;
   font-size: 12px;
   text-align: center;
-  color: rgba(255, 255, 255, 0.6);
+  color: rgba(246, 242, 232, 0.65);
 }
 
 .samples .credit a {

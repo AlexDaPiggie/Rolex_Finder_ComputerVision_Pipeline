@@ -9,9 +9,11 @@
 /* ---------- Left Panel ---------- */
 
 .upload-panel {
-    background: #0B2F23;
+    position: relative;
+    background: radial-gradient(circle at 50% 38%, #0E3A2B 0%, #0B2F23 52%, #061C14 100%);
 
-    border-right: 1px solid rgba(201,163,72,.15);
+    border-right: 1px solid #051610;
+    box-shadow: inset -3px 0 0 rgba(201, 163, 72, 0.45);
 
     display: flex;
 
@@ -19,6 +21,22 @@
     align-items: center;
 
     padding: clamp(24px, 3vw, 40px);
+}
+
+.upload-panel::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    border-radius: 0;
+    opacity: 0.04;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.upload-panel > * {
+    position: relative;
+    z-index: 1;
 }
 
 /* ---------- Right Panel ---------- */
@@ -54,7 +72,8 @@
         min-height: auto;
 
         border-right: none;
-        border-bottom: 1px solid rgba(201,163,72,.15);
+        border-bottom: 1px solid #051610;
+        box-shadow: inset 0 -3px 0 rgba(201, 163, 72, 0.45);
 
         padding: 28px 20px;
     }

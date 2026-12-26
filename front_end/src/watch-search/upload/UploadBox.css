@@ -95,7 +95,7 @@
 .browse-btn:hover { background: #DBB255; }
 
 /* one frame, not two: with a photo the dashed-in drop area steps back */
-.drop-zone.has-image { border-color: transparent; background: none; }
+.drop-zone.has-image { min-height: 0; border-color: transparent; background: none; }
 .drop-zone.has-image.dragging { border-color: #DBB255; }
 
 .preview-image {
@@ -103,17 +103,24 @@
     aspect-ratio: 1;
     object-fit: cover;
     padding: 10px;
-    background: #fff;
-    outline: 1px solid rgba(219,178,85,.7);
+    background: #F6F2E8;
+    outline: 1px solid rgba(219, 178, 85, 0.72);
     outline-offset: 5px;
     animation: settle 420ms cubic-bezier(.16,1,.3,1) both;
+}
+
+.image-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
 }
 
 .filename {
     max-width: min(390px, 100%);
     text-align: center;
     font-size: 14px;
-    color: rgba(255,255,255,.85);
+    color: rgba(246, 242, 232, 0.88);
     overflow: hidden;
     white-space: nowrap;
     text-overflow: ellipsis;

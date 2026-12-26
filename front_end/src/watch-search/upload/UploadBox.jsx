@@ -71,7 +71,7 @@ function UploadBox({
 
       {/* Only show after an image is selected */}
       {image && (
-        <>
+        <div className="image-meta">
           <p className="filename">{fileName}</p>
 
           <div className="image-actions">
@@ -91,7 +91,7 @@ function UploadBox({
               Remove
             </button>
           </div>
-        </>
+        </div>
       )}
 
       <input

@@ -27,7 +27,7 @@ function Overview() {
         <Node order={0} kind="input" title="Your photo" note={`${data.photo.width} × ${data.photo.height}`}>
           <img src="/how/photo.jpg" alt="Sample photo: a Daytona" />
         </Node>
-        <Node order={1} title="Two views" note={`${data.size} × ${data.size} each`}>
+        <Node order={1} title="Detect & crop" note="YOLO11n + 2 views">
           <div className="pair">
             <img src="/how/whole.jpg" alt="Whole photo, squashed to a square" />
             <img src="/how/centre.jpg" alt="Centre of the photo, squashed to a square" />

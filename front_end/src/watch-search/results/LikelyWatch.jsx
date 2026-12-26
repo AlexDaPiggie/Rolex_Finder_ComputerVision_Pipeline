@@ -7,7 +7,7 @@ import { photoSrc } from "./photoSrc";
 import { useCroppedImage } from "./useCroppedImage";
 
 // The answer: the visitor's photo beside the closest photo of the chosen reference, then what we can say about it.
-function LikelyWatch({ likely, current, model, look, onPickRef, image, crop }) {
+function LikelyWatch({ likely, current, model, look, fullName, onPickRef, image, crop }) {
   const yourWatch = useCroppedImage(image, crop);
   const [failedSrc, setFailedSrc] = useState(null);
   const src = photoSrc(current.photo);
@@ -49,14 +49,24 @@ function LikelyWatch({ likely, current, model, look, onPickRef, image, crop }) {
           <dt>{likely.references.length > 1 ? "References" : "Reference"}</dt>
           <dd className="variant-refs">{likely.references.map(choice)}</dd>
         </div>
+        <div>
+          <dt>Photos</dt>
+          <dd>
+            <SearchLink model={model} reference={current.ref} look={look} className="google-photos-link">
+              <span>More photos of &ldquo;{fullName ?? `${model} ${current.ref}`}&rdquo; on Google</span>
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path
+                  d="M5 11L11 5M11 5H6M11 5V10"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </SearchLink>
+          </dd>
+        </div>
       </dl>
-
-      <p className="variant-note">
-        Best guesses from one photo. Look-alike references often differ only in size or year.{" "}
-        <SearchLink model={model} reference={current.ref} look={look}>
-          More {current.ref} photos on Google
-        </SearchLink>
-      </p>
     </section>
   );
 }

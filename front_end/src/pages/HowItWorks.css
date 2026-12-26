@@ -151,7 +151,7 @@
 .how .legend .stored::before { border: 1.5px dashed var(--muted); }
 
 /* ---------- step 1 ---------- */
-.how .prepare { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: 72px; align-items: center; }
+.how .prepare { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 72px; align-items: center; }
 .how .source > p { margin-top: 8px; font-size: 13px; color: var(--muted); }
 .how .source-photo { position: relative; }
 .how .source-photo img { height: auto; border-radius: 10px; }
@@ -235,15 +235,43 @@
 .how .variants b { text-align: right; font-size: 14px; font-variant-numeric: tabular-nums; }
 
 /* ---------- step 6 ---------- */
-.how .answer-sheet { padding: 22px; background: var(--paper); border: 3px solid var(--green); border-radius: 14px; }
-.how .headline { display: flex; align-items: center; gap: 18px; padding-bottom: 18px; border-bottom: 1px solid var(--rule); }
-.how .figure .headline img { width: 76px; height: 94px; border-radius: 8px; }
-.how .headline p { font-size: 14px; color: var(--muted); }
-.how .headline strong { display: block; font-family: "Tienne", serif; font-weight: 400; font-size: 34px; color: var(--ink); }
-.how .answer-sheet ol { list-style: none; display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 20px; align-items: end; margin-top: 18px; }
-.how .answer-sheet li { display: flex; flex-direction: column; font-size: 13px; color: var(--muted); }
-.how .figure.answer-sheet li img { height: auto; aspect-ratio: 1; margin-bottom: 8px; border-radius: 8px; }
-.how .answer-sheet li strong { font-size: 15px; color: var(--ink); }
+.how .answer-sheet { padding: 24px; background: var(--paper); border: 3px solid var(--green); border-radius: 14px; }
+.how .answer-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 18px; padding-bottom: 16px; border-bottom: 1px solid var(--rule); }
+.how .answer-head strong { font-family: "Tienne", serif; font-weight: 400; font-size: clamp(22px, 2.8vw, 30px); color: var(--ink); }
+.how .answer-head span { font-size: 13.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.how .answer-compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 18px; }
+.how .compare-card { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
+.how .figure.answer-sheet .compare-card img { width: auto; max-width: 100%; height: 210px; object-fit: contain; border-radius: 8px; }
+.how .compare-card span { font-size: 13px; color: var(--muted); }
+
+.how .answer-refs { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--rule); }
+.how .answer-label { font-size: 12.5px; font-weight: 600; color: var(--muted); min-width: 112px; }
+.how .ref-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.how .ref-chips button {
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1.5px solid var(--rule);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+.how .ref-chips button:hover { border-color: var(--green); }
+.how .ref-chips button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.how .ref-chips button[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: var(--paper); }
+
+.how .answer-similar { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--rule); }
+.how .answer-similar ol { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 10px; }
+.how .answer-similar li { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); }
+.how .figure.answer-sheet .answer-similar img { flex: none; width: 48px; height: 48px; border-radius: 6px; object-fit: cover; }
+.how .answer-similar strong { display: block; font-size: 13.5px; color: var(--ink); }
+.how .answer-similar span { font-variant-numeric: tabular-nums; }
 
 /* ---------- how well it works ---------- */
 .how .results { padding-top: 40px; border-top: 2px solid var(--green); }
@@ -308,8 +336,8 @@
 .how .variants.play .likeness-track .kept { opacity: 1; animation: grow 700ms cubic-bezier(0.16, 1, 0.3, 1) 700ms backwards; }
 
 
-.how .answer-sheet.armed li { opacity: 0; }
-.how .answer-sheet.play li { opacity: 1; animation: arrive 420ms cubic-bezier(0.16, 1, 0.3, 1) backwards; animation-delay: calc(var(--order) * 180ms); }
+.how .answer-sheet.armed [style*="--order"] { opacity: 0; }
+.how .answer-sheet.play [style*="--order"] { opacity: 1; animation: arrive 420ms cubic-bezier(0.16, 1, 0.3, 1) backwards; animation-delay: calc(var(--order) * 140ms); }
 
 /* ---------- narrow screens: one column, arrows point down ---------- */
 @media (max-width: 760px) {
@@ -351,6 +379,7 @@
   .how .scores b { grid-column: 2; grid-row: 1; }
   .how .scores small { grid-column: 1 / -1; grid-row: 3; }
   .how .answer-sheet { padding: 16px; }
-  .how .answer-sheet ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .how .answer-sheet li:first-child { grid-column: 1 / -1; }
+  .how .answer-compare { grid-template-columns: minmax(0, 1fr); }
+  .how .figure.answer-sheet .compare-card img { height: 180px; }
+  .how .answer-similar ol { grid-template-columns: minmax(0, 1fr); }
 }
