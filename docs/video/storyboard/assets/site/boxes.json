@@ -1,0 +1,104 @@
+{
+ "empty .drop-zone": {
+  "x": 38.390625,
+  "y": 144.765625,
+  "width": 306.21875,
+  "height": 243.390625
+ },
+ "empty .find-btn": {
+  "x": 66.5,
+  "y": 404.15625,
+  "width": 250,
+  "height": 50.78125
+ },
+ "empty .prediction-panel": {
+  "x": 384,
+  "y": 48,
+  "width": 896,
+  "height": 752
+ },
+ "photo .find-btn": {
+  "x": 66.5,
+  "y": 471.765625,
+  "width": 250,
+  "height": 50.78125
+ },
+ "photo img": {
+  "x": 87.5,
+  "y": 160.765625,
+  "width": 208,
+  "height": 208
+ },
+ "result .variant.best": {
+  "x": 420,
+  "y": 155,
+  "width": 824,
+  "height": 587.578125
+ },
+ "result .variant.best .variant-refs button": {
+  "x": 500.359375,
+  "y": 602.578125,
+  "width": 100.15625,
+  "height": 34
+ },
+ "result .variant.best .variant-shown a": {
+  "x": 556.375,
+  "y": 646.578125,
+  "width": 106.15625,
+  "height": 17
+ },
+ "result imgs": [
+  [
+   "D5lfddReZuLKCcMOvXP40VnC5trOFFnEpwWQbDt5BzgjsQGA/CirTB7n/9k=",
+   {
+    "x": 436,
+    "y": 177,
+    "width": 304,
+    "height": 304,
+    "top": 177,
+    "right": 740,
+    "bottom": 481,
+    "left": 436
+   }
+  ],
+  [
+   "http://localhost:5173/reference_gallery/2468fa8272654886.jpg",
+   {
+    "x": 800,
+    "y": 177,
+    "width": 304,
+    "height": 304,
+    "top": 177,
+    "right": 1104,
+    "bottom": 481,
+    "left": 800
+   }
+  ],
+  [
+   "http://localhost:5173/reference_gallery/44bab0d5263c4de6.jpg",
+   {
+    "x": 430,
+    "y": 772.578125,
+    "width": 116,
+    "height": 116,
+    "top": 772.578125,
+    "right": 546,
+    "bottom": 888.578125,
+    "left": 430
+   }
+  ],
+  [
+   "http://localhost:5173/reference_gallery/d1010cc60cc64107.jpg",
+   {
+    "x": 430,
+    "y": 989.953125,
+    "width": 116,
+    "height": 116,
+    "top": 989.953125,
+    "right": 546,
+    "bottom": 1105.953125,
+    "left": 430
+   }
+  ]
+ ]
+}
