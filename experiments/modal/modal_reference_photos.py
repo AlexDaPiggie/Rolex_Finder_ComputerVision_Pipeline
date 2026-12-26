@@ -21,6 +21,7 @@ import modal
 ROOT = Path(__file__).resolve().parents[2] if modal.is_local() else Path("/root")
 MODEL = "google/siglip2-base-patch16-256"
 SPLIT = ROOT.parent / "Watch_Detector_DeepLearning_Model/data/shop_feeds/split.csv"
+CLEAN_FULL = ROOT.parent / "Watch_Detector_DeepLearning_Model/data/shop_feeds/clean_full.csv"
 OUTPUT = ROOT / "features_out/enc/reference_photos.npz"
 WORKERS, BATCH = 8, 400  # small batches: one slow worker cannot hold up or lose the rest
 
@@ -78,11 +79,33 @@ def wanted() -> list[dict]:
     import numpy as np
 
     rows = []
+    seen = set()
+    dropped = set()
+    split_retailers = set()
     with open(SPLIT, encoding="utf-8", newline="") as file:
         for r in csv.DictReader(file):
-            if r["brand_key"] == "rolex" and r["split"] == "index" and not r["drop"] and re.match(r"\d{4}", r["reference_key"]):
+            if r["brand_key"] != "rolex":
+                continue
+            split_retailers.add(r["retailer"])
+            if r["drop"]:
+                dropped.add(r["local_path"])
+                continue
+            if r["split"] == "index" and re.match(r"\d{4}", r["reference_key"]):
+                seen.add(r["local_path"])
                 rows.append({"item": r["local_path"], "path": r["local_path"], "reference": r["reference_key"].upper(),
-                             "source": r["retailer"], "title": f'{r["model"]} {r["configuration"]}', "page": r["listing_url"]})
+                             "source": r["retailer"], "title": f'{r["model"]} {r["configuration"]}'.strip(),
+                             "page": r["listing_url"] or r["image_url"], "image_url": r["image_url"]})
+    with open(CLEAN_FULL, encoding="utf-8", newline="") as file:
+        for r in csv.DictReader(file):
+            if r["brand_key"] != "rolex" or r["retailer"] in split_retailers:
+                continue
+            lp = r["local_path"]
+            if lp in dropped or lp in seen or not re.match(r"\d{4}", r["reference_key"]):
+                continue
+            seen.add(lp)
+            rows.append({"item": lp, "path": lp, "reference": r["reference_key"].upper(),
+                         "source": r["retailer"], "title": f'{r["model"]} {r["configuration"]}'.strip(),
+                         "page": r["listing_url"] or r["image_url"], "image_url": r["image_url"]})
     done = set()
     for split in ("train", "val"):
         with np.load(ROOT / f"features_out/enc/siglip2-b16-256_{split}.npz") as data:
@@ -92,7 +115,7 @@ def wanted() -> list[dict]:
             path = ROOT / r["local_path"].replace("\\", "/")
             if r["label"] == "datejust41" and r["status"] == "downloaded" and r["image_id"] not in done and path.exists():
                 rows.append({"item": path.read_bytes(), "path": r["local_path"], "reference": "", "source": r["source_name"],
-                             "title": r["listing_title"], "page": r["image_url"]})
+                             "title": r["listing_title"], "page": r["image_url"], "image_url": r["image_url"]})
     return rows
 
 
@@ -107,12 +130,29 @@ def main(limit: int = 0):
     print(len(rows), "photos", flush=True)
     if limit:
         rows = rows[:limit // 2] + rows[-limit // 2:]
-    starts = range(0, len(rows), BATCH)
     vectors = np.zeros((len(rows), 2, 768), dtype=np.float16)
-    batches = [[r["item"] for r in rows[i:i + BATCH]] for i in starts]
-    for i, data in zip(starts, embed.map(batches)):
-        vectors[i:i + BATCH] = np.load(io.BytesIO(data))
-        print("done", min(i + BATCH, len(rows)), round(time.time() - start), "s", flush=True)
+    cached: dict[str, np.ndarray] = {}
+    if not limit and OUTPUT.exists():
+        with np.load(OUTPUT, allow_pickle=False) as prev:
+            for p, v in zip(prev["path"], prev["vectors"]):
+                if v.any():
+                    cached[str(p)] = v
+    todo_idx = []
+    for idx, r in enumerate(rows):
+        vec = cached.get(r["path"])
+        if vec is not None:
+            vectors[idx] = vec
+        else:
+            todo_idx.append(idx)
+    print(f"cached {len(rows) - len(todo_idx)}, embedding {len(todo_idx)}", flush=True)
+    if todo_idx:
+        starts = range(0, len(todo_idx), BATCH)
+        batches = [[rows[j]["item"] for j in todo_idx[i:i + BATCH]] for i in starts]
+        for i, data in zip(starts, embed.map(batches)):
+            chunk = np.load(io.BytesIO(data))
+            for k, j in enumerate(todo_idx[i:i + BATCH]):
+                vectors[j] = chunk[k]
+            print("done", min(i + BATCH, len(todo_idx)), "/", len(todo_idx), round(time.time() - start), "s", flush=True)
     output = OUTPUT.with_name("reference_photos_check.npz") if limit else OUTPUT
-    np.savez(output, vectors=vectors, **{k: np.array([r[k] for r in rows]) for k in ("path", "reference", "source", "title", "page")})
+    np.savez(output, vectors=vectors, **{k: np.array([r[k] for r in rows]) for k in ("path", "reference", "source", "title", "page", "image_url")})
     print("unreadable", int((~vectors.any(axis=(1, 2))).sum()), "saved", output, flush=True)

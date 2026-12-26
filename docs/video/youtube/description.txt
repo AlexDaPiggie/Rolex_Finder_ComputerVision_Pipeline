@@ -1,0 +1,45 @@
+CHAPTERS
+0:00 You see a Rolex, but which reference is it?
+0:12 Demo: identify a Rolex from a photo
+0:44 Why I built an AI Rolex identifier
+1:25 Version 1: Grounding DINO, EfficientNet and CLIP
+2:24 99.2% in the test, 33% on real photos
+2:53 Data leakage explained
+4:14 Fixing the training data
+5:06 CLIP embeddings explained
+6:30 When a faster YOLO detector fails
+7:19 SigLIP2 vs CLIP: 3 neural networks become 1
+8:34 Matching 99 Rolex variants
+10:07 Hard photos: Kevin O'Leary and Jensen Huang
+11:00 What it still gets wrong, and what I learned
+
+Can AI name a Rolex from a single photo? In this video I show how I built Rolex Finder, a free computer vision website that identifies a Rolex watch from a picture: the model family (Submariner, Daytona, Datejust, GMT-Master and more), the likely variant and the reference number.
+
+My first version scored 99.2% in my own test, then only 33% on real photos. This is the story of how I found the data leak, fixed the dataset, and replaced three neural networks on a GPU with one that runs on a normal CPU. Today it names the right family on 91% of real photos, and has it in the top 3 98% of the time.
+
+TRY IT AND SEE THE CODE
+Website (free): https://rolexfinder.onrender.com
+GitHub: https://github.com/AlexDaPiggie/Rolex_Finder_ComputerVision_Pipeline
+
+WHO MADE IT
+Phong Nguyen (Alex), machine learning and backend: https://www.linkedin.com/in/hoai-phong-nguyen-9367a4384/
+Huy Phan (Hertzy), front end and UI/UX: https://www.linkedin.com/in/hertzy-da-poet
+
+WHAT YOU WILL LEARN
+- How data leakage makes a machine learning model look better than it is
+- What image embeddings are, and how CLIP and SigLIP2 use them
+- Why a small layer on a frozen pretrained model beat a CNN I trained myself
+- How to compare vision models fairly before you switch
+- How image similarity search finds one of 99 variants with only a few photos
+
+BUILT WITH
+Python, PyTorch, SigLIP2, CLIP, ONNX Runtime, FastAPI, React, Modal, Render. Animations made with Manim.
+
+Which watch should I test next? Tell me in the comments.
+
+This is an independent personal project. It is not affiliated with or endorsed by Rolex, and it does not authenticate watches.
+
+PHOTO CREDITS
+Photos from Wikimedia Commons and other open sources, used under CC BY and CC BY-SA licenses, some cropped or with the background removed: ajay_suresh, Alesili, amh1988, Anders Eidesvik (Jensen Huang, CC BY 4.0), Anderson Silva, Bruno Soares, char1iej, Clyde94, crazylenny2, David M. 1963, Dr.K., EMore98, Espenegger, Esperto Orologi, Eternalsleeper, Evan-Amos, Exkalibrator, foeoc kannilc, gabihil, Good_Timing, GuySie, Håkan Dahlström, Hinnerk11, Hyperbaric John, hypo.physe, Jeremy Stoutamyer, jikatu, John Torcasio, Jonathan Mauer, Juho Eskelä, KathaarianLifeCode, Kinchan1, Level 5 Motorsports, LOUIS, Marc Jacob, Mario A. P., Matt C, Max3351, Michael de Silva, Mike Maravilla, -mtnoxx-, Museo del Bicentenario, Norbert Pietsch, Oliya828, OpaleHorse, Peter Wilson, Pittigrilli, Remi Mathis, Rruegger, section215, Shuntfield (thumbnail watch, CC BY-SA 4.0), StuivertjeWisselen, TheMonster17, Thomas Quine, toufeeq, Verygoodlord, WALLI1912, WatchReviewBlog.
+
+#ComputerVision #MachineLearning #Rolex

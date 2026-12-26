@@ -9,6 +9,7 @@ const [left, top, right, bottom] = busy.box;
 const inset = [top, 1 - right, 1 - bottom, left].map((side) => `${side * 100}%`).join(" ");
 const strongest = Math.max(...busy.numbers.flat().map(Math.abs));
 const [best] = busy.candidates;
+const ACTUAL = "Daytona Rainbow"; // the watch in the photo
 const views = [
   { id: "whole", place: "whole", title: "Whole frame" },
   { id: "watch", place: "centre", title: "The watch" },
@@ -121,6 +122,7 @@ function Trace() {
           <p>
             {familyName(busy.family)} rises to {percent(busy.confidence)} once variants are compared. This variant: {percent(best.share)} of {familyName(busy.family)} matches.
           </p>
+          {best.name !== ACTUAL && <p>The family is right, the variant is not: this watch is a {ACTUAL}.</p>}
           {busy.otherReferences.length > 0 && (
             <p>Closest of {busy.otherReferences.length + 1} references. A photo alone cannot rule out {busy.otherReferences.join(" or ")}.</p>
           )}

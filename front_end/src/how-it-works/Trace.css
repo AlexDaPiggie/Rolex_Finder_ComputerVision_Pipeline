@@ -127,6 +127,12 @@
   .how .trace-numbers::after { top: 63px; }
 }
 
+/* tablets: smaller photo and number grid, so the lanes do not run off the page */
+@media (min-width: 761px) and (max-width: 930px) {
+  .how .trace-read { grid-template-columns: minmax(0, 1fr) 134px 130px 125px; }
+  .how .trace-grid { grid-template-columns: repeat(8, 13px); }
+}
+
 /* ---------- one-time reveal ---------- */
 .how .trace .armed [style*="--order"] { opacity: 0; }
 .how .trace .play [style*="--order"] {

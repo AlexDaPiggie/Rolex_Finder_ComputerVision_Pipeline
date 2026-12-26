@@ -1,0 +1,5 @@
+TITLE
+Can AI Name a Rolex? I Built a Computer Vision Watch Identifier
+
+TAGS
+rolex identifier, identify rolex from photo, rolex reference number, watch identification, ai watch identifier, computer vision project, machine learning project, neural network, image embeddings, clip model, siglip2, data leakage, image similarity search, python computer vision, rolex daytona, rolex submariner, rolex datejust, rolex finder

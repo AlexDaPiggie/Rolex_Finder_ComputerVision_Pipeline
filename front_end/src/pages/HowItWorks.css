@@ -173,8 +173,8 @@
 .how .view strong { display: block; font-size: 15px; color: var(--ink); }
 
 .how .details { margin-top: 18px; border-block: 1px solid var(--rule); }
-.how .details summary { padding: 12px 0; font-size: 15px; font-weight: 600; color: var(--green); cursor: pointer; }
-.how .details summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.how .details summary { padding: 12px 0; min-height: 44px; font-size: 15px; font-weight: 600; color: var(--green); cursor: pointer; }
+.how .details summary:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
 .how .details ul { padding: 0 0 14px 18px; font-size: 14.5px; line-height: 1.6; color: var(--muted); }
 
 /* ---------- step 2 ---------- */
@@ -235,43 +235,145 @@
 .how .variants b { text-align: right; font-size: 14px; font-variant-numeric: tabular-nums; }
 
 /* ---------- step 6 ---------- */
-.how .answer-sheet { padding: 24px; background: var(--paper); border: 3px solid var(--green); border-radius: 14px; }
-.how .answer-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 18px; padding-bottom: 16px; border-bottom: 1px solid var(--rule); }
-.how .answer-head strong { font-family: "Tienne", serif; font-weight: 400; font-size: clamp(22px, 2.8vw, 30px); color: var(--ink); }
-.how .answer-head span { font-size: 13.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
-
-.how .answer-compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 18px; }
-.how .compare-card { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
-.how .figure.answer-sheet .compare-card img { width: auto; max-width: 100%; height: 210px; object-fit: contain; border-radius: 8px; }
-.how .compare-card span { font-size: 13px; color: var(--muted); }
-
-.how .answer-refs { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--rule); }
-.how .answer-label { font-size: 12.5px; font-weight: 600; color: var(--muted); min-width: 112px; }
-.how .ref-chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.how .ref-chips button {
-  min-height: 44px;
-  padding: 8px 14px;
-  border: 1.5px solid var(--rule);
-  border-radius: 999px;
-  background: var(--paper);
+.how .answer-sheet {
+  padding: 24px 28px;
+  background: #FFFFFF;
+  border: 1px solid #CFC6B2;
+  border-top: 3px solid var(--green);
+  box-shadow: 0 1px 3px rgba(11, 47, 35, 0.06), 0 16px 34px -20px rgba(11, 47, 35, 0.24);
+}
+.how .answer-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 18px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--rule);
+}
+.how .answer-title {
+  font-family: "Tienne", serif;
+  font-weight: 400;
+  font-size: clamp(22px, 2.8vw, 30px);
+  line-height: 1.15;
   color: var(--ink);
+  margin: 0;
+}
+.how .answer-confidence { font-size: 13.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.how .answer-compare {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 2.4vw, 24px);
+  max-width: 640px;
+  margin-top: 20px;
+}
+.how .compare-card { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; text-align: left; }
+.how .answer-mount {
+  width: 100%;
+  padding: clamp(7px, 1.2vw, 12px);
+  background: #FFFDF8;
+  border: 1px solid #D6CEB9;
+  box-shadow: 0 1px 2px rgba(11, 47, 35, 0.06), 0 10px 24px -18px rgba(11, 47, 35, 0.35);
+}
+.how .compare-match .answer-mount { border-color: var(--gold); }
+.how .answer-mount-window {
+  overflow: hidden;
+  border: 1px solid #E6DFCD;
+  aspect-ratio: 1;
+  background: #F1ECDF;
+}
+.how .compare-match .answer-mount-window { border-color: #B8923A; background: #fff; }
+.how .figure.answer-sheet .answer-mount-window img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 0;
+}
+.how .compare-card span { font-size: 13px; line-height: 1.4; color: var(--muted); overflow-wrap: anywhere; }
+
+.how .answer-facts { margin-top: 20px; border-top: 1px solid var(--rule); }
+.how .answer-facts > div {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: 8px 16px;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.how .answer-facts dt { font-size: 13.5px; font-weight: 600; color: var(--muted); }
+.how .answer-facts dd { margin: 0; font-size: 14px; line-height: 1.45; color: var(--ink); }
+.how .ref-tabs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.how .ref-tabs button {
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 1px solid #D6CEB9;
+  border-radius: 2px;
+  background: transparent;
+  color: var(--green);
   font-family: inherit;
-  font-size: 13.5px;
+  font-size: 14px;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
   cursor: pointer;
+  touch-action: manipulation;
   transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
 }
-.how .ref-chips button:hover { border-color: var(--green); }
-.how .ref-chips button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
-.how .ref-chips button[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: var(--paper); }
+@media (hover: hover) {
+  .how .ref-tabs button:hover { border-color: #B8923A; }
+}
+.how .ref-tabs button:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+.how .ref-tabs button[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: #F6F2E8; }
+.how .ref-hint { display: block; margin-top: 6px; font-size: 12.5px; color: var(--muted); }
 
-.how .answer-similar { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--rule); }
-.how .answer-similar ol { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 10px; }
-.how .answer-similar li { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); }
-.how .figure.answer-sheet .answer-similar img { flex: none; width: 48px; height: 48px; border-radius: 6px; object-fit: cover; }
+.how .answer-similar { margin-top: 18px; }
+.how .answer-similar .answer-label { display: block; font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 10px; }
+.how .answer-similar ol { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.how .answer-similar li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--muted);
+}
+.how .answer-similar li.is-selected { border-color: #CFC6B2; background: #F6F2E8; }
+.how .figure.answer-sheet .answer-similar img {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 2px;
+  border: 1px solid #E6DFCD;
+  object-fit: contain;
+  background: #fff;
+}
 .how .answer-similar strong { display: block; font-size: 13.5px; color: var(--ink); }
 .how .answer-similar span { font-variant-numeric: tabular-nums; }
+
+/* wide screens: facts sit beside the photos so the whole sheet fits a laptop screen */
+@media (min-width: 900px) {
+  .how .answer-sheet {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 296px;
+    grid-template-areas: "head head" "compare facts" "compare similar" "caption caption";
+    grid-template-rows: auto auto 1fr auto;
+    column-gap: 28px;
+    padding: 20px 28px;
+  }
+  .how .answer-head { grid-area: head; padding-bottom: 14px; }
+  .how .answer-compare { grid-area: compare; align-content: start; gap: 16px; max-width: none; }
+  .how .answer-facts { grid-area: facts; margin-top: 8px; border-top: 0; }
+  .how .answer-facts > div { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .how .answer-similar { grid-area: similar; margin-top: 12px; }
+  .how .answer-similar .answer-label { margin-bottom: 6px; }
+  .how .answer-similar ol { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .how .answer-similar li { padding: 5px 8px; }
+  .how .figure.answer-sheet figcaption { grid-area: caption; margin-top: 14px; }
+}
 
 /* ---------- how well it works ---------- */
 .how .results { padding-top: 40px; border-top: 2px solid var(--green); }
@@ -379,7 +481,13 @@
   .how .scores b { grid-column: 2; grid-row: 1; }
   .how .scores small { grid-column: 1 / -1; grid-row: 3; }
   .how .answer-sheet { padding: 16px; }
-  .how .answer-compare { grid-template-columns: minmax(0, 1fr); }
-  .how .figure.answer-sheet .compare-card img { height: 180px; }
-  .how .answer-similar ol { grid-template-columns: minmax(0, 1fr); }
+  .how .answer-compare { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .how .answer-facts > div { grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 10px 0; }
+  .how .answer-similar ol { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .how .answer-similar li { padding: 5px 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .how .ref-tabs button { transition: none; }
+  .how .answer-sheet.play [style*="--order"] { animation: none; }
 }

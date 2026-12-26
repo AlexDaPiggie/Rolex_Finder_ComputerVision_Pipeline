@@ -2,8 +2,8 @@
   "family": {
     "real": {
       "photos": 294,
-      "top1": 268,
-      "top3": 287
+      "top1": 271,
+      "top3": 288
     },
     "land_dweller": {
       "photos": 160,
@@ -29,8 +29,8 @@
     },
     "datejust": {
       "photos": 54,
-      "top1": 44,
-      "top3": 52
+      "top1": 46,
+      "top3": 53
     },
     "daytona": {
       "photos": 40,
@@ -39,7 +39,7 @@
     },
     "explorer": {
       "photos": 28,
-      "top1": 26,
+      "top1": 27,
       "top3": 27
     },
     "gmt_master": {
@@ -64,7 +64,7 @@
     },
     "president": {
       "photos": 12,
-      "top1": 11,
+      "top1": 10,
       "top3": 12
     },
     "sea_dweller": {
@@ -74,7 +74,7 @@
     },
     "submariner": {
       "photos": 45,
-      "top1": 40,
+      "top1": 41,
       "top3": 44
     },
     "turn_o_graph": {
@@ -90,9 +90,9 @@
   },
   "variant": {
     "photos": 31,
-    "top1": 25,
-    "top3": 27,
-    "variants": 99
+    "top1": 22,
+    "top3": 24,
+    "variants": 154
   },
   "watch_check": {
     "watches": 925,
