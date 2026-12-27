@@ -253,6 +253,8 @@ class Identifier:
         color = self.search.dial_color(query)
         ids, scores, _ = self._scores(query, probs)
         name = nickname(references[0]["ref"], ids, scores, self.variants, color) if references else None
+        if name is None and references:
+            name = self.search.dial_nickname(query, references[0]["family"], color, hidden)
         return {"family": references[0]["family"] if references else family, "nickname": name,
                 "dial_color": color, "references": references}
 

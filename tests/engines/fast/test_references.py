@@ -60,6 +60,36 @@ def test_nickname_needs_the_right_color_and_reference():
     assert ask("1665", "black") == "COMEX"
 
 
+def test_new_nicknames():
+    variants = {"op_celebration": {"reference_examples": ["124300"]}, "op_blue": {"reference_examples": ["124300"]},
+                "president_puzzle_jigsaw": {"reference_examples": ["128238"]},
+                "milgauss_black_gv": {"reference_examples": ["116400GV"]}}
+
+    def ask(reference, color, scores=(1.0, 0.5, 0.4, 0.3)):
+        return nickname(reference, list(variants), np.array(scores), variants, color)
+
+    assert ask("124300", "blue") == "Celebration"
+    assert ask("124300", "blue", (0.5, 1.0, 0.4, 0.3)) is None
+    assert ask("128238", "brown") == "Puzzle"
+    assert ask("116400GV", "blue") == "Z-Blue"
+    assert ask("116400GV", "black") is None
+
+
+def test_dial_nickname_needs_votes_and_color(tmp_path):
+    pages = ["a/golden-palm-dial-126233.jpg", "a/palm-motif-126200.jpg", "a/126233-black.jpg", "a/126233-blue.jpg"]
+    path = tmp_path / "palm.npz"
+    np.savez(path, vectors=np.eye(4, dtype="float16"), names=np.array(["126233"]), name_of=np.zeros(4, dtype=int),
+             exact=np.array([True]), families=np.array(["datejust"]),
+             pages=np.frombuffer("\n".join(pages).encode(), dtype=np.uint8), color_names=np.array(["green"]),
+             color_weight=np.zeros((1, 4)), color_bias=np.zeros(1))
+    search = ReferenceSearch(path)
+    query = np.array([0.9, 0.8, 0.1, 0.1])
+    assert search.dial_nickname(query, "datejust", "green") == "Palm"
+    assert search.dial_nickname(query, "datejust", "blue") is None
+    assert search.dial_nickname(query, "daytona", "green") is None
+    assert search.dial_nickname(query, "datejust", "green", np.array([True, False, False, False])) is None
+
+
 def test_answer_lists_references_of_its_own_family():
     paths = [ROOT / "models" / f"{name}.npz" for name in ("variant_gallery", "reference_gallery", "colour_check", "reference_search")]
     identifier = Identifier(ROOT / "models/siglip_head.npz", ROOT / "assets/rolex_variants.json", *paths)
