@@ -1,10 +1,8 @@
-# [Rolex Finder - Rolex Watch Identification by Photo](https://rolexfinder.onrender.com/)
-
-**Identify a Rolex from a photo.** Upload or paste a watch photo to find its model family, likely variant, and reference number, with a matching photo to compare. Rolex Finder covers families such as the Submariner, Daytona, Datejust, and GMT-Master.
-
-[Try the website](https://rolexfinder.onrender.com/) · [How it works](#how-it-works) · [How I got here](#how-i-got-here) · [Run it locally](#run-it-locally)
+# [Rolex Finder (Click to see the website)](https://rolexfinder.onrender.com/)
 
 Rolex Finder is a Python computer vision project for watch identification and visual search. Its CPU-only `fast` engine uses SigLIP2 image embeddings, ONNX Runtime, and a linear classifier to identify the family, then ranks variants by image similarity. The web app serves predictions through a FastAPI backend.
+
+[Try the website](https://rolexfinder.onrender.com/) · [The story of the current version](#the-story-of-the-current-version) · [How it works](#how-it-works) · [How I got here](#how-i-got-here) · [Run it locally](#run-it-locally)
 
 ## Authors
 | **Phong Nguyen (Alex)** | **Huy Phan (Hertzy)** |
@@ -17,7 +15,13 @@ Rolex Finder is a Python computer vision project for watch identification and vi
 
 ![Demo: copy a Rolex photo from Google Images, paste it into Rolex Finder, press Find, then check the matching reference on Google](docs/readme/demo.gif)
 
-[Watch in full quality (MP4)](front_end/public/demo/rolex-demo.mp4)
+---
+
+# The story of the current version
+
+How I built this project and why it ended up with its current design. [Click to watch on YouTube](https://www.youtube.com/watch?v=t9LQUwplgLk):
+
+<a href="https://www.youtube.com/watch?v=t9LQUwplgLk"><img src="docs/video/thumbnail/thumbnail.png" alt="Video: the story of the current version of Rolex Finder" width="400"></a>
 
 ---
 
