@@ -9,20 +9,17 @@ SRC = Path(__file__).resolve().parents[1] / "src"
 
 
 def test_defaults(monkeypatch):
-    for name in ("ORT_THREADS", "FAMILY_MODEL", "OPEN_SET", "MODEL_DEVICE"):
+    for name in ("ORT_THREADS", "MODEL_DEVICE"):
         monkeypatch.delenv(name, raising=False)
     settings = get_settings()
     assert settings.ort_threads == 4
-    assert settings.family_model == "clip_head"
-    assert settings.open_set is False
+    assert settings.model_device == "auto"
 
 
 def test_env_overrides(monkeypatch):
     monkeypatch.setenv("ORT_THREADS", "2")
-    monkeypatch.setenv("OPEN_SET", "on")
     settings = get_settings()
     assert settings.ort_threads == 2
-    assert settings.open_set is True
 
 
 def test_invalid_device_raises(monkeypatch):

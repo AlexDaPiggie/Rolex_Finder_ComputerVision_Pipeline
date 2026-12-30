@@ -20,12 +20,6 @@ class EngineInfo:
 
 
 ENGINES: dict[str, EngineInfo] = {
-    "standard": EngineInfo(
-        name="standard", status="production", app="src/api/standard_app.py",
-        deploy="deploy/modal_standard.py", also_deploys=("deploy/Dockerfile",),
-        artifacts=(MODELS / "rolex_classifier_model.pt", MODELS / "clip_head.pt", MODELS / "variant_head.pt",
-                   MODELS / "open_set.pt", ASSETS / "rolex_variants.json"),
-    ),
     "fast": EngineInfo(
         name="fast", status="production", app="src/api/fast_app.py", deploy="deploy/modal_fast.py",
         artifacts=(MODELS / "watch_detector.onnx", MODELS / "siglip_vision.onnx", MODELS / "siglip_head.npz", MODELS / "variant_gallery.npz", MODELS / "reference_gallery.npz",

@@ -1,4 +1,4 @@
-"""Wire contracts for the two HTTP applications.
+"""Wire contracts for the HTTP application.
 
 These models document responses without filtering route output. Fields that are
 only produced by a particular engine or outcome are optional; extra fields are
@@ -59,14 +59,6 @@ class RolexPrediction(WireModel):
     timings_ms: dict[str, float] | None = None
 
 
-class StandardRolexPrediction(RolexPrediction):
-    """Detector/CLIP engine; no-watch responses omit timing and crop data."""
-    rolex_score: float | None = None
-    unknown_watch: bool | None = None
-    crop_info: dict[str, Any] | None = None
-    steps: dict[str, Any] | None = None
-
-
 class FastRolexPrediction(RolexPrediction):
     """SigLIP engine; includes timings even for no-watch responses."""
     timings_ms: dict[str, float]
@@ -75,10 +67,7 @@ class FastRolexPrediction(RolexPrediction):
     watch_crop: list[float] | None = None
 
 
-class StandardHealth(WireModel):
+class FastHealth(WireModel):
     status: Literal["ok"]
     startup_timings_ms: dict[str, float]
-
-
-class FastHealth(StandardHealth):
     container: str

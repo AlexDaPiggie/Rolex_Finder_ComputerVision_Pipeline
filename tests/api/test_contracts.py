@@ -4,9 +4,9 @@ from io import BytesIO
 from fastapi.testclient import TestClient
 from PIL import Image
 
-from src.api import fast_app as fast, standard_app as main
+from src.api import fast_app as fast
 from src.api.contracts import (
-    ErrorResponse, FastHealth, FastRolexPrediction, StandardHealth, StandardRolexPrediction,
+    ErrorResponse, FastHealth, FastRolexPrediction,
 )
 
 
@@ -28,12 +28,7 @@ def test_rolex_contracts_preserve_optional_and_engine_specific_fields():
     no_watch = {"predicted_class": "No Watch Detected", "confidence": 0.0,
                 "probabilities": {"daytona": 0.0}, "variant_candidates": [
                     {"id": "None", "display_name": "None", "score": 0.0, "reference_examples": None}]}
-    assert_wire(StandardRolexPrediction, no_watch)
     assert_wire(FastRolexPrediction, {**no_watch, "timings_ms": {"total": 1.0}})
-    assert_wire(StandardRolexPrediction, {"predicted_class": "daytona", "confidence": 0.8,
-        "probabilities": {"daytona": 0.8}, "unknown_watch": True, "rolex_score": 0.3,
-        "crop_info": {"reason": "detected"}, "steps": None})
-    assert_wire(StandardHealth, {"status": "ok", "startup_timings_ms": {}})
     assert_wire(FastHealth, {"status": "ok", "container": "123", "startup_timings_ms": {}})
     assert_wire(ErrorResponse, {"detail": "Upload a readable image"})
 
@@ -89,9 +84,7 @@ def test_fast_route_identifies_watch_without_model_download(monkeypatch):
     assert_wire(FastRolexPrediction, response.json())
 
 
-def test_applications_publish_distinct_contracts_without_initializing_models():
-    for app, endpoint, schema in [(main.app, "/predict", "StandardRolexPrediction"),
-                                  (fast.app, "/predict", "FastRolexPrediction")]:
-        spec = app.openapi()
-        assert endpoint in spec["paths"]
-        assert schema in spec["components"]["schemas"]
+def test_application_publishes_contract_without_initializing_models():
+    spec = fast.app.openapi()
+    assert "/predict" in spec["paths"]
+    assert "FastRolexPrediction" in spec["components"]["schemas"]

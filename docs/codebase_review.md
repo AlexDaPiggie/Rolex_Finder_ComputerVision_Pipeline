@@ -7,7 +7,7 @@ Rebuilt from plans 1-3 in `docs/superpowers/plans/`. Items 1-13 follow plan 1 nu
 1. Docs gitignored; README and AGENTS.md cite deleted docs and wrong test path (`front_end/src/api/client.test.js`). Status: fixed in plan 1
 2. Standard deploy copies gitignored `data/processed/class_mapping.json`. Status: fixed in plan 1
 3. Root `Dockerfile` duplicates `deploy/Dockerfile`. Status: fixed in plan 2
-4. Standard `/predict` is `async`, blocks event loop on model work (`src/api/standard_app.py`). Status: fixed in plan 1
+4. Standard `/predict` is `async`, blocks event loop on model work. Status: fixed in plan 1
 5. Standard `/predict` has no upload size cap (expected 413). Status: fixed in plan 1
 6. Empty or non-image upload gives 500, expected 400 (`src/api/shared.py`). Status: fixed in plan 1
 7. Standard runtime loads EfficientNet even when CLIP head is present. Status: fixed in plan 1
@@ -32,8 +32,8 @@ Rebuilt from plans 1-3 in `docs/superpowers/plans/`. Items 1-13 follow plan 1 nu
 ## Proposed structure
 
 - `src/config.py`: one `get_settings()`, paths and env.
-- `src/engines/{standard,fast,common}/`: runtime and logic per engine, no cross imports.
-- `src/api/`: thin apps `standard_app.py`, `fast_app.py`, plus `shared.py` and `contracts.py`.
+- `src/engines/{fast,common}/`: runtime and logic per engine, no cross imports.
+- `src/api/`: thin app `fast_app.py`, plus `shared.py` and `contracts.py`.
 - `assets/`: shared catalog JSON and `assets/gallery/`, copied into the front end at build.
 - `models/`: production artifacts; `models/experimental/` for the rest.
 - `deploy/`: production deploy files only. `experiments/{scripts,results,modal}/`.
@@ -54,3 +54,4 @@ Deleted by plan 2 or 3, kept here for history. Not path-checked.
 - `src/inference/rolex_standard_runtime.py`, `src/identify/fast_identify.py`: moved into `src/engines`.
 - `docs/workflow_inventory.md`: stale reference.
 - Multi-brand watch search (engine, collectors, evaluation): moved to its own project, with its bug items 11, 12 and 14.
+- `standard` engine (Grounding DINO, EfficientNet, CLIP), its API, deploy files, models and training scripts: replaced by `fast`. Last commit with them: `8182882`.

@@ -1,11 +1,9 @@
 """
-Modal jobs to test a small detector (YOLO11n) against Grounding DINO (GDINO) for the watch-finding step.
+Modal jobs that build the small watch detector (YOLO11n), taught by Grounding DINO (GDINO) boxes.
 
 1. label_boxes: GDINO labels boxes on non-test watch photos (and real-look augmented retailer photos).
    Writes a YOLO dataset to /data/det_ds.
 2. train_yolo: trains yolo11n on that dataset, exports ONNX to /data/detector/watch_yolo11n.{pt,onnx}.
-3. eval_real_both: runs the real test photos through both detectors, embeds the 4 views with CLIP and
-   saves features/real_gdino.npz and features/real_yolo.npz (same format as real.npz), plus box data and timings.
 
 The real test photos are never used to train the detector.
 
@@ -16,7 +14,6 @@ Setup (Git Bash: export MSYS_NO_PATHCONV=1):
 Run:
     modal run experiments/modal/modal_detector.py::label
     modal run experiments/modal/modal_detector.py::train
-    modal run experiments/modal/modal_detector.py::evalreal
 
 Ultralytics is AGPL-3.0.
 """
@@ -37,12 +34,11 @@ IMAGE_SUFFIXES = {".jpg", ".jpeg", ".png", ".webp"}
 def download_models():
     import os
 
-    from transformers import AutoModelForZeroShotObjectDetection, AutoProcessor, CLIPModel
+    from transformers import AutoModelForZeroShotObjectDetection, AutoProcessor
 
     token = os.environ["HF_TOKEN"]
     AutoProcessor.from_pretrained("IDEA-Research/grounding-dino-base", token=token)
     AutoModelForZeroShotObjectDetection.from_pretrained("IDEA-Research/grounding-dino-base", token=token)
-    CLIPModel.from_pretrained("openai/clip-vit-base-patch16", token=token)
     os.makedirs("/opt/yolo", exist_ok=True)
     os.chdir("/opt/yolo")
     from ultralytics import YOLO
@@ -69,13 +65,6 @@ image = (
 def _class_names() -> list[str]:
     mapping = json.loads(Path("/app/data/processed/class_mapping.json").read_text(encoding="utf-8"))
     return [name for name, _ in sorted(mapping.items(), key=lambda kv: kv[1])]
-
-
-def _load_clip():
-    import torch
-    from transformers import CLIPModel
-
-    return CLIPModel.from_pretrained("openai/clip-vit-base-patch16", torch_dtype=torch.float16).to("cuda").eval()
 
 
 def _shrink(img, max_side: int = 1280):
@@ -182,120 +171,6 @@ def train_yolo(epochs: int = 60) -> dict:
     return {"map50": float(metrics.box.map50), "map50_95": float(metrics.box.map), "epochs": epochs}
 
 
-def _iou(a, b) -> float:
-    ix1, iy1, ix2, iy2 = max(a[0], b[0]), max(a[1], b[1]), min(a[2], b[2]), min(a[3], b[3])
-    inter = max(0.0, ix2 - ix1) * max(0.0, iy2 - iy1)
-    union = (a[2] - a[0]) * (a[3] - a[1]) + (b[2] - b[0]) * (b[3] - b[1]) - inter
-    return float(inter / union) if union > 0 else 0.0
-
-
-@app.function(image=image, gpu="L4", cpu=4, memory=16384, timeout=2 * 3600, volumes={DATA: volume}, secrets=[hf_secret])
-def eval_real_both(folder: str = "real", yolo_conf: float = 0.25) -> dict:
-    """Both detectors on every real photo; CLIP embeddings of 4 views per path, plus boxes, IoU and timings."""
-    import statistics
-    import time
-
-    import numpy as np
-    import torch
-    from PIL import Image, ImageOps
-    from ultralytics import YOLO
-
-    from src.detection import watch_cropper
-    from src.detection.watch_cropper import detect_watch, stages_from_box
-    from src.engines.common.clip_embed import embed
-
-    volume.reload()
-    names = _class_names()
-    index = {n: i for i, n in enumerate(names)}
-    clip = _load_clip()
-
-    # model load times (GDINO from disk cache to GPU, YOLO .pt to GPU)
-    watch_cropper.get_detector.cache_clear()
-    torch.cuda.synchronize()
-    t0 = time.perf_counter()
-    watch_cropper.get_detector()
-    torch.cuda.synchronize()
-    gdino_load = time.perf_counter() - t0
-    t0 = time.perf_counter()
-    yolo = YOLO(f"{DATA}/detector/watch_yolo11n.pt")
-    yolo.predict(Image.new("RGB", (640, 640)), conf=yolo_conf, imgsz=640, device=0, verbose=False)  # first call builds the model on GPU
-    torch.cuda.synchronize()
-    yolo_load = time.perf_counter() - t0
-    for _ in range(3):  # warm up both
-        detect_watch(Image.new("RGB", (640, 640)))
-        yolo.predict(Image.new("RGB", (640, 640)), conf=yolo_conf, imgsz=640, device=0, verbose=False)
-
-    files = sorted(p for p in Path(f"{DATA}/{folder}").glob("*/*.jpg") if p.parent.name in index)
-    keys = ("gdino", "yolo")
-    rec = {k: {"files": [], "labels": [], "detected": [], "emb": [], "score": [], "box": []} for k in keys}
-    ious, t_gdino, t_yolo = [], [], []
-    for n, path in enumerate(files):
-        img = ImageOps.exif_transpose(Image.open(path)).convert("RGB")
-
-        torch.cuda.synchronize()
-        t0 = time.perf_counter()
-        dets = detect_watch(img)
-        torch.cuda.synchronize()
-        t_gdino.append((time.perf_counter() - t0) * 1000)
-        g_box, g_score = [np.nan] * 4, np.nan
-        if len(dets["boxes"]) == 0:
-            g_out = (img, {"reason": "no_watch_detected"}, {})
-        else:
-            best = int(dets["scores"].argmax().item())
-            g_box = dets["boxes"][best].tolist()
-            g_score = float(dets["scores"][best].item())
-            g_out = stages_from_box(img, g_box, g_score, str(dets["text_labels"][best]))
-
-        t0 = time.perf_counter()
-        result = yolo.predict(img, conf=yolo_conf, imgsz=640, device=0, verbose=False)[0]
-        torch.cuda.synchronize()
-        t_yolo.append((time.perf_counter() - t0) * 1000)
-        y_box, y_score = [np.nan] * 4, np.nan
-        if len(result.boxes) == 0:
-            y_out = (img, {"reason": "no_watch_detected"}, {})
-        else:
-            best = int(result.boxes.conf.argmax().item())
-            y_box = result.boxes.xyxy[best].tolist()
-            y_score = float(result.boxes.conf[best].item())
-            y_out = stages_from_box(img, y_box, y_score, "watch")
-
-        for key, (_, info, stages), box, score in (("gdino", g_out, g_box, g_score), ("yolo", y_out, y_box, y_score)):
-            detected = info.get("reason") != "no_watch_detected"
-            views = [img, stages.get("crop", img), stages.get("aligned", img), stages.get("dial", img)] if detected else [img] * 4
-            r = rec[key]
-            r["files"].append(str(path.relative_to(f"{DATA}/{folder}")))
-            r["labels"].append(index[path.parent.name])
-            r["detected"].append(detected)
-            r["emb"].append(embed(views, clip, "cuda"))
-            r["score"].append(score)
-            r["box"].append(box)
-        ious.append(_iou(g_box, y_box) if not np.isnan(g_box[0]) and not np.isnan(y_box[0]) else np.nan)
-        if n % 20 == 0:
-            print(f"{n}/{len(files)}", flush=True)
-
-    out = Path(f"{DATA}/features")
-    out.mkdir(exist_ok=True)
-    for key in keys:
-        r = rec[key]
-        np.savez(out / f"real_{key}.npz", files=np.array(r["files"]), labels=np.array(r["labels"]),
-                 detected=np.array(r["detected"]), emb=np.stack(r["emb"]).astype("float16"),
-                 score=np.array(r["score"], dtype="float32"), box=np.array(r["box"], dtype="float32"),
-                 iou=np.array(ious, dtype="float32"))
-    volume.commit()
-    both = [i for i in ious if not np.isnan(i)]
-    return {
-        "images": len(files),
-        "detected_gdino": int(sum(rec["gdino"]["detected"])),
-        "detected_yolo": int(sum(rec["yolo"]["detected"])),
-        "boxes_compared": len(both),
-        "median_iou": float(np.median(both)) if both else None,
-        "gdino_load_s": round(gdino_load, 2),
-        "yolo_load_s": round(yolo_load, 2),
-        "gdino_gpu_ms_median": round(statistics.median(t_gdino), 1),
-        "yolo_gpu_ms_median": round(statistics.median(t_yolo), 1),
-    }
-
-
 @app.local_entrypoint()
 def label(n_grouped: int = 3000):
     print(label_boxes.remote(n_grouped))
@@ -304,8 +179,3 @@ def label(n_grouped: int = 3000):
 @app.local_entrypoint()
 def train(epochs: int = 60):
     print(train_yolo.remote(epochs))
-
-
-@app.local_entrypoint()
-def evalreal():
-    print(eval_real_both.remote())

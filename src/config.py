@@ -11,21 +11,12 @@ VALID_DEVICE_VALUES = {"auto", "cpu", "cuda"}
 class Settings:
     root: Path
     model_device: str
-    family_model: str
-    variant_model: str
-    open_set: bool
     siglip_onnx: Path
     ort_threads: int
-    hf_token: str | None
-    port: int
 
     @property
     def models_dir(self) -> Path:
         return self.root / "models"
-
-    @property
-    def frontend_dist(self) -> Path:
-        return self.root / "front_end" / "dist"
 
     @property
     def assets_dir(self) -> Path:
@@ -41,11 +32,6 @@ def get_settings() -> Settings:
     return Settings(
         root=ROOT,
         model_device=device,
-        family_model=env("FAMILY_MODEL", "clip_head"),
-        variant_model=env("VARIANT_MODEL", "head"),
-        open_set=env("OPEN_SET", "off") == "on",
         siglip_onnx=Path(env("SIGLIP_ONNX", str(models / "siglip_vision.onnx"))),
         ort_threads=int(env("ORT_THREADS", "4")),
-        hf_token=env("HF_TOKEN"),
-        port=int(env("PORT", "8000")),
     )

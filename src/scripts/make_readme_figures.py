@@ -27,7 +27,7 @@ from PIL import Image, ImageOps  # noqa: E402
 from src.engines.common.siglip_onnx import load_full_image  # noqa: E402
 from src.engines.fast.identify import family_probabilities  # noqa: E402
 from src.engines.fast.runtime import load_models, photo_views  # noqa: E402
-from src.engines.standard.gate_prompts import NOT_WATCH_PROMPTS, WATCH_PROMPTS  # noqa: E402
+from src.engines.fast.gate_prompts import NOT_WATCH_PROMPTS, WATCH_PROMPTS  # noqa: E402
 
 OUT = ROOT / "docs/readme"
 SAMPLES = ROOT / "assets/how_it_works"

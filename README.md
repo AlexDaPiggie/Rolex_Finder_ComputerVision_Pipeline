@@ -138,12 +138,6 @@ pip install onnxruntime
 uvicorn src.api.fast_app:app --port 8000
 ```
 
-No export? The older `standard` engine (detector + CLIP) runs straight from a clone and downloads its weights on first start:
-
-```bash
-uvicorn src.api.standard_app:app --port 8000
-```
-
 **Website**, in a second terminal. Put `VITE_API_URL=http://localhost:8000` in `front_end/.env.development.local`, then:
 
 ```bash

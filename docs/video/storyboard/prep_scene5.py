@@ -14,7 +14,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
-from src.training.benchmark import dhash  # noqa: E402
+from src.training.dedupe_splits import dhash  # noqa: E402
 from src.training.group_split import group_key  # noqa: E402
 
 # test photo, training photo: the first pair is the one shown big, the second is the other look-alike that gets thrown out

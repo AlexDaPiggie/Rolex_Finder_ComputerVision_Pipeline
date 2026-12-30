@@ -19,7 +19,7 @@ from PIL import Image, ImageDraw  # noqa: E402
 from src.engines.common.siglip_onnx import SIZE, centre_crop, load_image  # noqa: E402
 from src.engines.fast.identify import family_probabilities, watch_margin  # noqa: E402
 from src.engines.fast.runtime import load_models, photo_views, predict_image  # noqa: E402
-from src.engines.standard.gate_prompts import NOT_WATCH_PROMPTS, WATCH_PROMPTS  # noqa: E402
+from src.engines.fast.gate_prompts import NOT_WATCH_PROMPTS, WATCH_PROMPTS  # noqa: E402
 
 # The Daytona sample photo (credits in front_end/public/examples/credits.html). It is not one of the model's stored
 # photos: do not swap in one that is, because it would match itself (the Datejust sample does).

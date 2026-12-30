@@ -1,4 +1,4 @@
-"""Plumbing shared by the two API apps: CORS policy and size-capped uploads."""
+"""Plumbing for the API app: CORS policy and size-capped uploads."""
 from fastapi import FastAPI, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 

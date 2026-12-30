@@ -1,6 +1,5 @@
 """
 The fast pipeline as an API: a small watch detector and one SigLIP2 image model on CPU, no torch.
-Shares core /predict fields with the standard API; timing and health fields differ.
 
     uvicorn src.api.fast_app:app --port 8000  # needs SIGLIP_ONNX=<path to vision.onnx>
 """

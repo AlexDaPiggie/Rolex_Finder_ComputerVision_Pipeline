@@ -13,7 +13,20 @@ from pathlib import Path
 
 import numpy as np
 
-from src.training.benchmark import IMAGE_EXTENSIONS, dhash
+IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp"}
+
+
+def dhash(path: Path, size: int = 16) -> np.ndarray:
+    """256-bit difference hash (packed bytes). Near-identical photos land a few bits apart.
+
+    A coarse 8x8 hash flags most white-background product photos as duplicates, so use 16x16.
+    """
+    from PIL import Image
+
+    with Image.open(path) as image:
+        gray = image.convert("L").resize((size + 1, size))
+        pixels = np.asarray(gray, dtype=np.int16)
+    return np.packbits((pixels[:, 1:] > pixels[:, :-1]).flatten())
 
 
 def hashes(folder: Path):

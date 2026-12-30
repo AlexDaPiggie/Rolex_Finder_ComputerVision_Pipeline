@@ -1,5 +1,5 @@
-# Runtime dependencies for the inference API only (Modal image and Dockerfile).
-# Smaller than requirements.txt, which also pulls in scraping, notebooks and test tools.
+# Dependencies of the Modal jobs in experiments/modal that need the Grounding DINO detector.
+# The live API installs its own short list in deploy/modal_fast.py.
 fastapi>=0.111
 opencv-python-headless>=4.10
 pillow>=10.3

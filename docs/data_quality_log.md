@@ -1,6 +1,6 @@
 # Data quality and training log (version 1)
 
-Notes moved out of the README. They describe the earlier pipeline (`standard` engine: Grounding DINO, EfficientNet, CLIP), written as the work happened. The story in short is in the [README](../README.md#how-i-got-here).
+Notes moved out of the README. They describe the earlier pipeline (`standard` engine: Grounding DINO, EfficientNet, CLIP), written as the work happened. That engine and its scripts were removed; the last commit with them is `8182882`. The story in short is in the [README](../README.md#how-i-got-here).
 
 ## Benchmark
 

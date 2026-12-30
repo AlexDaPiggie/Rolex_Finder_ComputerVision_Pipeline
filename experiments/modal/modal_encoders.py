@@ -90,7 +90,7 @@ def _class_index() -> dict[str, int]:
 
 
 def _retailer_items(split: str, n_aug: int) -> list:
-    """Same order and scheme as modal_improve.extract_split. (path, label, view, copy); copy 0 is the clean image."""
+    """(path, label, view, copy); copy 0 is the clean image."""
     index = _class_index()
     items = []
     for view, root in (("orig", f"{DATA}/grouped"), ("dial", f"{DATA}/grouped_crops")):
@@ -182,7 +182,7 @@ def render_shard(split: str, shard: int, n_shards: int, out: str = "enc", n_aug:
 
 @app.function(image=image, gpu="L4", cpu=4, memory=16384, timeout=2 * 3600, volumes={DATA: volume}, secrets=[hf_secret])
 def render_real(out: str = "enc", limit: int = 0) -> dict:
-    """full/crop/aligned/dial of every real photo, exactly as modal_improve.eval_real builds them."""
+    """full/crop/aligned/dial of every real photo."""
     from PIL import Image, ImageOps
 
     from src.detection.watch_cropper import crop_watch_stages
