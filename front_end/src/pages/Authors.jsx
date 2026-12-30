@@ -11,8 +11,8 @@ const AUTHORS_DATA = [
       { label: "LinkedIn", url: "https://www.linkedin.com/in/hoai-phong-nguyen-9367a4384/" },
       { label: "Portfolio", url: "https://phongnguyen.vercel.app" }
     ],
-    donation_qr: "images/phong_kofi.png",
-    donation_url: "https://ko-fi.com/phong_placeholder",
+    donation_qr: "images/phong_paypal.png",
+    donation_url: "https://www.paypal.com/qrcodes/managed/4aa574ae-8d8d-40cd-99d1-c8414992d001?utm_source=consweb_more",
     donation_caption: "Support project maintenance :cursed_tears: Spent money on AI models, now I'm broke"
   },
   {
@@ -38,8 +38,8 @@ const AUTHORS_DATA = [
       { label: "LinkedIn", url: "https://www.linkedin.com/in/hertzy-da-poet" },
       { label: "Portfolio Website", url: "https://hertzy-da-poet.github.io/Hugo-Portfolio/" }
     ],
-    donation_qr: "images/huy_donor.png",
-    donation_url: "https://ko-fi.com/huy_placeholder",
+    donation_qr: "images/huy_paypal.jpg",
+    donation_url: "https://www.paypal.com/qrcodes/managed/76517ba6-b281-4ec5-810a-292d3b3d4892?utm_source=consweb_more",
     donation_caption: "Help me fund the side quests. The main story is getting expensive :skull-cry:"
   }
 ];
@@ -133,7 +133,7 @@ function Authors() {
                   <img
                     src={author.donation_qr}
                     className="donation-qr"
-                    alt="Donation QR"
+                    alt={`PayPal QR code for ${author.name}`}
                   />
                 </a>
               </div>
