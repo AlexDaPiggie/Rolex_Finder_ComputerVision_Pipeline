@@ -28,6 +28,7 @@ WIDTH, HEIGHT = 1280, 800
 BAR = 76  # height of the drawn browser tabs and address bar
 VIEW = HEIGHT - BAR
 QUERY = "rolex daytona panda"
+SPEED = 2  # the saved video plays this many times faster than the recording
 REF_QUERY = "Rolex Daytona Panda 116500LN"  # what "More on Google" searches for
 
 result = next(
@@ -310,7 +311,7 @@ def main():
         start = time.time()
 
         def mark():
-            marks.append(round(time.time() - start, 1))
+            marks.append(round((time.time() - start) / SPEED, 2))
 
         # 1. Search Google Images and copy a photo.
         mark()
@@ -441,14 +442,14 @@ def main():
         listing.write_text("\n".join(lines))
         subprocess.run(
             ["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(listing),
-             "-vf", "fps=30,scale=in_range=pc:out_range=tv:in_color_matrix=bt601:out_color_matrix=bt709,format=yuv420p",
+             "-vf", f"setpts=PTS/{SPEED},fps=30,scale=in_range=pc:out_range=tv:in_color_matrix=bt601:out_color_matrix=bt709,format=yuv420p",
              "-color_range", "tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-c:v", "libx264", "-preset", "slow", "-crf", "25",
              "-movflags", "+faststart", "-an", str(OUT / "rolex-demo.mp4")],
             check=True,
         )
 
     size = (OUT / "rolex-demo.mp4").stat().st_size // 1024
-    print(f"frames={len(frames)} seconds={end - start:.1f} size={size}KB step starts={marks}")
+    print(f"frames={len(frames)} seconds={(end - start) / SPEED:.1f} size={size}KB step starts={marks}")
 
 
 if __name__ == "__main__":

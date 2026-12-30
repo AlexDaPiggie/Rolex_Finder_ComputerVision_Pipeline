@@ -13,7 +13,7 @@ Rolex Finder is a Python computer vision project for watch identification and vi
 
 ## Watch Finder Demo
 
-![Demo: copy a Rolex photo from Google Images, paste it into Rolex Finder, press Find, then check the matching reference on Google](docs/readme/demo.gif)
+https://github.com/user-attachments/assets/6678c300-941a-4d1b-94f4-87ec3907a4c9
 
 ---
 

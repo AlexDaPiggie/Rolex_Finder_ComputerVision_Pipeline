@@ -6,10 +6,10 @@ import "./TutorialPanel.css";
 // Re-record with experiments/scripts/record_landing_demo.py and copy its step starts here.
 const STEPS = [
   { start: 0, title: "Copy a photo", detail: "Find a watch online." },
-  { start: 11.6, title: "Paste it", detail: "Ctrl + V, drop or browse." },
-  { start: 18.4, title: "Press Find", detail: "It reads the dial and case." },
-  { start: 21.9, title: "See the match", detail: "Compare references side by side." },
-  { start: 28.2, title: "Check it", detail: "Open the reference on Google." },
+  { start: 5.8, title: "Paste it", detail: "Ctrl + V, drop or browse." },
+  { start: 9.2, title: "Press Find", detail: "It reads the dial and case." },
+  { start: 10.95, title: "See the match", detail: "Compare references side by side." },
+  { start: 14.1, title: "Check it", detail: "Open the reference on Google." },
 ];
 
 const prefersStill = () =>
