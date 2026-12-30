@@ -7,7 +7,7 @@
 - Banned (CLAUDE.md): purple/blue gradients, glow, glassmorphism, emoji icons, centered hero with two buttons, identical card grids, AI-looking chips and eyebrows. Short dash only.
 
 ## Evidence
-- Opened and measured, 1440 and 390 (screenshots in `design-refs/`): A Collected Man, Hodinkee, Phillips Watches, Fratello, Analog:Shift, Pl@ntNet, iNaturalist. Project: live site, home and results.
+- Opened and measured, 1440 and 390 (screenshots removed; see git commit `2583c1d`): A Collected Man, Hodinkee, Phillips Watches, Fratello, Analog:Shift, Pl@ntNet, iNaturalist. Project: live site, home and results.
 - Failed or blocked (bot check, 403): Chrono24, Watchfinder, Merlin Bird ID, Vivino, Rolex.com. Dropped.
 - Awards actually seen on an award page: none. A search snippet lists Raymond Weil x Basquiat (Awwwards SOTD 2024-03-27) and IWC (2011) but I did not open those pages. All 7 references are "well regarded by feel and category", not "award winners".
 - Colours are judged from screenshots. Cookie banners cover part of some first screens. One viewport size each.
