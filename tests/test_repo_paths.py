@@ -3,7 +3,10 @@
 import re
 from pathlib import Path
 
+import pytest
+
 ROOT = Path(__file__).resolve().parents[1]
+needs_agents = pytest.mark.skipif(not (ROOT / "AGENTS.md").exists(), reason="AGENTS.md is a local file, not in git")
 PATH_RE = re.compile(r"(?:src|models|experiments|docs|deploy|tests|front_end)/[\w./-]+\.(?:py|json|npz|pt|md|jsx?)")
 
 
@@ -13,6 +16,8 @@ def test_documented_paths_exist():
     generated = {path.relative_to(ROOT).as_posix() for path in ARTIFACT_SOURCES}  # made by a documented command
     missing = []
     for doc in ("README.md", "AGENTS.md"):
+        if doc == "AGENTS.md" and not (ROOT / doc).exists():
+            continue  # local file, not in git
         text = (ROOT / doc).read_text(encoding="utf-8")
         for path in sorted(set(PATH_RE.findall(text))):
             if "*" in path or path in generated:
@@ -22,6 +27,7 @@ def test_documented_paths_exist():
     assert missing == []
 
 
+@needs_agents
 def test_agents_table_matches_registry():
     from src.engines.registry import ENGINES
 
@@ -36,5 +42,6 @@ def test_agents_table_matches_registry():
     assert wrong == []
 
 
+@needs_agents
 def test_agents_is_short():
     assert len((ROOT / "AGENTS.md").read_text(encoding="utf-8").splitlines()) < 60

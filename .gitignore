@@ -28,3 +28,23 @@ experiments/results/new_sheets/
 .agents
 .claude
 models/siglip_vision.onnx
+
+# Coding agent files and working notes: local only
+AGENTS.md
+CLAUDE.md
+GEMINI.md
+GLOSSARY.md
+DESIGN.md
+PRODUCT.md
+about-me.md
+voice.md
+.codex
+.gemini
+.cursor
+.impeccable
+skills-lock.json
+reports/
+docs/research/
+docs/superpowers/
+docs/codebase_review.md
+tests/test_review_doc.py
