@@ -48,3 +48,6 @@ docs/research/
 docs/superpowers/
 docs/codebase_review.md
 tests/test_review_doc.py
+
+# Video source files: local only
+docs/video/storyboard/
